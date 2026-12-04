@@ -839,9 +839,24 @@
     }
 
     function renderSpaces() {
+      const role = state.member && state.member.role_tag;
       document.querySelectorAll(".space-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.space === state.activeSpaceId);
+        const sp = btn.dataset.space;
+        const hiddenForRole =
+          (sp === "space-mine-b" && role === "user_a") ||
+          (sp === "space-mine-a" && role === "user_b");
+        btn.classList.toggle("hidden", hiddenForRole);
+        btn.classList.toggle("active", sp === state.activeSpaceId && !hiddenForRole);
       });
+
+      if (
+        (state.activeSpaceId === "space-mine-b" && role === "user_a") ||
+        (state.activeSpaceId === "space-mine-a" && role === "user_b")
+      ) {
+        state.activeSpaceId = "space-shared";
+        localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
+      }
+
       const labels = {
         "space-mine-a": "Mon Palais (A)",
         "space-mine-b": "Son Palais (B)",
