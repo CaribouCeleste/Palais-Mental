@@ -764,6 +764,25 @@
     let deferredInstallPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; });
 
+    function loadInitialQueue() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(KEYS.queue) || "[]");
+        if (!Array.isArray(raw)) return [];
+        const cleaned = raw.filter((item) => {
+          if (item && item.table === "palace_messages" && item.action !== "delete" && item.payload && ("room_id" in item.payload)) {
+            return false;
+          }
+          return true;
+        });
+        if (cleaned.length !== raw.length) {
+          localStorage.setItem(KEYS.queue, JSON.stringify(cleaned));
+        }
+        return cleaned;
+      } catch (_) {
+        return [];
+      }
+    }
+
     const state = {
       user: null, member: null,
       activeSpaceId: localStorage.getItem(KEYS.space) || "space-shared",
@@ -779,7 +798,7 @@
       ],
       coachProfile: { equipment: "", weightKg: null, heightCm: null, goal: "" },
       coachChat: [], activeMindmapId: null, selectedNodeId: null, linkSourceNodeId: null,
-      queue: JSON.parse(localStorage.getItem(KEYS.queue) || "[]"),
+      queue: loadInitialQueue(),
       style: JSON.parse(localStorage.getItem(KEYS.style) || JSON.stringify({
         accent: "#38bdf8", theme: "default", font: "sans", card: "solid", radius: "round",
         density: "comfortable", recapBudget: "exact", waterGoal: 2200, wellnessReminderMin: 90,
@@ -1032,16 +1051,31 @@
         try {
           let payload = item.table === "palace_tasks" && item.action !== "delete" ? sanitizeTaskPayload(item.payload) : item.payload;
           if (item.table === "palace_messages" && item.action !== "delete") {
-            const authorId = payload.author_id || payload.sender_id || uid;
-            const text = payload.content ?? payload.body ?? "";
-            payload = { ...payload, author_id: authorId, sender_id: authorId, content: text, body: text };
+            const { room_id, ...rest } = payload;
+            const authorId = rest.author_id || rest.sender_id || uid;
+            const text = rest.content ?? rest.body ?? "";
+            payload = {
+              id: rest.id,
+              space_id: rest.space_id,
+              author_id: authorId,
+              sender_id: authorId,
+              content: text,
+              body: text,
+              created_at: rest.created_at || new Date().toISOString()
+            };
           }
           let res;
           if (item.action === "upsert") res = await sb.from(item.table).upsert(payload);
           else if (item.action === "insert") res = await sb.from(item.table).insert(payload);
           else if (item.action === "delete") res = await sb.from(item.table).delete().eq("id", payload.id);
           if (res && res.error) throw res.error;
-        } catch (err) { console.error("Erreur synchro:", err); remaining.push(item); }
+        } catch (err) {
+          console.error("Erreur synchro:", err);
+          if (item.table === "palace_messages" && err && (err.code === "PGRST204" || err.code === "23502")) {
+            continue;
+          }
+          remaining.push(item);
+        }
       }
       state.queue = remaining; saveQueue();
       if (!remaining.length) await fetchAllData();
@@ -1898,12 +1932,41 @@
     });
 
     $("chat-form").addEventListener("submit", async (e) => {
-      e.preventDefault(); const body = $("chat-input").value.trim(); if (!body) return;
+      e.preventDefault();
+      const body = $("chat-input").value.trim();
+      if (!body) return;
       const uid = await requireUserId();
       if (!uid) return showToast("Session expirée — reconnecte-toi");
-      const msg = { id: crypto.randomUUID(), space_id: state.activeSpaceId, room_id: $("chat-room-tag").value || null, author_id: uid, sender_id: uid, content: body, body, created_at: new Date().toISOString() };
-      state.messages.push(msg); $("chat-input").value = "";
-      persist(renderChat); await enqueueOp({ action: "insert", table: "palace_messages", payload: msg });
+
+      const selectedRoom = $("chat-room-tag").value || null;
+      const nowIso = new Date().toISOString();
+      const msgId = crypto.randomUUID();
+
+      const localMsg = {
+        id: msgId,
+        space_id: state.activeSpaceId,
+        room_id: selectedRoom,
+        author_id: uid,
+        sender_id: uid,
+        content: body,
+        body,
+        created_at: nowIso
+      };
+
+      const dbMsg = {
+        id: msgId,
+        space_id: state.activeSpaceId,
+        author_id: uid,
+        sender_id: uid,
+        content: body,
+        body,
+        created_at: nowIso
+      };
+
+      state.messages.push(localMsg);
+      $("chat-input").value = "";
+      persist(renderChat);
+      await enqueueOp({ action: "insert", table: "palace_messages", payload: dbMsg });
     });
 
     $("btn-clear-activity").addEventListener("click", () => { state.activityLog = []; persist(renderActivityLog); });
