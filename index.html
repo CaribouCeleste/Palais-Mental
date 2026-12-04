@@ -17,8 +17,8 @@
     :root {
       --bg-base: #0b1120;
       --bg-surface: #111827;
-      --bg-card: #1e293b;
-      --bg-card-hover: #273549;
+      --bg-card: #1b2538;
+      --bg-card-hover: #24324b;
       --border: #334155;
       --text: #f8fafc;
       --text-muted: #94a3b8;
@@ -84,8 +84,8 @@
 
     body[data-font="serif"] { --font-main: Georgia, "Times New Roman", serif; }
     body[data-font="mono"] { --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    body[data-density="compact"] { --pad: 10px; }
-    body[data-radius="sharp"] { --radius: 6px; }
+    body[data-density="compact"] { --pad: 11px; }
+    body[data-radius="sharp"] { --radius: 7px; }
     body[data-radius="pill"] { --radius: 22px; }
 
     * {
@@ -105,6 +105,8 @@
       color: var(--text);
       min-height: 100dvh;
       line-height: 1.48;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       transition: background 0.25s ease, color 0.2s ease;
     }
 
@@ -123,23 +125,29 @@
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.72);
       padding: 10px 12px;
-      min-height: 40px;
+      min-height: 42px;
+      max-width: 100%;
     }
 
     button {
       cursor: pointer;
       background: var(--bg-card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
     button:active { transform: scale(0.98); }
-    button:hover { background: var(--bg-card-hover); }
+    button:hover { background: var(--bg-card-hover); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 
     button.primary {
       background: var(--accent);
       color: #06101d;
       border-color: transparent;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     button.danger {
@@ -157,12 +165,13 @@
     }
 
     .card {
-      background: color-mix(in srgb, var(--bg-card) 92%, black);
+      background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: var(--pad);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
       min-width: 0;
+      width: 100%;
     }
 
     body[data-theme="clair"] .card { background: var(--bg-surface); }
@@ -187,11 +196,12 @@
     }
 
     .app-shell {
-      max-width: 1260px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 14px 14px 96px;
       display: grid;
       gap: 14px;
+      width: 100%;
     }
 
     header.topbar {
@@ -204,6 +214,11 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 12px 14px;
+    }
+
+    .brand {
+      min-width: 0;
+      flex: 1 1 220px;
     }
 
     .brand h1 {
@@ -221,7 +236,7 @@
       gap: 6px;
       font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     .pill {
@@ -233,16 +248,17 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       font-size: 0.78rem;
+      max-width: 100%;
     }
 
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex-shrink: 0; }
     .dot.warn { background: var(--warn); }
     .dot.off { background: var(--danger); }
 
     .global-search-wrap {
       position: relative;
-      flex: 1;
-      min-width: 200px;
+      flex: 1 1 200px;
+      min-width: 180px;
       max-width: 340px;
     }
 
@@ -276,12 +292,13 @@
       border: 1px solid transparent;
       text-align: left;
       font-size: 0.84rem;
+      width: 100%;
     }
 
     .gs-item:hover { border-color: var(--accent); }
 
     @keyframes wrappedSlideIn {
-      0% { opacity: 0; transform: translateY(-14px) scale(0.98); }
+      0% { opacity: 0; transform: translateY(-12px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
@@ -291,31 +308,32 @@
       border-radius: var(--radius);
       border: 1.5px solid var(--accent);
       background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--bg-card) 88%, black) 60%);
-      padding: 15px 16px;
-      animation: wrappedSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      padding: 14px 16px;
+      animation: wrappedSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .recap-slides {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
 
     .recap-stat-card {
-      background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+      background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.85);
       padding: 11px 13px;
       display: grid;
       gap: 4px;
+      min-width: 0;
     }
 
     .recap-big-num {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--accent);
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .recap-focus-list {
@@ -327,18 +345,20 @@
 
     .recap-chip {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
+      padding: 6px 10px;
+      border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       font-size: 0.82rem;
+      max-width: 100%;
     }
 
     .space-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 8px;
     }
 
@@ -350,6 +370,7 @@
       padding: 10px 12px;
       border-radius: var(--radius);
       text-align: left;
+      width: 100%;
     }
 
     .space-btn.active {
@@ -363,12 +384,14 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
       scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
     }
 
     .nav-tab {
       white-space: nowrap;
+      flex-shrink: 0;
       padding: 9px 13px;
       font-size: 0.86rem;
     }
@@ -377,7 +400,7 @@
       background: var(--accent);
       color: #06101d;
       border-color: transparent;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .grid-2 {
@@ -386,12 +409,12 @@
       gap: 14px;
     }
 
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
     .col { display: grid; gap: 10px; min-width: 0; }
 
-    /* DOUBLE INTERFACE : MODE MOBILE / COMPACT EN UN CLIC */
+    /* MODE MOBILE : LISIBILITÉ & NAVIGATION BASSE */
     body[data-ui-mode="mobile"] .app-shell {
-      max-width: 560px;
+      max-width: 600px;
       padding: 10px 10px 104px;
       gap: 10px;
     }
@@ -414,21 +437,20 @@
     }
 
     body[data-ui-mode="mobile"] .nav-tab {
-      flex: 0 0 auto;
       padding: 10px 12px;
       font-size: 0.82rem;
     }
 
-    body[data-ui-mode="mobile"] #tree-card {
-      display: none;
-    }
-
     @media (max-width: 720px) {
-      .app-shell { padding: 10px 10px 88px; }
+      .app-shell { padding: 10px 10px 92px; gap: 10px; }
       .grid-2 { grid-template-columns: 1fr; }
       header.topbar { padding: 10px 12px; }
-      .global-search-wrap { max-width: 100%; width: 100%; }
-      .mindmap-stage { height: 370px; }
+      .global-search-wrap { max-width: 100%; width: 100%; flex-basis: 100%; }
+      .mindmap-stage { height: 360px; }
+      .cal-cell { min-height: 62px; padding: 4px; }
+      .cal-tag { font-size: 0.62rem; }
+      .recap-slides { grid-template-columns: 1fr; }
+      .budget-kpis { grid-template-columns: 1fr 1fr; }
     }
 
     .focus-bar {
@@ -440,76 +462,79 @@
       background: linear-gradient(90deg, var(--accent-soft), var(--bg-surface));
       border: 1px solid var(--accent);
       border-radius: var(--radius);
-      padding: 11px 14px;
+      padding: 12px 14px;
+      min-width: 0;
     }
 
     .focus-clock {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--accent);
-      min-width: 74px;
+      min-width: 68px;
     }
 
     .focus-suggestion-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 7px 11px;
       border-radius: 10px;
       background: var(--bg-card);
       border: 1px dashed var(--accent);
       font-size: 0.82rem;
       color: var(--text);
+      max-width: 100%;
     }
 
     .palace-tree-wrap {
       overflow-x: auto;
-      padding: 14px 10px;
+      padding: 12px 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.85);
+      max-width: 100%;
     }
 
-    .palace-tree { display: flex; align-items: center; gap: 28px; min-width: max-content; }
+    .palace-tree { display: flex; align-items: center; gap: 24px; min-width: max-content; }
 
     .tree-root {
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: var(--radius);
       background: var(--accent-soft);
       border: 2px solid var(--accent);
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       white-space: nowrap;
     }
 
     .tree-branches {
       display: grid;
-      gap: 14px;
+      gap: 12px;
       position: relative;
-      padding-left: 22px;
+      padding-left: 20px;
       border-left: 2px solid var(--accent);
     }
 
-    .tree-room-row { display: flex; align-items: flex-start; gap: 20px; position: relative; }
+    .tree-room-row { display: flex; align-items: flex-start; gap: 16px; position: relative; }
 
     .tree-room-row::before {
       content: "";
       position: absolute;
-      left: -22px;
+      left: -20px;
       top: 18px;
-      width: 22px;
+      width: 20px;
       height: 2px;
       background: var(--accent);
     }
 
     .tree-room-node {
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 11px;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
@@ -522,7 +547,7 @@
     .tree-tasks-col {
       display: grid;
       gap: 8px;
-      padding-left: 18px;
+      padding-left: 16px;
       border-left: 2px dashed var(--border);
     }
 
@@ -531,9 +556,9 @@
     .tree-task-branch::before {
       content: "";
       position: absolute;
-      left: -18px;
+      left: -16px;
       top: 14px;
-      width: 18px;
+      width: 16px;
       height: 2px;
       background: var(--border);
     }
@@ -548,14 +573,14 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      max-width: 290px;
+      max-width: 270px;
     }
 
     .tree-task-node.high { border-left: 3px solid var(--danger); }
     .tree-task-node.done { opacity: 0.55; text-decoration: line-through; }
 
     .tree-subtasks {
-      margin-left: 16px;
+      margin-left: 14px;
       padding-left: 10px;
       border-left: 1.5px dotted var(--text-muted);
       display: grid;
@@ -572,7 +597,8 @@
       border-radius: 10px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
+      max-width: 100%;
     }
 
     .room-chip.active { border-color: var(--accent); background: var(--accent-soft); }
@@ -581,6 +607,7 @@
       background: transparent;
       border: 0;
       padding: 2px 4px;
+      min-height: 32px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -589,8 +616,9 @@
     .room-chip-select:hover { background: transparent; }
 
     .room-chip-del {
-      padding: 2px 6px;
-      font-size: 0.76rem;
+      padding: 2px 7px;
+      font-size: 0.82rem;
+      min-height: 30px;
       border-radius: 7px;
       color: #fca5a5;
       border-color: rgba(239, 68, 68, 0.35);
@@ -603,6 +631,7 @@
       border-radius: calc(var(--radius) * 0.85);
       background: var(--bg-surface);
       border: 1px solid var(--border);
+      min-width: 0;
     }
 
     .task-item.overdue { border-color: rgba(239, 68, 68, 0.55); }
@@ -623,13 +652,13 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
-      padding-left: 6px;
+      font-size: 0.84rem;
+      padding-left: 4px;
     }
 
     .kanban-board {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 10px;
     }
 
@@ -641,6 +670,7 @@
       display: grid;
       gap: 8px;
       align-content: start;
+      min-width: 0;
     }
 
     .kanban-col-head {
@@ -655,7 +685,7 @@
     .cal-head { text-align: center; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
 
     .cal-cell {
-      min-height: 74px;
+      min-height: 72px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -666,17 +696,18 @@
       gap: 3px;
       text-align: left;
       cursor: pointer;
+      min-width: 0;
     }
 
     .cal-cell.other-month { opacity: 0.42; }
     .cal-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
     .cal-cell.selected { background: var(--accent-soft); border-color: var(--accent); }
 
-    .cal-day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+    .cal-day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 2px; }
     .cal-day-num { font-size: 0.78rem; font-weight: 700; }
 
     .free-badge {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       padding: 1px 4px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.18);
@@ -684,10 +715,10 @@
       border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
-    .cal-dots { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+    .cal-dots { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 0; }
 
     .cal-tag {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       padding: 1px 4px;
       border-radius: 4px;
       background: var(--accent-soft);
@@ -704,7 +735,7 @@
     .agenda-group { display: grid; gap: 8px; }
     .agenda-group h4 {
       margin: 4px 0 0;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--accent);
@@ -713,24 +744,26 @@
     .mm-maps-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .mm-map-pill {
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 0.8rem;
+      min-height: 34px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
     }
 
-    .mm-map-pill.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+    .mm-map-pill.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
 
     .mindmap-stage {
       position: relative;
-      height: 450px;
+      height: 430px;
       background: radial-gradient(circle at center, var(--accent-soft), var(--bg-surface) 72%);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.85);
       overflow: hidden;
       touch-action: none;
       cursor: grab;
+      width: 100%;
     }
 
     .mindmap-stage:active { cursor: grabbing; }
@@ -745,14 +778,14 @@
 
     .mm-node {
       position: absolute;
-      min-width: 108px;
-      max-width: 205px;
+      min-width: 104px;
+      max-width: 195px;
       padding: 8px 11px;
       border-radius: 12px;
       background: var(--bg-card);
       border: 1.5px solid var(--accent);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       cursor: move;
       user-select: none;
       touch-action: none;
@@ -795,7 +828,7 @@
       padding: 12px 14px;
       display: grid;
       gap: 6px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .coach-chat-log {
@@ -811,10 +844,10 @@
 
     .sleep-bars {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
       align-items: end;
-      height: 110px;
+      height: 112px;
       padding: 10px 8px 4px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -828,11 +861,12 @@
       gap: 4px;
       height: 100%;
       justify-content: flex-end;
+      min-width: 0;
     }
 
     .sleep-bar-fill {
       width: 100%;
-      max-width: 28px;
+      max-width: 26px;
       border-radius: 6px 6px 2px 2px;
       background: var(--accent);
       min-height: 6px;
@@ -842,20 +876,20 @@
     .breath-circle-wrap {
       display: grid;
       place-items: center;
-      height: 190px;
+      height: 185px;
       margin: 8px 0;
     }
 
     .breath-circle {
-      width: 96px;
-      height: 96px;
+      width: 94px;
+      height: 94px;
       border-radius: 50%;
       background: radial-gradient(circle, var(--accent), var(--accent-soft));
       border: 2px solid var(--accent);
       display: grid;
       place-items: center;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-align: center;
       box-shadow: 0 0 30px var(--accent-soft);
       transition: transform 4s ease-in-out;
@@ -864,7 +898,7 @@
     .breath-circle.inhale, .breath-circle.hold { transform: scale(1.65); }
     .breath-circle.exhale { transform: scale(1); }
 
-    .budget-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .budget-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 
     .budget-row {
       display: flex;
@@ -876,13 +910,14 @@
       border-radius: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
+      min-width: 0;
     }
 
     .amt-in { color: var(--ok); font-weight: 700; }
     .amt-out { color: #f87171; font-weight: 700; }
 
     .chat-box {
-      height: 280px;
+      height: 260px;
       overflow-y: auto;
       display: grid;
       gap: 8px;
@@ -893,12 +928,12 @@
     }
 
     .msg {
-      max-width: 85%;
+      max-width: 88%;
       padding: 8px 11px;
       border-radius: 12px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       white-space: pre-line;
     }
 
@@ -919,6 +954,8 @@
     .modal-card {
       width: 100%;
       max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
       background: var(--bg-surface);
       border: 1.5px solid var(--accent);
       border-radius: var(--radius);
@@ -930,17 +967,17 @@
 
     .toast {
       position: fixed;
-      bottom: 64px;
+      bottom: 72px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-card);
       border: 1px solid var(--accent);
       padding: 9px 14px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       z-index: 999;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      max-width: 90vw;
+      max-width: 92vw;
       text-align: center;
     }
   </style>
@@ -998,11 +1035,11 @@
 
     <section id="recap-banner" class="recap-banner">
       <div class="row" style="justify-content:space-between;">
-        <div>
+        <div style="min-width:0;flex:1;">
           <strong id="recap-headline" style="font-size:1rem;">✨ Ton Recap du jour</strong>
           <div id="recap-subtitle" style="font-size:0.82rem;color:var(--text-muted);"></div>
         </div>
-        <button type="button" id="btn-close-recap" style="padding:5px 10px;font-size:0.8rem;">Replier</button>
+        <button type="button" id="btn-close-recap" style="padding:6px 10px;font-size:0.8rem;min-height:34px;">Replier</button>
       </div>
       <div id="recap-slides" class="recap-slides"></div>
       <div id="recap-focus-list" class="recap-focus-list"></div>
@@ -1037,9 +1074,9 @@
 
     <section id="tab-palais" class="grid-2">
       <div class="focus-bar" style="grid-column: 1 / -1;">
-        <div class="row">
+        <div class="row" style="flex:1;">
           <span class="focus-clock" id="focus-clock-display">25:00</span>
-          <div>
+          <div style="min-width:0;flex:1;">
             <strong id="focus-task-label" style="font-size:0.92rem;">Session Focus prête</strong>
             <div style="font-size:0.78rem;color:var(--text-muted);">Choisis une durée ou lance depuis une tâche</div>
           </div>
@@ -1062,13 +1099,13 @@
 
       <div id="tree-card" class="card col" style="grid-column: 1 / -1;">
         <div class="row" style="justify-content:space-between;">
-          <strong>🌳 Vue d'ensemble du Palais (embranchements)</strong>
+          <strong>🌳 Vue d'ensemble du Palais</strong>
           <div class="row">
             <label class="row" style="gap:6px;font-size:0.82rem;color:var(--text-muted);">
               <input id="tree-show-done" type="checkbox" />
-              Afficher les terminées
+              Terminées
             </label>
-            <button type="button" id="btn-toggle-tree">Masquer l'arbre</button>
+            <button type="button" id="btn-toggle-tree" style="padding:6px 10px;font-size:0.8rem;min-height:34px;">Masquer</button>
           </div>
         </div>
         <div id="palace-tree-wrap" class="palace-tree-wrap">
@@ -1083,8 +1120,8 @@
         </div>
         <div id="rooms-list" class="row"></div>
         <form id="room-form" class="row" style="margin-top:4px;">
-          <input id="room-icon" type="text" value="🏛️" maxlength="4" style="width:56px;text-align:center;" />
-          <input id="room-name" type="text" required placeholder="Nouvelle pièce (ex. Bureau, Atelier...)" style="flex:1;min-width:150px;" />
+          <input id="room-icon" type="text" value="🏛️" maxlength="4" style="width:58px;text-align:center;" />
+          <input id="room-name" type="text" required placeholder="Nouvelle pièce (ex. Bureau, Atelier...)" style="flex:1;min-width:140px;" />
           <button type="submit" class="primary">Ajouter</button>
         </form>
       </div>
@@ -1094,7 +1131,7 @@
         <form id="task-form" class="col">
           <input id="task-title" type="text" required placeholder="Titre de la tâche..." />
           <div class="row">
-            <input id="task-locus" type="text" placeholder="Repère visuel / locus" style="flex:1;min-width:140px;" />
+            <input id="task-locus" type="text" placeholder="Repère visuel / locus" style="flex:1;min-width:130px;" />
             <select id="task-priority">
               <option value="low">Priorité basse</option>
               <option value="normal" selected>Priorité normale</option>
@@ -1116,7 +1153,7 @@
               <option value="120">2 h</option>
               <option value="180">3 h</option>
             </select>
-            <input id="task-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:140px;" />
+            <input id="task-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:130px;" />
           </div>
           <textarea id="task-note" rows="2" placeholder="Note ou contexte..."></textarea>
           <button type="submit" class="primary">Enregistrer la tâche</button>
@@ -1157,14 +1194,14 @@
             <option value="shared">Commun uniquement</option>
             <option value="private">Privé uniquement</option>
           </select>
-          <button type="button" id="btn-refresh-gcal" style="font-size:0.82rem;">🔄 Sync Google iCal</button>
+          <button type="button" id="btn-refresh-gcal" style="font-size:0.82rem;">🔄 Sync iCal</button>
           <button type="button" id="btn-enable-notif" style="font-size:0.82rem;">🔔 Rappels</button>
-          <button type="button" id="btn-export-ics" style="font-size:0.82rem;opacity:0.8;">Export .ics</button>
+          <button type="button" id="btn-export-ics" style="font-size:0.82rem;">Export .ics</button>
         </div>
       </div>
 
       <form id="quick-event-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
-        <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:160px;" />
+        <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:150px;" />
         <input id="qe-date" type="date" required />
         <input id="qe-time" type="time" />
         <select id="qe-duration">
@@ -1183,14 +1220,14 @@
       <div class="row" style="justify-content:space-between;">
         <div class="row">
           <button type="button" id="btn-cal-prev">◀</button>
-          <strong id="cal-period-label" style="min-width:155px;text-align:center;"></strong>
+          <strong id="cal-period-label" style="min-width:140px;text-align:center;"></strong>
           <button type="button" id="btn-cal-next">▶</button>
           <button type="button" id="btn-cal-today" style="font-size:0.82rem;">Aujourd'hui</button>
-          <span class="pill" style="font-size:0.74rem;">💚 Libre = journée dégagée à deux</span>
+          <span class="pill" style="font-size:0.74rem;">💚 Libre = journée dégagée</span>
         </div>
         <div class="row">
           <span id="cal-selected-day-label" style="font-size:0.84rem;color:var(--accent);"></span>
-          <button type="button" id="btn-cal-clear-day" class="hidden" style="font-size:0.78rem;padding:4px 8px;">Voir tout</button>
+          <button type="button" id="btn-cal-clear-day" class="hidden" style="font-size:0.78rem;padding:4px 8px;min-height:32px;">Voir tout</button>
         </div>
       </div>
 
@@ -1206,13 +1243,14 @@
             <input id="mm-only-room" type="checkbox" />
             Pièce active uniquement
           </label>
-          <button type="button" id="btn-new-mindmap">+ Nouvelle carte</button>
+          <button type="button" id="btn-new-mindmap" class="primary">+ Nouvelle carte</button>
           <button type="button" id="btn-dup-mindmap">Cloner carte</button>
+          <button type="button" id="btn-del-mindmap" class="danger">🗑️ Suppr. carte</button>
         </div>
         <div class="row">
-          <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:150px;" />
-          <input id="mm-node-icon" type="text" value="💡" maxlength="4" style="width:48px;text-align:center;" title="Icône du nœud" />
-          <input id="mm-node-color" type="color" value="#38bdf8" style="width:42px;height:40px;padding:2px;" title="Couleur du nœud" />
+          <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:145px;" />
+          <input id="mm-node-icon" type="text" value="💡" maxlength="4" style="width:50px;text-align:center;" title="Icône du nœud" />
+          <input id="mm-node-color" type="color" value="#38bdf8" style="width:44px;height:42px;padding:2px;" title="Couleur du nœud" />
           <button type="button" id="btn-add-mm-node" class="primary">+ Nœud 3D</button>
         </div>
       </div>
@@ -1220,29 +1258,29 @@
       <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
         <div class="mm-maps-bar" id="mm-maps-pills"></div>
         <div class="row" style="gap:6px;">
-          <button type="button" id="btn-link-mm-node">Relier 2 nœuds</button>
-          <button type="button" id="btn-bridge-mm-map">Pont vers autre carte</button>
-          <button type="button" id="btn-node-to-task">→ Tâche ancrée</button>
-          <button type="button" id="btn-node-to-budget">→ Ligne budget</button>
-          <button type="button" id="btn-del-mm-node" class="danger">Suppr. nœud</button>
+          <button type="button" id="btn-link-mm-node" style="min-height:36px;font-size:0.82rem;">Relier 2 nœuds</button>
+          <button type="button" id="btn-bridge-mm-map" style="min-height:36px;font-size:0.82rem;">Pont vers autre carte</button>
+          <button type="button" id="btn-node-to-task" style="min-height:36px;font-size:0.82rem;">→ Tâche ancrée</button>
+          <button type="button" id="btn-node-to-budget" style="min-height:36px;font-size:0.82rem;">→ Ligne budget</button>
+          <button type="button" id="btn-del-mm-node" class="danger" style="min-height:36px;font-size:0.82rem;">Suppr. nœud</button>
         </div>
       </div>
 
       <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
-        <div class="row" style="flex:1;min-width:210px;">
-          <input id="mm-search-input" type="search" placeholder="🔍 Rechercher un mot dans la carte 3D..." style="flex:1;min-width:160px;" />
+        <div class="row" style="flex:1;min-width:200px;">
+          <input id="mm-search-input" type="search" placeholder="🔍 Rechercher dans la carte 3D..." style="flex:1;min-width:140px;" />
           <span id="mm-search-count" style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap;">0 résultat</span>
-          <button type="button" id="btn-mm-search-next" style="padding:6px 10px;font-size:0.82rem;">Suivant</button>
-          <button type="button" id="btn-mm-search-clear" style="padding:6px 10px;font-size:0.82rem;">Effacer</button>
+          <button type="button" id="btn-mm-search-next" style="padding:6px 10px;font-size:0.82rem;min-height:36px;">Suivant</button>
+          <button type="button" id="btn-mm-search-clear" style="padding:6px 10px;font-size:0.82rem;min-height:36px;">Effacer</button>
         </div>
         <div class="row" style="gap:6px;">
           <select id="mm-drag-mode" title="Action au glisser sur le fond">
             <option value="orbit" selected>Fond : Tourner 360°</option>
             <option value="pan">Fond : Déplacer (Pan)</option>
           </select>
-          <button type="button" id="btn-mm-zoom-in" style="padding:6px 10px;font-size:0.82rem;">Zoom +</button>
-          <button type="button" id="btn-mm-zoom-out" style="padding:6px 10px;font-size:0.82rem;">Zoom -</button>
-          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer</button>
+          <button type="button" id="btn-mm-zoom-in" style="padding:6px 10px;font-size:0.82rem;min-height:36px;">Zoom +</button>
+          <button type="button" id="btn-mm-zoom-out" style="padding:6px 10px;font-size:0.82rem;min-height:36px;">Zoom -</button>
+          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;min-height:36px;">Recentrer</button>
         </div>
       </div>
 
@@ -1250,7 +1288,7 @@
         <svg id="mindmap-svg"></svg>
       </div>
       <small style="color:var(--text-muted);">
-        Glisse un nœud directement pour le déplacer • Clique un nœud puis « Suppr. nœud » pour le retirer • Glisse le fond pour tourner à 360° (Shift pour déplacer la vue).
+        Glisse un nœud pour le déplacer • Clique une carte puis « Suppr. carte » pour supprimer la carte entière • Glisse le fond pour tourner à 360° (Shift pour déplacer la vue).
       </small>
     </section>
 
@@ -1265,7 +1303,7 @@
         </div>
         <div class="coach-box" id="water-science-box">
           <strong>🔬 Note scientifique : <span id="water-science-score">-- / 100</span></strong>
-          <div id="water-science-text">Enregistre ta première boisson pour obtenir une évaluation physiologique de ton hydratation.</div>
+          <div id="water-science-text">Enregistre ta première boisson pour obtenir une évaluation de ton hydratation.</div>
         </div>
         <div class="row">
           <button type="button" data-quick-drink="Eau:250">+250 ml Eau</button>
@@ -1342,7 +1380,7 @@
 
           <div class="coach-box" id="sleep-coach-box">
             <strong>🧠 Analyse scientifique du sommeil</strong>
-            <div id="sleep-coach-text">Enregistre ta première nuit pour recevoir une analyse sur ta durée (repère 7–9 h) et ta régularité circadienne.</div>
+            <div id="sleep-coach-text">Enregistre ta première nuit pour recevoir une analyse sur ta durée et ta régularité.</div>
           </div>
         </div>
         <div id="sleep-bars" class="sleep-bars"></div>
@@ -1366,12 +1404,12 @@
         </div>
 
         <form id="workout-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
-          <input id="wf-title" type="text" required placeholder="Exercice (ex. Développé haltères, Tractions...)" style="flex:2;min-width:170px;" />
-          <input id="wf-sets" type="number" min="1" max="12" value="4" style="width:72px;" title="Séries" />
+          <input id="wf-title" type="text" required placeholder="Exercice (ex. Développé haltères, Tractions...)" style="flex:2;min-width:150px;" />
+          <input id="wf-sets" type="number" min="1" max="12" value="4" style="width:74px;" title="Séries" />
           <span style="font-size:0.82rem;color:var(--text-muted);">séries ×</span>
-          <input id="wf-reps" type="number" min="1" max="100" value="10" style="width:74px;" title="Répétitions" />
+          <input id="wf-reps" type="number" min="1" max="100" value="10" style="width:76px;" title="Répétitions" />
           <span style="font-size:0.82rem;color:var(--text-muted);">reps @</span>
-          <input id="wf-weight" type="number" min="0" max="400" step="0.5" value="20" style="width:78px;" title="Charge kg" />
+          <input id="wf-weight" type="number" min="0" max="400" step="0.5" value="20" style="width:80px;" title="Charge kg" />
           <span style="font-size:0.82rem;color:var(--text-muted);">kg</span>
           <select id="wf-rest" title="Temps de repos auto">
             <option value="60">Repos 60s</option>
@@ -1411,7 +1449,7 @@
           <option value="income">Entrée (+)</option>
         </select>
         <input id="bf-amount" type="number" step="0.01" min="0.01" required placeholder="Montant €" style="width:120px;" />
-        <input id="bf-label" type="text" required placeholder="Libellé (ex. Matériaux, Abonnement...)" style="flex:1;min-width:160px;" />
+        <input id="bf-label" type="text" required placeholder="Libellé (ex. Matériaux, Abonnement...)" style="flex:1;min-width:150px;" />
         <select id="bf-category">
           <option value="Logement / Travaux">Logement / Travaux</option>
           <option value="Courses">Courses</option>
@@ -1458,7 +1496,7 @@
       <div class="card col">
         <div class="row" style="justify-content:space-between;">
           <strong>📜 Journal d'activité du Palais Commun</strong>
-          <button type="button" id="btn-clear-activity" style="padding:4px 8px;font-size:0.78rem;">Effacer</button>
+          <button type="button" id="btn-clear-activity" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">Effacer</button>
         </div>
         <div id="activity-log" class="chat-box"></div>
       </div>
@@ -1609,7 +1647,7 @@
     <div class="modal-card" style="text-align:center;">
       <div class="row" style="justify-content:space-between;">
         <strong>🌬️ Pause respiration & relâchement</strong>
-        <button type="button" id="btn-close-breathe" style="padding:4px 9px;">✕</button>
+        <button type="button" id="btn-close-breathe" style="padding:4px 9px;min-height:34px;">✕</button>
       </div>
       <p style="margin:0;font-size:0.85rem;color:var(--text-muted);">
         Suis le rythme du cercle pendant 1 minute pour faire redescendre la pression.
@@ -1629,11 +1667,11 @@
     <div class="modal-card">
       <div class="row" style="justify-content:space-between;">
         <strong>✏️ Modifier la tâche ancrée</strong>
-        <button type="button" id="btn-close-modal" style="padding:4px 9px;">✕</button>
+        <button type="button" id="btn-close-modal" style="padding:4px 9px;min-height:34px;">✕</button>
       </div>
       <input id="qm-title" type="text" placeholder="Titre..." />
       <div class="row">
-        <input id="qm-locus" type="text" placeholder="Repère visuel / locus..." style="flex:1;min-width:140px;" />
+        <input id="qm-locus" type="text" placeholder="Repère visuel / locus..." style="flex:1;min-width:130px;" />
         <select id="qm-priority">
           <option value="low">Basse</option>
           <option value="normal">Normale</option>
@@ -1655,7 +1693,7 @@
           <option value="120">2 h</option>
           <option value="180">3 h</option>
         </select>
-        <input id="qm-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:140px;" />
+        <input id="qm-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:130px;" />
       </div>
       <textarea id="qm-note" rows="2" placeholder="Note ou contexte..."></textarea>
       <div class="row" style="justify-content:space-between;">
@@ -2307,11 +2345,9 @@
 
       const dateFr = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
       document.getElementById("recap-headline").textContent = isEvening
-        ? `🌙 Synthèse de fin de journée — ${pseudo}`
-        : `✨ Recap du jour de ${pseudo}`;
-      document.getElementById("recap-subtitle").textContent = isEvening
-        ? `${dateFr} • Ce qui reste à boucler ou peut passer sereinement à demain`
-        : `${dateFr.charAt(0).toUpperCase() + dateFr.slice(1)} — ton point d'étape en un coup d'œil`;
+        ? `🌙 Fin de journée — ${pseudo}`
+        : `✨ Recap — ${pseudo}`;
+      document.getElementById("recap-subtitle").textContent = `${dateFr.charAt(0).toUpperCase() + dateFr.slice(1)}`;
 
       const budgetMode = state.style.recapBudget || "exact";
       let budgetCardHtml = "";
@@ -2327,12 +2363,12 @@
 
       document.getElementById("recap-slides").innerHTML = `
         <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">🎯 ${isEvening ? "Reste du jour / urgent" : "À traiter aujourd'hui"}</small>
+          <small style="color:var(--text-muted);">🎯 ${isEvening ? "Reste / urgent" : "À traiter"}</small>
           <div class="recap-big-num">${dueTodayOrLate.length + highPrio.length}</div>
           <small>${dueTodayOrLate.length} datée(s) • ${highPrio.length} priorité haute</small>
         </div>
         <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">💧 Hydratation du jour</small>
+          <small style="color:var(--text-muted);">💧 Hydratation</small>
           <div class="recap-big-num">${todayWater} ml</div>
           <small>Objectif : ${waterGoal} ml (${Math.min(100, Math.round((todayWater / waterGoal) * 100))} %)</small>
         </div>
@@ -2356,7 +2392,7 @@
           <span class="recap-chip">
             <input type="checkbox" data-recap-check="${t.id}" />
             <span style="cursor:pointer;" data-recap-open="${t.id}">${escapeHtml(t.title)}</span>
-            ${isEvening ? `<button type="button" data-recap-tomorrow="${t.id}" style="padding:1px 6px;font-size:0.7rem;min-height:24px;">→ Demain</button>` : ""}
+            ${isEvening ? `<button type="button" data-recap-tomorrow="${t.id}" style="padding:2px 7px;font-size:0.72rem;min-height:26px;">→ Demain</button>` : ""}
           </span>`
         )
         .join("");
@@ -2481,7 +2517,7 @@
       if (!spaceRooms.length) {
         container.innerHTML = `
           <div class="tree-root">🏛️ ${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div>
-          <small style="color:var(--text-muted);">Ajoute une première pièce pour déployer les embranchements.</small>`;
+          <small style="color:var(--text-muted);">Ajoute une pièce pour voir l'arbre.</small>`;
         return;
       }
 
@@ -2497,10 +2533,9 @@
                     const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
                     return `
                       <div class="tree-task-branch">
-                        <div class="tree-task-node ${t.done ? "done" : ""} ${t.priority === "high" ? "high" : ""}" data-tree-edit="${t.id}" title="Cliquer pour modifier">
-                          <span data-tree-check="${t.id}" title="Cocher / décocher" style="padding:0 4px;">${t.done ? "✅" : "○"}</span>
+                        <div class="tree-task-node ${t.done ? "done" : ""} ${t.priority === "high" ? "high" : ""}" data-tree-edit="${t.id}">
+                          <span data-tree-check="${t.id}" style="padding:0 3px;">${t.done ? "✅" : "○"}</span>
                           <span>${escapeHtml(t.title)}</span>
-                          ${t.locus ? `<small style="color:var(--accent);">📍${escapeHtml(t.locus)}</small>` : ""}
                         </div>
                         ${subs.length ? `<div class="tree-subtasks">${subs.map((s) => `<div>${s.done ? "✓" : "•"} ${escapeHtml(s.text)}</div>`).join("")}</div>` : ""}
                       </div>`;
@@ -2555,10 +2590,10 @@
       }
 
       chatRoomSel.innerHTML = '<option value="">Sans pièce</option>' + spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
-      budgetRoomSel.innerHTML = '<option value="">Pièce / Projet (optionnel)</option>' + spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
+      budgetRoomSel.innerHTML = '<option value="">Pièce (optionnel)</option>' + spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
 
       if (!spaceRooms.length) {
-        container.innerHTML = '<small style="color:var(--text-muted);">Aucune pièce dans cet espace. Crée la première ci-dessous.</small>';
+        container.innerHTML = '<small style="color:var(--text-muted);">Aucune pièce dans cet espace.</small>';
         return;
       }
 
@@ -2570,7 +2605,7 @@
               <span>${escapeHtml(r.icon || "🏛️")}</span>
               <span>${escapeHtml(r.name)}</span>
             </button>
-            <button type="button" class="room-chip-del" data-del-room="${r.id}" title="Supprimer la pièce" style="min-height:26px;">×</button>
+            <button type="button" class="room-chip-del" data-del-room="${r.id}" title="Supprimer la pièce">×</button>
           </span>`
         )
         .join("");
@@ -2590,7 +2625,7 @@
           const room = state.rooms.find((x) => x.id === roomId);
           if (!room) return;
           const linkedTasks = state.tasks.filter((t) => t.room_id === roomId);
-          const msg = linkedTasks.length ? `Supprimer la pièce « ${room.name} » ainsi que ses ${linkedTasks.length} tâche(s) ?` : `Supprimer la pièce « ${room.name} » ?`;
+          const msg = linkedTasks.length ? `Supprimer « ${room.name} » et ses ${linkedTasks.length} tâche(s) ?` : `Supprimer « ${room.name} » ?`;
           if (!confirm(msg)) return;
 
           state.tasks = state.tasks.filter((t) => t.room_id !== roomId);
@@ -2621,15 +2656,15 @@
       return `
         <div class="task-item ${t.done ? "done" : ""} ${overdue ? "overdue" : ""}">
           <div class="task-top">
-            <label class="row" style="gap:8px;cursor:pointer;">
+            <label class="row" style="gap:8px;cursor:pointer;flex:1;">
               <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} />
               <span class="task-title">${escapeHtml(t.title)}</span>
             </label>
             <div class="row" style="gap:4px;">
-              <button type="button" data-pomo-task="${t.id}" title="Lancer session Focus" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">▶ Focus</button>
-              <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">Modifier</button>
-              ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">→ Commun</button>` : ""}
-              <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">Suppr.</button>
+              <button type="button" data-pomo-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">▶ Focus</button>
+              <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">Modifier</button>
+              ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">→ Commun</button>` : ""}
+              <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">Suppr.</button>
             </div>
           </div>
           <div class="meta">
@@ -2666,7 +2701,7 @@
       });
 
       if (!items.length) {
-        list.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche à afficher ici.</small>';
+        list.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche ici.</small>';
         return;
       }
 
@@ -2678,7 +2713,7 @@
         list.innerHTML = `
           <div class="kanban-board">
             <div class="kanban-col"><div class="kanban-col-head"><span>📋 À faire</span><span>${todo.length}</span></div>${todo.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
-            <div class="kanban-col"><div class="kanban-col-head"><span>🔥 Priorité / En cours</span><span>${doing.length}</span></div>${doing.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
+            <div class="kanban-col"><div class="kanban-col-head"><span>🔥 Priorité haute</span><span>${doing.length}</span></div>${doing.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
             <div class="kanban-col"><div class="kanban-col-head"><span>✅ Terminé</span><span>${done.length}</span></div>${done.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
           </div>`;
       } else {
@@ -2730,7 +2765,7 @@
           task.space_id = "space-shared";
           task.room_id = sharedRoom.id;
           task.updated_at = new Date().toISOString();
-          logActivity(`Tâche partagée dans le Palais Commun : « ${task.title} »`, "space-shared");
+          logActivity(`Tâche partagée : « ${task.title} »`, "space-shared");
           saveCache();
           renderAll();
           await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
@@ -2800,7 +2835,7 @@
         monday.setDate(cursor.getDate() - dayOfWeek);
         const sunday = new Date(monday);
         sunday.setDate(monday.getDate() + 6);
-        periodLabel.textContent = `Semaine du ${monday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} au ${sunday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
+        periodLabel.textContent = `${monday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} – ${sunday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
         for (let i = 0; i < 7; i++) {
           const d = new Date(monday);
           d.setDate(monday.getDate() + i);
@@ -2838,7 +2873,7 @@
               </div>
               <div class="cal-dots">
                 ${dayItems.slice(0, 3).map((t) => `<span class="cal-tag ${t.isGoogle ? "gcal" : t.space_id === "space-shared" ? "shared" : ""}">${t.isGoogle ? "G " : ""}${escapeHtml(t.title)}</span>`).join("")}
-                ${dayItems.length > 3 ? `<small style="color:var(--text-muted);font-size:0.68rem;">+${dayItems.length - 3}</small>` : ""}
+                ${dayItems.length > 3 ? `<small style="color:var(--text-muted);font-size:0.65rem;">+${dayItems.length - 3}</small>` : ""}
               </div>
             </button>`;
         })
@@ -2868,7 +2903,7 @@
       const selLabel = document.getElementById("cal-selected-day-label");
       const clearBtn = document.getElementById("btn-cal-clear-day");
       if (state.calSelectedDate) {
-        selLabel.textContent = "Filtre jour : " + state.calSelectedDate;
+        selLabel.textContent = "Filtre : " + state.calSelectedDate;
         clearBtn.classList.remove("hidden");
       } else {
         selLabel.textContent = "";
@@ -2902,17 +2937,17 @@
                 return `
                   <div class="task-item ${t.done ? "done" : ""}">
                     <div class="task-top">
-                      <label class="row" style="gap:8px;cursor:pointer;">
+                      <label class="row" style="gap:8px;cursor:pointer;flex:1;">
                         ${!t.isGoogle && !t.isRecurringPreview ? `<input type="checkbox" data-agenda-toggle="${realId}" ${t.done ? "checked" : ""} />` : "<span>•</span>"}
                         <strong>${escapeHtml(t.title)}</strong>
                       </label>
                       <div class="row" style="gap:6px;">
-                        ${!t.isGoogle && !t.isRecurringPreview ? `<button type="button" data-agenda-claim="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">${isMine ? "✓ Pris par moi" : "🙋 Je prends"}</button><button type="button" data-agenda-plus1="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">+1 jour</button><button type="button" data-agenda-edit="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">Modifier</button>` : ""}
+                        ${!t.isGoogle && !t.isRecurringPreview ? `<button type="button" data-agenda-claim="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">${isMine ? "✓ Moi" : "🙋 Prendre"}</button><button type="button" data-agenda-plus1="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">+1j</button><button type="button" data-agenda-edit="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">Modifier</button>` : ""}
                       </div>
                     </div>
                     <div class="meta">
-                      <span>${t.isGoogle ? "📆 Google Calendar" : "🏛️ " + escapeHtml(getSpaceLabel(t.space_id))}</span>
-                      <span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")} (${t.durationMin || 60} min)</span>
+                      <span>${t.isGoogle ? "📆 Google" : "🏛️ " + escapeHtml(getSpaceLabel(t.space_id))}</span>
+                      <span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")} (${t.durationMin || 60}m)</span>
                       ${t.isRecurringPreview ? `<span>🔁 Récurrence</span>` : ""}
                       ${t.assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(t.assignee)}</span>` : ""}
                     </div>
@@ -3034,6 +3069,20 @@
       else countEl.textContent = `${mmCam.searchIndex + 1} / ${mmCam.searchMatches.length}`;
     }
 
+    function createDefaultMindmapForSpace(spaceId, roomId = null) {
+      const activeRoom = state.rooms.find((r) => r.id === roomId);
+      return {
+        id: crypto.randomUUID(),
+        space_id: spaceId,
+        room_id: roomId || null,
+        title: activeRoom ? `Carte 3D — ${activeRoom.name}` : "Carte Principale 3D",
+        nodes: [normalizeNode3D({ id: crypto.randomUUID(), label: activeRoom ? activeRoom.name : "Idée centrale", icon: activeRoom?.icon || "🧠", color: "#38bdf8", x3: 0, y3: 0, z3: 0 }, 0)],
+        edges: [],
+        created_by: state.user ? state.user.id : "local",
+        updated_at: new Date().toISOString()
+      };
+    }
+
     function renderMindmaps() {
       const select = document.getElementById("mindmap-select");
       const pillsEl = document.getElementById("mm-maps-pills");
@@ -3048,17 +3097,7 @@
       }
 
       if (!maps.length) {
-        const activeRoom = state.rooms.find((r) => r.id === state.activeRoomId);
-        const newMap = {
-          id: crypto.randomUUID(),
-          space_id: state.activeSpaceId,
-          room_id: state.activeRoomId || null,
-          title: activeRoom ? `Carte 3D — ${activeRoom.name}` : "Carte Principale 3D",
-          nodes: [normalizeNode3D({ id: crypto.randomUUID(), label: activeRoom ? activeRoom.name : "Idée centrale", icon: activeRoom?.icon || "🧠", color: "#38bdf8", x3: 0, y3: 0, z3: 0 }, 0)],
-          edges: [],
-          created_by: state.user ? state.user.id : "local",
-          updated_at: new Date().toISOString()
-        };
+        const newMap = createDefaultMindmapForSpace(state.activeSpaceId, state.activeRoomId);
         state.mindmaps.push(newMap);
         maps = [newMap];
         saveCache();
@@ -3090,7 +3129,7 @@
 
       const rect = stage.getBoundingClientRect();
       const width = rect.width || stage.clientWidth || 680;
-      const height = rect.height || stage.clientHeight || 450;
+      const height = rect.height || stage.clientHeight || 430;
 
       const projected = new Map();
       currentMap.nodes.forEach((node) => projected.set(node.id, { node, ...project3D(node, width, height) }));
@@ -3237,7 +3276,7 @@
       const sodaMl = todayLogs.filter((w) => w.drink === "Soda").reduce((s, w) => s + Number(w.ml || 0), 0);
 
       if (!totalMl) {
-        return { score: "-- / 100", summary: "Aucune boisson enregistrée aujourd'hui. Commence par un verre d'eau (250–300 ml) au réveil ou entre deux tâches." };
+        return { score: "-- / 100", summary: "Aucune boisson enregistrée aujourd'hui." };
       }
 
       const ratioGoal = Math.min(1, totalMl / Math.max(1000, goalMl));
@@ -3248,10 +3287,10 @@
       let score = Math.round(ratioGoal * 75 + pureRatio * 25 - sodaPenalty - caffeinePenalty);
       score = Math.max(0, Math.min(100, score));
 
-      const notes = [`Volume : ${totalMl} ml / ${goalMl} ml (${Math.round(ratioGoal * 100)} %).`];
-      if (pureRatio >= 0.75) notes.push("Excellente dominante d'eau/tisane favorisant l'équilibre électrolytique sans pic glycémique.");
-      if (sodaMl > 0) notes.push(`Soda détecté (${sodaMl} ml) : apport en sucres rapides/additifs qui réduit la qualité d'hydratation nette ; compense avec de l'eau plate.`);
-      if (caffeineMl > 400) notes.push(`Caféine élevée (${caffeineMl} ml) : garde l'eau en base et évite la caféine en fin d'après-midi pour protéger le sommeil.`);
+      const notes = [`${totalMl} ml / ${goalMl} ml (${Math.round(ratioGoal * 100)} %).`];
+      if (pureRatio >= 0.75) notes.push("Bonne dominante d'eau / tisane.");
+      if (sodaMl > 0) notes.push(`Soda (${sodaMl} ml) : compense avec de l'eau.`);
+      if (caffeineMl > 400) notes.push(`Caféine (${caffeineMl} ml) : garde l'eau en base.`);
 
       return { score: `${score} / 100`, summary: notes.join(" ") };
     }
@@ -3276,8 +3315,8 @@
 
       if (!last7.length) {
         avgLabel.textContent = "Aucune donnée";
-        coachText.textContent = "Enregistre ta première nuit pour recevoir une analyse sur ta durée (repère 7–9 h) et ta régularité circadienne.";
-        barsEl.innerHTML = '<small style="color:var(--text-muted);grid-column:1/-1;text-align:center;">7 dernières nuits — aucune donnée enregistrée</small>';
+        coachText.textContent = "Enregistre une nuit pour voir la durée estimée et des repères d'hygiène du sommeil.";
+        barsEl.innerHTML = '<small style="color:var(--text-muted);grid-column:1/-1;text-align:center;">7 dernières nuits — aucune donnée</small>';
         return;
       }
 
@@ -3285,15 +3324,9 @@
       const avgQual = Math.round((last7.reduce((s, x) => s + Number(x.quality || 4), 0) / last7.length) * 10) / 10;
       avgLabel.textContent = `Moy. 7j : ${avgHours} h • Qualité ${avgQual}/5`;
 
-      const advices = [];
-      if (avgHours < 7) advices.push(`Durée moyenne sous le repère de 7 h (${avgHours} h) : avance ton coucher de 20–30 min.`);
-      else if (avgHours > 9.5) advices.push(`Durée moyenne élevée (${avgHours} h) : surveille l'inertie au réveil et la régularité de l'heure de lever.`);
-      else advices.push(`Durée moyenne dans la zone optimale de 7–9 h (${avgHours} h).`);
-
-      const lateScreens = last7.filter((x) => x.factor === "Écrans tard").length;
-      const lateCaff = last7.filter((x) => x.factor === "Caféine tardive").length;
-      if (lateScreens >= 2) advices.push("Écrans tardifs relevés plusieurs fois : la lumière vive en soirée retarde la sécrétion de mélatonine.");
-      if (lateCaff >= 2) advices.push("Caféine tardive fréquente : la demi-vie de la caféine (5–7 h) peut fragmenter le sommeil profond.");
+      const advices = [`Moyenne : ${avgHours} h (repère général : 7–9 h).`];
+      if (last7.filter((x) => x.factor === "Écrans tard").length >= 2) advices.push("Écrans tardifs notés plusieurs fois.");
+      if (last7.filter((x) => x.factor === "Caféine tardive").length >= 2) advices.push("Caféine tardive notée plusieurs fois.");
       coachText.textContent = advices.join(" ");
 
       barsEl.innerHTML = last7
@@ -3301,10 +3334,10 @@
           const h = Math.max(8, Math.min(100, Math.round((Number(log.hours || 7) / 10) * 100)));
           const shortDate = (log.date || "").slice(5);
           return `
-            <div class="sleep-bar-col" title="${escapeHtml(log.date)} : ${log.hours}h (${log.factor || ""})">
-              <small style="font-size:0.68rem;color:var(--text-muted);">${log.hours}h</small>
+            <div class="sleep-bar-col" title="${escapeHtml(log.date)} : ${log.hours}h">
+              <small style="font-size:0.65rem;color:var(--text-muted);">${log.hours}h</small>
               <div class="sleep-bar-fill" style="height:${h}%;"></div>
-              <small style="font-size:0.68rem;color:var(--text-muted);">${escapeHtml(shortDate)}</small>
+              <small style="font-size:0.65rem;color:var(--text-muted);">${escapeHtml(shortDate)}</small>
             </div>`;
         })
         .join("");
@@ -3315,7 +3348,7 @@
         state.coachChat.push({
           id: crypto.randomUUID(),
           role: "coach",
-          text: "Salut ! Je suis ton coach sport local. Indique-moi ton équipement (ex. haltères, élastiques, poids du corps), ton poids (kg), ta taille (cm) et ton objectif — je te construis une séance adaptée."
+          text: "Indique-moi ton équipement (haltères, élastiques, poids du corps), ton poids (kg), ta taille (cm) et ton objectif."
         });
       }
     }
@@ -3334,38 +3367,21 @@
       if (/haltère|dumbbell|banc|kettlebell|élastique|barre|poids du corps|traction|chaise/i.test(lower)) {
         state.coachProfile.equipment = userText;
       }
-      if (/perte|sèche|maigrir|muscle|force|cardio|mobilité|souplesse/i.test(lower)) {
-        state.coachProfile.goal = userText;
-      }
-
-      const missing = [];
-      if (!state.coachProfile.equipment) missing.push("ton équipement");
-      if (!state.coachProfile.weightKg) missing.push("ton poids");
-      if (!state.coachProfile.heightCm) missing.push("ta taille");
 
       let imcInfo = "";
       if (state.coachProfile.weightKg && state.coachProfile.heightCm) {
         const m = state.coachProfile.heightCm / 100;
         const imc = (state.coachProfile.weightKg / (m * m)).toFixed(1);
-        imcInfo = `Profil enregistré : ${state.coachProfile.weightKg} kg pour ${state.coachProfile.heightCm} cm (IMC repère ${imc}). `;
+        imcInfo = `Profil : ${state.coachProfile.weightKg} kg, ${state.coachProfile.heightCm} cm (IMC ${imc}). `;
       }
 
-      const hasDumbbells = /haltère|dumbbell|banc/i.test(state.coachProfile.equipment + " " + lower);
-      const hasBands = /élastique|bande/i.test(state.coachProfile.equipment + " " + lower);
-
-      let program = "";
-      if (hasDumbbells) {
-        program = "Séance proposée : 1) Développé haltères 4×8–12 (repos 90s) • 2) Rowing un bras haltère 4×10/côté • 3) Goblet squat ou fentes 3×12 • 4) Gainage planche 3×45s.";
-      } else if (hasBands) {
-        program = "Séance proposée : 1) Pompes ou développé élastique 4×10–15 • 2) Tirage horizontal élastique 4×12–15 • 3) Squat à l'élastique 3×15 • 4) Gainage latéral 3×30s/côté.";
-      } else {
-        program = "Séance proposée (poids du corps) : 1) Pompes (ou inclinées) 4×8–15 (repos 75s) • 2) Squats contrôlés 4×12–20 • 3) Rowing table/serviette ou superman dos 3×12 • 4) Gainage ventral 3×45s.";
+      if (/haltère|dumbbell|banc/i.test(state.coachProfile.equipment + " " + lower)) {
+        return `${imcInfo}Séance haltères : Développé 4×8–12 (repos 90s), Rowing un bras 4×10/côté, Goblet squat 3×12, Gainage 3×45s.`;
       }
-
-      if (missing.length) {
-        return `${imcInfo}${program} Il me manque encore ${missing.join(" et ")} pour affiner davantage.`;
+      if (/élastique|bande/i.test(state.coachProfile.equipment + " " + lower)) {
+        return `${imcInfo}Séance élastiques : Développé/Pompes 4×12, Tirage 4×12, Squat 3×15, Gainage latéral 3×30s.`;
       }
-      return `${imcInfo}${program} Tu peux ajouter ces exercices directement dans le suivi ci-dessous pour lancer le chrono de repos.`;
+      return `${imcInfo}Séance poids du corps : Pompes 4×8–15, Squats 4×12–20, Dos/Superman 3×12, Gainage 3×45s.`;
     }
 
     function renderSportCoachChat() {
@@ -3417,7 +3433,7 @@
           const doneToday = r.doneDate === today;
           return `
             <label class="budget-row" style="cursor:pointer;">
-              <span class="row" style="gap:8px;">
+              <span class="row" style="gap:8px;flex:1;">
                 <input type="checkbox" data-ritual-id="${r.id}" ${doneToday ? "checked" : ""} />
                 <span style="${doneToday ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(r.label)}</span>
               </span>
@@ -3456,18 +3472,18 @@
               const vol = Number(w.sets || 0) * Number(w.reps || 0) * Number(w.weight || 0);
               return `
                 <div class="budget-row">
-                  <div>
+                  <div style="min-width:0;flex:1;">
                     <strong>${escapeHtml(w.title)}</strong>
-                    <div style="font-size:0.8rem;color:var(--text-muted);">${w.sets} séries × ${w.reps} reps @ ${w.weight} kg • Volume : ${vol.toFixed(0)} kg</div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">${w.sets}×${w.reps} @ ${w.weight} kg • Vol. ${vol.toFixed(0)} kg</div>
                   </div>
                   <div class="row">
-                    <button type="button" data-start-rest="${w.restSec || 90}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">⏱️ Repos ${w.restSec || 90}s</button>
+                    <button type="button" data-start-rest="${w.restSec || 90}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">⏱️ ${w.restSec || 90}s</button>
                     <button type="button" class="danger" data-del-workout="${w.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">×</button>
                   </div>
                 </div>`;
             })
             .join("")
-        : '<small style="color:var(--text-muted);">Aucune série enregistrée aujourd\'hui.</small>';
+        : '<small style="color:var(--text-muted);">Aucune série aujourd\'hui.</small>';
 
       wList.querySelectorAll("[data-start-rest]").forEach((btn) => {
         btn.addEventListener("click", () => startRestTimer(Number(btn.dataset.startRest)));
@@ -3496,16 +3512,16 @@
       const balance = income - expense;
 
       document.getElementById("budget-kpis").innerHTML = `
-        <div class="recap-stat-card"><small style="color:var(--text-muted);">Entrées (${escapeHtml(monthStr)})</small><div class="recap-big-num" style="color:var(--ok);">+${income.toFixed(2)} €</div></div>
-        <div class="recap-stat-card"><small style="color:var(--text-muted);">Dépenses (${escapeHtml(monthStr)})</small><div class="recap-big-num" style="color:#f87171;">-${expense.toFixed(2)} €</div></div>
-        <div class="recap-stat-card"><small style="color:var(--text-muted);">Charges fixes récurrentes</small><div class="recap-big-num" style="color:var(--warn);">${fixedExp.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Entrées</small><div class="recap-big-num" style="color:var(--ok);">+${income.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Dépenses</small><div class="recap-big-num" style="color:#f87171;">-${expense.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Fixes</small><div class="recap-big-num" style="color:var(--warn);">${fixedExp.toFixed(2)} €</div></div>
         <div class="recap-stat-card"><small style="color:var(--text-muted);">Solde net</small><div class="recap-big-num">${balance >= 0 ? "+" : ""}${balance.toFixed(2)} €</div></div>`;
 
       const fixedList = document.getElementById("budget-fixed-list");
       const recurringItems = monthItems.filter((b) => b.recurring);
       fixedList.innerHTML = recurringItems.length
-        ? recurringItems.map((b) => `<div class="budget-row"><div><strong>${escapeHtml(b.label)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}</div></div><span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span></div>`).join("")
-        : '<small style="color:var(--text-muted);">Aucune charge fixe cochée sur ce mois.</small>';
+        ? recurringItems.map((b) => `<div class="budget-row"><div style="min-width:0;flex:1;"><strong>${escapeHtml(b.label)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}</div></div><span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span></div>`).join("")
+        : '<small style="color:var(--text-muted);">Aucune charge fixe sur ce mois.</small>';
 
       const filtered = monthItems.filter((b) => catFilter === "all" || b.category === catFilter);
       const txList = document.getElementById("budget-tx-list");
@@ -3514,9 +3530,9 @@
             .map(
               (b) => `
               <div class="budget-row">
-                <div>
+                <div style="min-width:0;flex:1;">
                   <strong>${escapeHtml(b.label)}</strong>
-                  <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}${b.room ? ` • 🏛️ ${escapeHtml(b.room)}` : ""}${b.recurring ? ` • 🔁 Fixe` : ""}</div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}${b.room ? ` • ${escapeHtml(b.room)}` : ""}${b.recurring ? ` • Fixe` : ""}</div>
                 </div>
                 <div class="row">
                   <span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span>
@@ -3558,7 +3574,7 @@
     function renderActivityLog() {
       const box = document.getElementById("activity-log");
       if (!state.activityLog.length) {
-        box.innerHTML = '<small style="color:var(--text-muted);">Aucune activité récente enregistrée.</small>';
+        box.innerHTML = '<small style="color:var(--text-muted);">Aucune activité récente.</small>';
         return;
       }
       box.innerHTML = state.activityLog
@@ -3643,7 +3659,7 @@
       });
 
       if (!results.length) {
-        box.innerHTML = '<div style="padding:8px;color:var(--text-muted);font-size:0.84rem;">Aucun résultat trouvé.</div>';
+        box.innerHTML = '<div style="padding:8px;color:var(--text-muted);font-size:0.84rem;">Aucun résultat.</div>';
         box.classList.remove("hidden");
         return;
       }
@@ -3731,7 +3747,7 @@
       runAutoBackupIfNeeded(true);
       renderVitalite();
       renderRecapBanner();
-      showToast("+250 ml d'eau enregistrés");
+      showToast("+250 ml d'eau");
     });
 
     document.querySelectorAll("[data-quick-drink]").forEach((btn) => {
@@ -3826,7 +3842,7 @@
       runAutoBackupIfNeeded(true);
       renderVitalite();
       startRestTimer(restSec);
-      showToast("Exercice ajouté + chrono repos lancé");
+      showToast("Série ajoutée + repos lancé");
     });
 
     function openBreatheModal() { document.getElementById("breathe-modal").classList.remove("hidden"); }
@@ -3857,19 +3873,19 @@
       const runCycle = () => {
         if (cycles >= 5) {
           stopBreatheSequence();
-          label.textContent = "Bien joué — pause terminée";
+          label.textContent = "Pause terminée";
           showToast("Pause respiration terminée");
           return;
         }
         cycles += 1;
         circle.className = "breath-circle inhale";
         circle.textContent = "Inspire";
-        label.textContent = `Cycle ${cycles}/5 — Inspire doucement (4s)`;
+        label.textContent = `Cycle ${cycles}/5 — Inspire (4s)`;
 
         state.breatheTimer.stepTimeout = setTimeout(() => {
           circle.className = "breath-circle exhale";
           circle.textContent = "Expire";
-          label.textContent = `Cycle ${cycles}/5 — Expire lentement (4s)`;
+          label.textContent = `Cycle ${cycles}/5 — Expire (4s)`;
         }, 4000);
       };
 
@@ -3944,7 +3960,7 @@
     document.getElementById("btn-toggle-tree").addEventListener("click", () => {
       const wrap = document.getElementById("palace-tree-wrap");
       const hidden = wrap.classList.toggle("hidden");
-      document.getElementById("btn-toggle-tree").textContent = hidden ? "Afficher l'arbre" : "Masquer l'arbre";
+      document.getElementById("btn-toggle-tree").textContent = hidden ? "Afficher" : "Masquer";
     });
 
     document.getElementById("room-form").addEventListener("submit", async (e) => {
@@ -3958,7 +3974,7 @@
       state.rooms.push(room);
       state.activeRoomId = room.id;
       localStorage.setItem(STORAGE_KEYS.room, room.id);
-      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle pièce ajoutée : ${room.icon} ${room.name}`, "space-shared");
+      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle pièce : ${room.icon} ${room.name}`, "space-shared");
       nameInput.value = "";
       saveCache();
       renderAll();
@@ -4006,7 +4022,7 @@
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      showToast("Tâche ancrée");
+      showToast("Tâche enregistrée");
     });
 
     document.getElementById("task-view-mode").addEventListener("change", renderTasks);
@@ -4015,7 +4031,7 @@
     document.getElementById("btn-clear-done-tasks").addEventListener("click", async () => {
       const doneItems = state.tasks.filter((t) => t.done && t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId));
       if (!doneItems.length) {
-        showToast("Aucune tâche terminée à effacer");
+        showToast("Aucune tâche terminée");
         return;
       }
       const ids = new Set(doneItems.map((x) => x.id));
@@ -4120,11 +4136,11 @@
 
       document.getElementById("qe-title").value = "";
       state.tasks.unshift(task);
-      if (targetSpace === "space-shared") logActivity(`Événement ajouté à l'agenda : « ${title} » (${dateStr})`, "space-shared");
+      if (targetSpace === "space-shared") logActivity(`Événement ajouté : « ${title} » (${dateStr})`, "space-shared");
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      showToast("Événement ajouté à l'agenda");
+      showToast("Événement ajouté");
     });
 
     document.getElementById("agenda-view-mode").addEventListener("change", renderAgenda);
@@ -4170,6 +4186,35 @@
       renderMindmaps();
     });
     document.getElementById("mm-only-room").addEventListener("change", renderMindmaps);
+
+    document.getElementById("btn-del-mindmap").addEventListener("click", async () => {
+      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!currentMap) return;
+      if (!confirm(`Supprimer définitivement la carte « ${currentMap.title} » ?`)) return;
+
+      const deletedId = currentMap.id;
+      state.mindmaps = state.mindmaps.filter((m) => m.id !== deletedId);
+      state.selectedNodeId = null;
+      state.linkSourceNodeId = null;
+
+      let remainingInSpace = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+      if (!remainingInSpace.length) {
+        const fresh = createDefaultMindmapForSpace(state.activeSpaceId, state.activeRoomId);
+        state.mindmaps.push(fresh);
+        remainingInSpace = [fresh];
+        state.activeMindmapId = fresh.id;
+        saveCache();
+        await enqueueOp({ action: "delete", table: "palace_mindmaps", payload: { id: deletedId } });
+        await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: fresh });
+      } else {
+        state.activeMindmapId = remainingInSpace[0].id;
+        saveCache();
+        await enqueueOp({ action: "delete", table: "palace_mindmaps", payload: { id: deletedId } });
+      }
+
+      renderMindmaps();
+      showToast("Carte supprimée");
+    });
 
     document.getElementById("mm-search-input").addEventListener("input", (e) => {
       mmCam.searchQuery = e.target.value;
@@ -4250,7 +4295,7 @@
     });
 
     document.getElementById("btn-new-mindmap").addEventListener("click", async () => {
-      const title = prompt("Nom de la nouvelle carte mentale :");
+      const title = prompt("Nom de la nouvelle carte :");
       if (!title || !title.trim()) return;
       const newMap = {
         id: crypto.randomUUID(),
@@ -4328,11 +4373,11 @@
 
     document.getElementById("btn-link-mm-node").addEventListener("click", () => {
       if (!state.selectedNodeId) {
-        showToast("Clique d'abord sur un nœud de départ");
+        showToast("Sélectionne un nœud de départ");
         return;
       }
       state.linkSourceNodeId = state.selectedNodeId;
-      showToast("Clique maintenant sur le nœud cible pour les relier");
+      showToast("Clique sur le nœud cible");
     });
 
     document.getElementById("btn-bridge-mm-map").addEventListener("click", async () => {
@@ -4345,11 +4390,11 @@
       if (!node) return;
       const others = state.mindmaps.filter((m) => m.id !== currentMap.id);
       if (!others.length) {
-        showToast("Crée une autre carte mentale d'abord");
+        showToast("Crée une autre carte d'abord");
         return;
       }
       const listStr = others.map((m, i) => `${i + 1}. ${m.title}`).join("\n");
-      const pick = prompt(`Relier « ${node.label} » vers quelle carte ?\n${listStr}\n\nEntre le numéro :`);
+      const pick = prompt(`Relier « ${node.label} » vers quelle carte ?\n${listStr}\n\nNuméro :`);
       const idx = Number(pick) - 1;
       if (isNaN(idx) || !others[idx]) return;
       node.linkedMapId = others[idx].id;
@@ -4398,7 +4443,7 @@
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
       await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
-      showToast("Tâche créée depuis le nœud 3D");
+      showToast("Tâche créée");
     });
 
     document.getElementById("btn-node-to-budget").addEventListener("click", () => {
@@ -4461,7 +4506,7 @@
       runAutoBackupIfNeeded(true);
       renderBudget();
       renderRecapBanner();
-      showToast("Mouvement budget enregistré");
+      showToast("Mouvement enregistré");
     });
 
     document.getElementById("btn-export-budget-csv").addEventListener("click", () => {
@@ -4568,7 +4613,7 @@
       runAutoBackupIfNeeded(true);
       renderRecapBanner();
       renderVitalite();
-      showToast("Apparence et réglages enregistrés");
+      showToast("Apparence enregistrée");
     });
 
     document.getElementById("auto-backup-enabled").addEventListener("change", (e) => {
@@ -4586,7 +4631,7 @@
       a.download = `palais-mental-backup-${todayISO()}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Instantané JSON téléchargé");
+      showToast("Export JSON téléchargé");
     });
 
     document.getElementById("btn-import-trigger").addEventListener("click", () => document.getElementById("import-file-input").click());
@@ -4635,14 +4680,14 @@
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
-        showToast(choice.outcome === "accepted" ? "Application installée sur l'appareil" : "Installation annulée");
+        showToast(choice.outcome === "accepted" ? "Application installée" : "Installation annulée");
       } else {
-        showToast("Sur Chrome/Brave Android (en HTTPS) : menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil »");
+        showToast("Sur Chrome/Brave Android : menu ⋮ → « Installer l'application »");
       }
     });
 
     document.getElementById("btn-wipe-local").addEventListener("click", () => {
-      if (!confirm("Effacer toutes les données locales (budget, hydratation, sommeil, sport, cache) de ce navigateur ?")) return;
+      if (!confirm("Effacer toutes les données locales de ce navigateur ?")) return;
       Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
       try { indexedDB.deleteDatabase("PalaisMentalBackupDB"); } catch (_) {}
       state.budgetItems = [];
