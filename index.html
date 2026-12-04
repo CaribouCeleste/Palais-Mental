@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Palais Mental" />
-  <title>Palais Mental V3</title>
+  <title>Palais Mental V4</title>
   <link id="dynamic-manifest" rel="manifest" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -24,8 +24,8 @@
       --ok: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
-      --pad: 14px;
-      --radius: 14px;
+      --pad: 16px;
+      --radius: 15px;
       --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -79,25 +79,11 @@
       --text-muted: #57534e;
     }
 
-    body[data-font="serif"] {
-      --font-main: Georgia, "Times New Roman", serif;
-    }
-
-    body[data-font="mono"] {
-      --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    body[data-density="compact"] {
-      --pad: 9px;
-    }
-
-    body[data-radius="sharp"] {
-      --radius: 5px;
-    }
-
-    body[data-radius="pill"] {
-      --radius: 22px;
-    }
+    body[data-font="serif"] { --font-main: Georgia, "Times New Roman", serif; }
+    body[data-font="mono"] { --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    body[data-density="compact"] { --pad: 10px; }
+    body[data-radius="sharp"] { --radius: 6px; }
+    body[data-radius="pill"] { --radius: 22px; }
 
     * {
       box-sizing: border-box;
@@ -107,10 +93,10 @@
     body {
       margin: 0;
       font-family: var(--font-main);
-      background: radial-gradient(circle at top right, var(--accent-soft), transparent 45%), var(--bg-base);
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 48%), var(--bg-base);
       color: var(--text);
       min-height: 100dvh;
-      line-height: 1.45;
+      line-height: 1.48;
       transition: background 0.25s ease, color 0.2s ease;
     }
 
@@ -152,9 +138,7 @@
       color: #fca5a5;
     }
 
-    body[data-theme="clair"] button.danger {
-      color: #b91c1c;
-    }
+    body[data-theme="clair"] button.danger { color: #b91c1c; }
 
     .auth-shell {
       min-height: 100dvh;
@@ -168,11 +152,10 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: var(--pad);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
     }
 
-    body[data-theme="clair"] .card {
-      background: var(--bg-surface);
-    }
+    body[data-theme="clair"] .card { background: var(--bg-surface); }
 
     body[data-card-style="glass"] .card {
       background: color-mix(in srgb, var(--bg-card) 62%, transparent);
@@ -183,6 +166,7 @@
     body[data-card-style="minimal"] .card {
       background: transparent;
       border: 1.5px solid var(--border);
+      box-shadow: none;
     }
 
     .auth-card {
@@ -193,11 +177,11 @@
     }
 
     .app-shell {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 12px 14px 86px;
+      padding: 14px 16px 90px;
       display: grid;
-      gap: 12px;
+      gap: 14px;
     }
 
     header.topbar {
@@ -209,7 +193,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 12px 16px;
     }
 
     .brand h1 {
@@ -234,20 +218,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       font-size: 0.78rem;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--ok);
-    }
-
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
     .dot.warn { background: var(--warn); }
     .dot.off { background: var(--danger); }
 
@@ -308,13 +286,13 @@
       border-radius: var(--radius);
       border: 1.5px solid var(--accent);
       background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--bg-card) 88%, black) 60%);
-      padding: 14px 16px;
+      padding: 15px 18px;
       animation: wrappedSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, wrappedPulseGlow 4s ease-in-out infinite;
     }
 
     .recap-slides {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -323,7 +301,7 @@
       background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.85);
-      padding: 10px 12px;
+      padding: 11px 13px;
       display: grid;
       gap: 4px;
       animation: wrappedSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -357,7 +335,7 @@
     .space-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px;
+      gap: 10px;
     }
 
     .space-btn {
@@ -365,7 +343,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 2px;
-      padding: 10px 12px;
+      padding: 11px 14px;
       border-radius: var(--radius);
       text-align: left;
     }
@@ -375,10 +353,7 @@
       background: var(--accent-soft);
     }
 
-    .space-btn small {
-      color: var(--text-muted);
-      font-size: 0.74rem;
-    }
+    .space-btn small { color: var(--text-muted); font-size: 0.74rem; }
 
     .nav-tabs {
       display: flex;
@@ -389,7 +364,7 @@
 
     .nav-tab {
       white-space: nowrap;
-      padding: 8px 13px;
+      padding: 9px 14px;
       font-size: 0.88rem;
     }
 
@@ -402,20 +377,32 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
     }
 
-    .row {
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .col { display: grid; gap: 10px; }
+
+    /* Barre Minuteur Focus toujours visible */
+    .focus-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, var(--accent-soft), var(--bg-surface));
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 10px 14px;
     }
 
-    .col {
-      display: grid;
-      gap: 8px;
+    .focus-clock {
+      font-size: 1.35rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      min-width: 72px;
     }
 
     /* Arbre d'embranchements */
@@ -427,12 +414,7 @@
       border-radius: calc(var(--radius) * 0.85);
     }
 
-    .palace-tree {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      min-width: max-content;
-    }
+    .palace-tree { display: flex; align-items: center; gap: 28px; min-width: max-content; }
 
     .tree-root {
       padding: 12px 16px;
@@ -453,12 +435,7 @@
       border-left: 2px solid var(--accent);
     }
 
-    .tree-room-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-      position: relative;
-    }
+    .tree-room-row { display: flex; align-items: flex-start; gap: 20px; position: relative; }
 
     .tree-room-row::before {
       content: "";
@@ -484,10 +461,7 @@
       gap: 6px;
     }
 
-    .tree-room-node.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .tree-room-node.active { border-color: var(--accent); background: var(--accent-soft); }
 
     .tree-tasks-col {
       display: grid;
@@ -496,11 +470,7 @@
       border-left: 2px dashed var(--border);
     }
 
-    .tree-task-branch {
-      position: relative;
-      display: grid;
-      gap: 4px;
-    }
+    .tree-task-branch { position: relative; display: grid; gap: 4px; }
 
     .tree-task-branch::before {
       content: "";
@@ -550,10 +520,7 @@
       font-size: 0.88rem;
     }
 
-    .room-chip.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .room-chip.active { border-color: var(--accent); background: var(--accent-soft); }
 
     .room-chip-select {
       background: transparent;
@@ -586,13 +553,7 @@
     .task-item.overdue { border-color: rgba(239, 68, 68, 0.55); }
     .task-item.done .task-title { text-decoration: line-through; opacity: 0.65; }
 
-    .task-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .task-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .task-title { font-weight: 600; }
 
     .meta {
@@ -637,19 +598,8 @@
     }
 
     /* Grille Calendrier Agenda */
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 6px;
-    }
-
-    .cal-head {
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      padding: 4px 0;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-head { text-align: center; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
 
     .cal-cell {
       min-height: 82px;
@@ -669,13 +619,7 @@
     .cal-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
     .cal-cell.selected { background: var(--accent-soft); border-color: var(--accent); }
 
-    .cal-day-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-
+    .cal-day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
     .cal-day-num { font-size: 0.8rem; font-weight: 700; }
 
     .free-badge {
@@ -687,12 +631,7 @@
       border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
-    .cal-dots {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      width: 100%;
-    }
+    .cal-dots { display: flex; flex-direction: column; gap: 3px; width: 100%; }
 
     .cal-tag {
       font-size: 0.68rem;
@@ -706,15 +645,8 @@
       max-width: 100%;
     }
 
-    .cal-tag.shared {
-      background: rgba(244, 114, 182, 0.22);
-      border-left: 2px solid #f472b6;
-    }
-
-    .cal-tag.gcal {
-      background: rgba(245, 158, 11, 0.2);
-      border-left: 2px solid #f59e0b;
-    }
+    .cal-tag.shared { background: rgba(244, 114, 182, 0.22); border-left: 2px solid #f472b6; }
+    .cal-tag.gcal { background: rgba(245, 158, 11, 0.2); border-left: 2px solid #f59e0b; }
 
     .agenda-group { display: grid; gap: 8px; }
     .agenda-group h4 {
@@ -726,12 +658,7 @@
     }
 
     /* Carte Mentale 3D */
-    .mm-maps-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
+    .mm-maps-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .mm-map-pill {
       padding: 5px 10px;
@@ -741,20 +668,11 @@
       border: 1px solid var(--border);
     }
 
-    .mm-map-pill.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      font-weight: 600;
-    }
-
-    .mm-map-pill.drag-over {
-      border-color: var(--ok);
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45);
-    }
+    .mm-map-pill.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 
     .mindmap-stage {
       position: relative;
-      height: 450px;
+      height: 460px;
       background: radial-gradient(circle at center, var(--accent-soft), var(--bg-surface) 72%);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.85);
@@ -785,19 +703,13 @@
       font-size: 0.83rem;
       cursor: pointer;
       user-select: none;
-      transition: opacity 0.15s ease, box-shadow 0.15s ease;
+      will-change: left, top, transform;
     }
 
     .mm-node.selected { outline: 2px solid #ffffff; }
-    .mm-node.match {
-      border-color: var(--ok);
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45), 0 10px 24px rgba(0, 0, 0, 0.45);
-    }
+    .mm-node.match { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45), 0 10px 24px rgba(0, 0, 0, 0.45); }
     .mm-node.dimmed { opacity: 0.22; }
-    .mm-node.drop-target {
-      border-color: var(--ok);
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55);
-    }
+    .mm-node.drop-target { border-color: var(--ok); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55); }
 
     .mm-node-badges {
       display: flex;
@@ -808,12 +720,92 @@
       color: var(--text-muted);
     }
 
-    /* Budget */
-    .budget-kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
+    /* Vitalité, Hydratation, Sommeil, Sport & Coach IA */
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      overflow: hidden;
     }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .coach-box {
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface));
+      border: 1px solid var(--accent);
+      border-radius: calc(var(--radius) * 0.85);
+      padding: 12px 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .sleep-bars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 110px;
+      padding: 10px 8px 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .sleep-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .sleep-bar-fill {
+      width: 100%;
+      max-width: 28px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--accent);
+      min-height: 6px;
+      transition: height 0.3s ease;
+    }
+
+    /* Respiration guidée */
+    .breath-circle-wrap {
+      display: grid;
+      place-items: center;
+      height: 190px;
+      margin: 8px 0;
+    }
+
+    .breath-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent), var(--accent-soft));
+      border: 2px solid var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-align: center;
+      box-shadow: 0 0 30px var(--accent-soft);
+      transition: transform 4s ease-in-out;
+    }
+
+    .breath-circle.inhale { transform: scale(1.65); }
+    .breath-circle.hold { transform: scale(1.65); }
+    .breath-circle.exhale { transform: scale(1); }
+
+    /* Budget */
+    .budget-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
 
     .budget-row {
       display: flex;
@@ -850,18 +842,8 @@
       font-size: 0.88rem;
     }
 
-    .msg.mine {
-      justify-self: end;
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .msg small {
-      display: block;
-      color: var(--text-muted);
-      font-size: 0.72rem;
-      margin-top: 3px;
-    }
+    .msg.mine { justify-self: end; background: var(--accent-soft); border-color: var(--accent); }
+    .msg small { display: block; color: var(--text-muted); font-size: 0.72rem; margin-top: 3px; }
 
     .modal-backdrop {
       position: fixed;
@@ -926,12 +908,12 @@
   <div id="app-screen" class="app-shell hidden">
     <header class="topbar">
       <div class="brand">
-        <h1>🏛️ Palais Mental <span class="pill" style="font-size:0.72rem;">V3</span></h1>
+        <h1>🏛️ Palais Mental <span class="pill" style="font-size:0.72rem;">V4</span></h1>
         <div class="status-row">
           <span class="pill"><span id="conn-dot" class="dot"></span><span id="conn-label">Connecté</span></span>
           <span class="pill" id="member-badge">Membre</span>
           <span class="pill" id="queue-badge">File synchro : 0</span>
-          <span class="pill hidden" id="pomodoro-pill" style="border-color:var(--ok);color:#6ee7b7;">⏱️ <span id="pomodoro-time">25:00</span></span>
+          <span class="pill" id="top-water-pill" title="Hydratation du jour">💧 <span id="top-water-val">0</span> ml</span>
         </div>
       </div>
 
@@ -941,15 +923,17 @@
       </div>
 
       <div class="row">
+        <button type="button" id="btn-quick-water" title="Ajouter un verre d'eau (+250 ml)">💧 +250ml</button>
+        <button type="button" id="btn-breathe-open" title="Lancer une pause respiration">🌬️ Souffler</button>
         <button type="button" id="btn-replay-recap" title="Afficher le Recap du jour">✨ Recap</button>
         <button type="button" id="btn-zen-mode" title="Mode Écran allégé / Zen">🧘 Zen</button>
         <button type="button" id="btn-privacy-lock" title="Masquer les espaces privés">🙈 Masquer</button>
-        <button type="button" id="btn-sync-now">Synchroniser</button>
-        <button type="button" id="btn-logout" class="danger">Déconnexion</button>
+        <button type="button" id="btn-sync-now">Synchro</button>
+        <button type="button" id="btn-logout" class="danger">Quitter</button>
       </div>
     </header>
 
-    <!-- Encart Recap / Wrapped du jour + Synthèse fin de journée -->
+    <!-- Encart Recap / Wrapped du jour -->
     <section id="recap-banner" class="recap-banner">
       <div class="row" style="justify-content:space-between;">
         <div>
@@ -981,14 +965,37 @@
       <button class="nav-tab active" data-tab="palais">Pièces & Tâches</button>
       <button class="nav-tab" data-tab="planning">Agenda Commun</button>
       <button class="nav-tab" data-tab="mindmap">Carte Mentale 3D</button>
+      <button class="nav-tab" data-tab="vitalite">Vitalité & Sport</button>
       <button class="nav-tab" data-tab="budget">Budget</button>
       <button class="nav-tab" data-tab="chat">Chat & Activité</button>
       <button class="nav-tab" data-tab="style">Profil & Esthétique</button>
-      <button class="nav-tab" data-tab="data">Sauvegarde & Sync</button>
+      <button class="nav-tab" data-tab="data">Sauvegarde</button>
     </nav>
 
     <!-- ONGLET PIÈCES & TÂCHES -->
     <section id="tab-palais" class="grid-2">
+      <!-- Minuteur Focus toujours visible et contrôlable -->
+      <div class="focus-bar" style="grid-column: 1 / -1;">
+        <div class="row">
+          <span class="focus-clock" id="focus-clock-display">25:00</span>
+          <div>
+            <strong id="focus-task-label" style="font-size:0.92rem;">Session Focus prête</strong>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Choisis une durée ou clique « ▶ 25m » sur une tâche</div>
+          </div>
+        </div>
+        <div class="row">
+          <select id="focus-duration-select">
+            <option value="15">15 min</option>
+            <option value="25" selected>25 min</option>
+            <option value="45">45 min</option>
+            <option value="60">60 min</option>
+          </select>
+          <button type="button" id="btn-focus-start" class="primary">▶ Démarrer</button>
+          <button type="button" id="btn-focus-pause">⏸ Pause</button>
+          <button type="button" id="btn-focus-reset">↺ Reset</button>
+        </div>
+      </div>
+
       <div id="tree-card" class="card col" style="grid-column: 1 / -1;">
         <div class="row" style="justify-content:space-between;">
           <strong>🌳 Vue d'ensemble du Palais (embranchements)</strong>
@@ -1128,7 +1135,7 @@
       <div id="agenda-list" class="col" style="margin-top:8px;"></div>
     </section>
 
-    <!-- ONGLET CARTE MENTALE 3D -->
+    <!-- ONGLET CARTE MENTALE 3D (ROTATION 360° COMPLÈTE) -->
     <section id="tab-mindmap" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
         <div class="row">
@@ -1148,7 +1155,6 @@
         </div>
       </div>
 
-      <!-- Barre des cartes (glisser-déposer pour imbriquer dans un nœud 3D) -->
       <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
         <div class="mm-maps-bar" id="mm-maps-pills"></div>
         <div class="row" style="gap:6px;">
@@ -1160,7 +1166,6 @@
         </div>
       </div>
 
-      <!-- Recherche par mot + Navigation 3D -->
       <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
         <div class="row" style="flex:1;min-width:220px;">
           <input id="mm-search-input" type="search" placeholder="🔍 Rechercher un mot dans la carte 3D..." style="flex:1;min-width:170px;" />
@@ -1170,12 +1175,12 @@
         </div>
         <div class="row" style="gap:6px;">
           <select id="mm-drag-mode" title="Action au glisser sur le fond">
-            <option value="pan" selected>Glisser fond : Déplacer (Pan)</option>
-            <option value="orbit">Glisser fond : Tourner (3D)</option>
+            <option value="orbit" selected>Glisser fond : Tourner 360°</option>
+            <option value="pan">Glisser fond : Déplacer (Pan)</option>
           </select>
           <button type="button" id="btn-mm-zoom-in" style="padding:6px 10px;font-size:0.82rem;">Zoom +</button>
           <button type="button" id="btn-mm-zoom-out" style="padding:6px 10px;font-size:0.82rem;">Zoom -</button>
-          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer</button>
+          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer 360°</button>
         </div>
       </div>
 
@@ -1183,8 +1188,143 @@
         <svg id="mindmap-svg"></svg>
       </div>
       <small style="color:var(--text-muted);">
-        3D : glisse sur le fond pour te déplacer ou tourner • molette pour zoomer • glisse un nœud pour le bouger • glisse un pill de carte en haut sur un nœud 3D pour l'imbriquer.
+        3D 360° : glisse sur le fond pour tourner librement à 360° (maintiens Shift pour déplacer la caméra) • molette pour zoomer • glisse un pill de carte sur un nœud pour l'imbriquer.
       </small>
+    </section>
+
+    <!-- ONGLET VITALITÉ & SPORT (HYDRATATION, SOMMEIL, RESPIRATION, MUSCU + COACH IA) -->
+    <section id="tab-vitalite" class="grid-2 hidden">
+      <!-- Hydratation -->
+      <div class="card col">
+        <div class="row" style="justify-content:space-between;">
+          <strong>💧 Hydratation du jour</strong>
+          <span class="pill" id="water-progress-label">0 / 2200 ml (0 %)</span>
+        </div>
+        <div class="progress-track">
+          <div id="water-progress-fill" class="progress-fill" style="width:0%;"></div>
+        </div>
+        <div class="row">
+          <button type="button" data-quick-drink="Eau:250">+250 ml Eau</button>
+          <button type="button" data-quick-drink="Eau:500">+500 ml Eau</button>
+          <button type="button" data-quick-drink="Tisane:250">+250 ml Tisane</button>
+          <button type="button" data-quick-drink="Café / Thé:200">+200 ml Café/Thé</button>
+        </div>
+        <form id="water-form" class="row">
+          <select id="wf-drink">
+            <option value="Eau" selected>Eau</option>
+            <option value="Tisane">Tisane / Infusion</option>
+            <option value="Café / Thé">Café / Thé</option>
+            <option value="Eau pétillante">Eau pétillante</option>
+            <option value="Autre boisson">Autre boisson</option>
+          </select>
+          <input id="wf-ml" type="number" min="50" max="2000" step="50" value="300" style="width:100px;" />
+          <button type="submit" class="primary">+ Ajouter (ml)</button>
+        </form>
+        <div id="water-logs-list" class="col" style="max-height:150px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- Rituels & Pause détente -->
+      <div class="card col">
+        <div class="row" style="justify-content:space-between;">
+          <strong>🌿 Rituels & Pause « Souffler »</strong>
+          <button type="button" id="btn-breathe-card" class="primary">🌬️ Pause respiration</button>
+        </div>
+        <div id="rituals-list" class="col"></div>
+        <form id="ritual-form" class="row">
+          <input id="ritual-input" type="text" placeholder="Nouveau rituel quotidien (ex. Étirements 10m)..." style="flex:1;" />
+          <button type="submit">+ Rituel</button>
+        </form>
+      </div>
+
+      <!-- Sommeil & Coach IA Scientifique -->
+      <div class="card col" style="grid-column: 1 / -1;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>😴 Sommeil & Régulation Circadienne (Coach IA Scientifique)</strong>
+          <small id="sleep-avg-label" style="color:var(--accent);"></small>
+        </div>
+        <div class="grid-2">
+          <form id="sleep-form" class="col">
+            <div class="row">
+              <label class="col" style="gap:3px;font-size:0.82rem;flex:1;">
+                Date (réveil)
+                <input id="sf-date" type="date" required />
+              </label>
+              <label class="col" style="gap:3px;font-size:0.82rem;">
+                Coucher
+                <input id="sf-bed" type="time" value="23:30" required />
+              </label>
+              <label class="col" style="gap:3px;font-size:0.82rem;">
+                Réveil
+                <input id="sf-wake" type="time" value="08:00" required />
+              </label>
+            </div>
+            <div class="row">
+              <select id="sf-quality">
+                <option value="5">⭐⭐⭐⭐⭐ Réparateur</option>
+                <option value="4" selected>⭐⭐⭐⭐ Bon sommeil</option>
+                <option value="3">⭐⭐⭐ Moyen</option>
+                <option value="2">⭐⭐ Haché / Léger</option>
+                <option value="1">⭐ Très insuffisant</option>
+              </select>
+              <select id="sf-factor">
+                <option value="Nuit calme" selected>Nuit calme</option>
+                <option value="Écrans tard">Écrans tard</option>
+                <option value="Caféine tardive">Caféine tardive</option>
+                <option value="Sport tardif">Sport tardif</option>
+                <option value="Stress / Charge mentale">Stress / Charge mentale</option>
+              </select>
+              <button type="submit" class="primary">Enregistrer la nuit</button>
+            </div>
+          </form>
+
+          <div class="coach-box" id="sleep-coach-box">
+            <strong>🧠 Analyse scientifique du sommeil</strong>
+            <div id="sleep-coach-text">Enregistre ta première nuit pour recevoir une analyse sur ta durée (repère 7–9 h) et ta régularité circadienne.</div>
+          </div>
+        </div>
+        <div id="sleep-bars" class="sleep-bars"></div>
+      </div>
+
+      <!-- Sport / Muscu + Petit Coach IA local -->
+      <div class="card col" style="grid-column: 1 / -1;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>🏋️ Sport & Musculation + Coach IA local</strong>
+          <div class="row">
+            <span class="pill hidden" id="rest-timer-pill" style="border-color:var(--warn);color:#fcd34d;">⏳ Repos : <span id="rest-timer-sec">90</span>s</span>
+            <select id="coach-goal-select">
+              <option value="push">Haut du corps (Push)</option>
+              <option value="pull">Dos & Bras (Pull)</option>
+              <option value="legs">Bas du corps (Legs)</option>
+              <option value="fullbody" selected>Full Body / Calisthenics</option>
+              <option value="mobility">Récupération & Mobilité</option>
+            </select>
+            <button type="button" id="btn-coach-suggest" class="primary">🤖 Proposer une séance</button>
+          </div>
+        </div>
+
+        <div class="coach-box" id="sport-coach-box">
+          <strong>🤖 Conseil du Coach IA</strong>
+          <div id="sport-coach-text">Prêt à structurer ta séance selon ta récupération et ton objectif du jour.</div>
+        </div>
+
+        <form id="workout-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
+          <input id="wf-title" type="text" required placeholder="Exercice ou séance (ex. Développé haltères, Tractions...)" style="flex:2;min-width:190px;" />
+          <input id="wf-sets" type="number" min="1" max="12" value="4" style="width:74px;" title="Séries" />
+          <span style="font-size:0.82rem;color:var(--text-muted);">séries ×</span>
+          <input id="wf-reps" type="number" min="1" max="100" value="10" style="width:78px;" title="Répétitions" />
+          <span style="font-size:0.82rem;color:var(--text-muted);">reps @</span>
+          <input id="wf-weight" type="number" min="0" max="400" step="0.5" value="20" style="width:82px;" title="Charge kg" />
+          <span style="font-size:0.82rem;color:var(--text-muted);">kg</span>
+          <select id="wf-rest" title="Temps de repos auto">
+            <option value="60">Repos 60s</option>
+            <option value="90" selected>Repos 90s</option>
+            <option value="120">Repos 2m</option>
+          </select>
+          <button type="submit" class="primary">+ Ajouter</button>
+        </form>
+
+        <div id="workouts-list" class="col"></div>
+      </div>
     </section>
 
     <!-- ONGLET BUDGET -->
@@ -1268,9 +1408,9 @@
       </div>
     </section>
 
-    <!-- ONGLET PROFIL, GOOGLE CALENDAR, RECAP & ESTHÉTIQUE -->
-    <section id="tab-style" class="card col hidden" style="max-width:660px;">
-      <strong>Profil, Google Calendar & personnalisation esthétique V3</strong>
+    <!-- ONGLET PROFIL, GOOGLE CALENDAR, VITALITÉ & ESTHÉTIQUE -->
+    <section id="tab-style" class="card col hidden" style="max-width:680px;">
+      <strong>Profil, Google Calendar, Bien-être & personnalisation V4</strong>
       <label class="col" style="gap:4px;">
         Mon pseudo affiché
         <div class="row">
@@ -1290,6 +1430,19 @@
       <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
 
       <div class="grid-2">
+        <label class="col" style="gap:4px;">
+          Objectif hydratation / jour (ml)
+          <input id="style-water-goal" type="number" min="1000" max="5000" step="100" value="2200" />
+        </label>
+        <label class="col" style="gap:4px;">
+          Rappels hydratation / pause détente
+          <select id="style-wellness-reminder">
+            <option value="0">Désactivés</option>
+            <option value="60">Toutes les 1 h</option>
+            <option value="90" selected>Toutes les 1 h 30</option>
+            <option value="120">Toutes les 2 h</option>
+          </select>
+        </label>
         <label class="col" style="gap:4px;">
           Couleur d'accentuation
           <input id="style-accent" type="color" value="#38bdf8" style="height:42px;width:100px;padding:3px;" />
@@ -1362,11 +1515,32 @@
         Dernière sauvegarde auto : aucune enregistrée.
       </div>
       <div class="row">
-        <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON (avec réglages)</button>
+        <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON (tout inclus)</button>
         <button type="button" id="btn-import-trigger">Importer un JSON</button>
         <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
       </div>
     </section>
+  </div>
+
+  <!-- Modale Respiration Guidée « Souffler » -->
+  <div id="breathe-modal" class="modal-backdrop hidden">
+    <div class="modal-card" style="text-align:center;">
+      <div class="row" style="justify-content:space-between;">
+        <strong>🌬️ Pause respiration & relâchement</strong>
+        <button type="button" id="btn-close-breathe" style="padding:4px 9px;">✕</button>
+      </div>
+      <p style="margin:0;font-size:0.85rem;color:var(--text-muted);">
+        Suis le rythme du cercle pendant 1 minute pour faire redescendre la pression.
+      </p>
+      <div class="breath-circle-wrap">
+        <div id="breath-circle" class="breath-circle">Prêt</div>
+      </div>
+      <div id="breath-step-text" style="font-size:0.95rem;font-weight:600;color:var(--accent);">Clique sur Démarrer</div>
+      <div class="row" style="justify-content:center;">
+        <button type="button" id="btn-start-breathe" class="primary">Démarrer (1 min)</button>
+        <button type="button" id="btn-stop-breathe">Arrêter</button>
+      </div>
+    </div>
   </div>
 
   <!-- Modale d'édition rapide -->
@@ -1423,19 +1597,15 @@
     const SUPABASE_ANON_KEY = "sb_publishable_TLvkIR2zKGzDKqLSjHjsqA_-gfZGUiS";
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
 
     const STORAGE_KEYS = {
       space: "pm_active_space_v1",
       room: "pm_active_room_v1",
-      cache: "pm_cache_v3",
+      cache: "pm_cache_v4",
       queue: "pm_sync_queue_v1",
-      style: "pm_style_v3",
+      style: "pm_style_v4",
       autoBackup: "pm_autobackup_v1",
       gcalUrl: "pm_gcal_url_v1"
     };
@@ -1459,6 +1629,14 @@
       messages: [],
       budgetItems: [],
       activityLog: [],
+      waterLogs: [],
+      sleepLogs: [],
+      workouts: [],
+      rituals: [
+        { id: "r1", label: "Objectif hydratation atteint", doneDate: "", streak: 0 },
+        { id: "r2", label: "10 min d'étirements / mobilité", doneDate: "", streak: 0 },
+        { id: "r3", label: "Pause respiration / déconnexion", doneDate: "", streak: 0 }
+      ],
       activeMindmapId: null,
       selectedNodeId: null,
       linkSourceNodeId: null,
@@ -1471,18 +1649,29 @@
         card: "solid",
         radius: "round",
         density: "comfortable",
-        recapBudget: "exact"
+        recapBudget: "exact",
+        waterGoal: 2200,
+        wellnessReminderMin: 90
       })),
       autoBackup: JSON.parse(localStorage.getItem(STORAGE_KEYS.autoBackup) || JSON.stringify({
         enabled: true,
         lastSavedAt: null
       })),
       realtimeChannel: null,
-      pomodoro: {
+      focus: {
+        durationMin: 25,
         remainingSec: 25 * 60,
         running: false,
-        taskTitle: "",
+        taskTitle: "Session Focus prête",
         intervalId: null
+      },
+      restTimer: {
+        remainingSec: 0,
+        intervalId: null
+      },
+      breatheTimer: {
+        intervalId: null,
+        stepTimeout: null
       }
     };
 
@@ -1527,13 +1716,9 @@
     function sanitizeTaskPayload(raw) {
       if (!raw || typeof raw !== "object") return raw;
       const { repeat_rule, ...rest } = raw;
-      return {
-        ...rest,
-        repeat_mode: rest.repeat_mode || repeat_rule || "none"
-      };
+      return { ...rest, repeat_mode: rest.repeat_mode || repeat_rule || "none" };
     }
 
-    /* Encodage léger de métadonnées dans note sans modifier le schéma Supabase */
     function parseTaskMeta(task) {
       const rawNote = String(task.note || "");
       const assigneeMatch = rawNote.match(/\[Pris par:\s*([^\]]+)\]/i);
@@ -1593,35 +1778,97 @@
       } catch (_) {}
     }
 
-    function startPomodoro(taskTitle, minutes = 25) {
-      if (state.pomodoro.intervalId) clearInterval(state.pomodoro.intervalId);
-      state.pomodoro.remainingSec = Math.max(60, Number(minutes) * 60);
-      state.pomodoro.running = true;
-      state.pomodoro.taskTitle = taskTitle || "Focus";
-      document.getElementById("pomodoro-pill").classList.remove("hidden");
-      showToast(`⏱️ Session Focus lancée (${minutes} min) : ${state.pomodoro.taskTitle}`);
+    /* MINUTEUR FOCUS VISIBLE ET CONTRÔLABLE */
+    function renderFocusBar() {
+      const m = String(Math.floor(state.focus.remainingSec / 60)).padStart(2, "0");
+      const s = String(state.focus.remainingSec % 60).padStart(2, "0");
+      document.getElementById("focus-clock-display").textContent = `${m}:${s}`;
+      document.getElementById("focus-task-label").textContent = state.focus.taskTitle;
+    }
 
-      const updatePill = () => {
-        const m = String(Math.floor(state.pomodoro.remainingSec / 60)).padStart(2, "0");
-        const s = String(state.pomodoro.remainingSec % 60).padStart(2, "0");
-        document.getElementById("pomodoro-time").textContent = `${m}:${s}`;
-      };
-      updatePill();
+    function startFocusTimer(taskTitle = null, minutes = null) {
+      if (taskTitle) state.focus.taskTitle = taskTitle;
+      if (minutes !== null) {
+        state.focus.durationMin = Number(minutes);
+        state.focus.remainingSec = state.focus.durationMin * 60;
+      }
+      if (state.focus.remainingSec <= 0) {
+        state.focus.remainingSec = state.focus.durationMin * 60;
+      }
+      if (state.focus.intervalId) clearInterval(state.focus.intervalId);
+      state.focus.running = true;
+      renderFocusBar();
 
-      state.pomodoro.intervalId = setInterval(() => {
-        if (!state.pomodoro.running) return;
-        state.pomodoro.remainingSec -= 1;
-        updatePill();
-        if (state.pomodoro.remainingSec <= 0) {
-          clearInterval(state.pomodoro.intervalId);
-          state.pomodoro.running = false;
+      state.focus.intervalId = setInterval(() => {
+        if (!state.focus.running) return;
+        state.focus.remainingSec -= 1;
+        renderFocusBar();
+        if (state.focus.remainingSec <= 0) {
+          clearInterval(state.focus.intervalId);
+          state.focus.running = false;
           playGentleBeep();
-          showToast(`✅ Session Focus terminée : ${state.pomodoro.taskTitle}`);
+          showToast(`✅ Session Focus terminée : ${state.focus.taskTitle}`);
           if ("Notification" in window && Notification.permission === "granted") {
-            new Notification("Palais Mental — Focus terminé", { body: state.pomodoro.taskTitle });
+            new Notification("Palais Mental — Focus terminé", { body: state.focus.taskTitle });
           }
         }
       }, 1000);
+    }
+
+    function pauseFocusTimer() {
+      state.focus.running = false;
+      showToast("Session Focus en pause");
+    }
+
+    function resetFocusTimer() {
+      if (state.focus.intervalId) clearInterval(state.focus.intervalId);
+      state.focus.running = false;
+      state.focus.durationMin = Number(document.getElementById("focus-duration-select").value || 25);
+      state.focus.remainingSec = state.focus.durationMin * 60;
+      renderFocusBar();
+    }
+
+    /* CHRONO DE REPOS SPORT */
+    function startRestTimer(seconds = 90) {
+      if (state.restTimer.intervalId) clearInterval(state.restTimer.intervalId);
+      state.restTimer.remainingSec = Number(seconds) || 90;
+      const pill = document.getElementById("rest-timer-pill");
+      const secEl = document.getElementById("rest-timer-sec");
+      pill.classList.remove("hidden");
+      secEl.textContent = String(state.restTimer.remainingSec);
+
+      state.restTimer.intervalId = setInterval(() => {
+        state.restTimer.remainingSec -= 1;
+        secEl.textContent = String(Math.max(0, state.restTimer.remainingSec));
+        if (state.restTimer.remainingSec <= 0) {
+          clearInterval(state.restTimer.intervalId);
+          pill.classList.add("hidden");
+          playGentleBeep();
+          showToast("🔔 Repos terminé — série suivante !");
+        }
+      }, 1000);
+    }
+
+    /* RAPPELS HYDRATATION / DÉTENTE */
+    let wellnessInterval = null;
+    function setupWellnessReminders() {
+      if (wellnessInterval) clearInterval(wellnessInterval);
+      const mins = Number(state.style.wellnessReminderMin || 0);
+      if (!mins) return;
+      wellnessInterval = setInterval(() => {
+        const todayWater = state.waterLogs
+          .filter((w) => w.date === todayISO())
+          .reduce((s, w) => s + Number(w.ml || 0), 0);
+        const goal = Number(state.style.waterGoal || 2200);
+        const msg =
+          todayWater < goal
+            ? `💧 Pense à boire un verre d'eau (${todayWater}/${goal} ml) et à relâcher les épaules.`
+            : "🌬️ Pense à souffler 1 minute et détendre les yeux.";
+        showToast(msg);
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("Palais Mental — Vitalité", { body: msg });
+        }
+      }, mins * 60 * 1000);
     }
 
     function saveIndexedDBBackup(snapshot) {
@@ -1654,6 +1901,9 @@
       document.getElementById("style-radius").value = s.radius || "round";
       document.getElementById("style-density").value = s.density || "comfortable";
       document.getElementById("style-recap-budget").value = s.recapBudget || "exact";
+      document.getElementById("style-water-goal").value = s.waterGoal || 2200;
+      document.getElementById("style-wellness-reminder").value = String(s.wellnessReminderMin ?? 90);
+      setupWellnessReminders();
     }
 
     function updateNetworkUI() {
@@ -1673,7 +1923,11 @@
         mindmaps: state.mindmaps,
         messages: state.messages,
         budgetItems: state.budgetItems,
-        activityLog: state.activityLog
+        activityLog: state.activityLog,
+        waterLogs: state.waterLogs,
+        sleepLogs: state.sleepLogs,
+        workouts: state.workouts,
+        rituals: state.rituals
       }));
     }
 
@@ -1688,6 +1942,10 @@
         state.messages = c.messages || [];
         state.budgetItems = c.budgetItems || [];
         state.activityLog = c.activityLog || [];
+        state.waterLogs = c.waterLogs || [];
+        state.sleepLogs = c.sleepLogs || [];
+        state.workouts = c.workouts || [];
+        if (Array.isArray(c.rituals) && c.rituals.length) state.rituals = c.rituals;
       } catch (_) {}
     }
 
@@ -1699,7 +1957,7 @@
     function buildBackupObject() {
       return {
         exportedAt: new Date().toISOString(),
-        version: 3,
+        version: 4,
         style: state.style,
         gcalUrl: localStorage.getItem(STORAGE_KEYS.gcalUrl) || "",
         spaces: state.spaces,
@@ -1708,7 +1966,11 @@
         mindmaps: state.mindmaps,
         messages: state.messages,
         budgetItems: state.budgetItems,
-        activityLog: state.activityLog
+        activityLog: state.activityLog,
+        waterLogs: state.waterLogs,
+        sleepLogs: state.sleepLogs,
+        workouts: state.workouts,
+        rituals: state.rituals
       };
     }
 
@@ -1819,7 +2081,6 @@
       renderAll();
     }
 
-    /* Lecture iCal Google Calendar (via proxy lecture seule si CORS bloque l'accès direct) */
     function parseIcsText(icsText) {
       const events = [];
       const blocks = String(icsText || "").split("BEGIN:VEVENT").slice(1);
@@ -1853,10 +2114,9 @@
         return;
       }
       try {
-        let res = await fetch(url);
+        const res = await fetch(url);
         if (!res.ok) throw new Error("Direct fetch failed");
-        const txt = await res.text();
-        state.gcalEvents = parseIcsText(txt);
+        state.gcalEvents = parseIcsText(await res.text());
         renderAgenda();
       } catch (_) {
         try {
@@ -1886,21 +2146,18 @@
     }
 
     function getSpaceLabel(spaceId) {
-      const labels = {
-        "space-mine-a": "Mon Palais",
-        "space-mine-b": "Son Palais",
-        "space-shared": "Palais Commun"
-      };
+      const labels = { "space-mine-a": "Mon Palais", "space-mine-b": "Son Palais", "space-shared": "Palais Commun" };
       return labels[spaceId] || "Palais";
     }
 
     function switchTab(target) {
       document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
-      ["palais", "planning", "mindmap", "budget", "chat", "style", "data"].forEach((id) => {
+      ["palais", "planning", "mindmap", "vitalite", "budget", "chat", "style", "data"].forEach((id) => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
       });
       if (target === "mindmap") renderMindmaps();
       if (target === "planning") renderAgenda();
+      if (target === "vitalite") renderVitalite();
       if (target === "budget") renderBudget();
       if (target === "chat") renderActivityLog();
     }
@@ -1911,7 +2168,7 @@
       document.getElementById("btn-privacy-lock").textContent = state.privacyLocked ? "👁️ Démasquer" : "🙈 Masquer";
     }
 
-    /* RECAP / WRAPPED DU JOUR + SYNTHÈSE FIN DE JOURNÉE */
+    /* RECAP DU JOUR */
     function renderRecapBanner() {
       const banner = document.getElementById("recap-banner");
       if (state.recapCollapsed || state.zenMode) {
@@ -1927,7 +2184,10 @@
       const openTasks = state.tasks.filter((t) => !t.done);
       const dueTodayOrLate = openTasks.filter((t) => t.due_date && t.due_date <= today);
       const highPrio = openTasks.filter((t) => t.priority === "high");
-      const sharedOpen = openTasks.filter((t) => t.space_id === "space-shared");
+
+      const todayWater = state.waterLogs.filter((w) => w.date === today).reduce((s, w) => s + Number(w.ml || 0), 0);
+      const waterGoal = Number(state.style.waterGoal || 2200);
+      document.getElementById("top-water-val").textContent = String(todayWater);
 
       const monthStr = today.slice(0, 7);
       const monthTx = state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr));
@@ -1946,9 +2206,7 @@
       const budgetMode = state.style.recapBudget || "exact";
       let budgetCardHtml = "";
       if (budgetMode !== "hidden") {
-        const displayVal = budgetMode === "status"
-          ? (balance >= 0 ? "Dans le vert" : "Vigilance")
-          : `${balance >= 0 ? "+" : ""}${balance.toFixed(0)} €`;
+        const displayVal = budgetMode === "status" ? (balance >= 0 ? "Dans le vert" : "Vigilance") : `${balance >= 0 ? "+" : ""}${balance.toFixed(0)} €`;
         budgetCardHtml = `
           <div class="recap-stat-card">
             <small style="color:var(--text-muted);">💶 Solde du mois</small>
@@ -1964,9 +2222,9 @@
           <small>${dueTodayOrLate.length} datée(s) • ${highPrio.length} priorité haute</small>
         </div>
         <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">🤝 Palais Commun actif</small>
-          <div class="recap-big-num">${sharedOpen.length}</div>
-          <small>tâche(s) partagée(s) en cours</small>
+          <small style="color:var(--text-muted);">💧 Hydratation du jour</small>
+          <div class="recap-big-num">${todayWater} ml</div>
+          <small>Objectif : ${waterGoal} ml (${Math.min(100, Math.round((todayWater / waterGoal) * 100))} %)</small>
         </div>
         ${budgetCardHtml}
       `;
@@ -2066,9 +2324,7 @@
           due_date: nextDate,
           due_time: task.due_time || null,
           note: task.note || "",
-          subtasks: Array.isArray(task.subtasks)
-            ? task.subtasks.map((s) => ({ text: s.text, done: false }))
-            : [],
+          subtasks: Array.isArray(task.subtasks) ? task.subtasks.map((s) => ({ text: s.text, done: false })) : [],
           done: false,
           created_by: state.user ? state.user.id : task.created_by,
           updated_at: new Date().toISOString()
@@ -2278,7 +2534,7 @@
               <span class="task-title">${escapeHtml(t.title)}</span>
             </label>
             <div class="row" style="gap:4px;">
-              <button type="button" data-pomo-task="${t.id}" title="Lancer 25 min Focus" style="padding:4px 7px;font-size:0.76rem;">▶ 25m</button>
+              <button type="button" data-pomo-task="${t.id}" title="Lancer session Focus" style="padding:4px 7px;font-size:0.76rem;">▶ Focus</button>
               <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>
               ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">→ Commun</button>` : ""}
               <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
@@ -2367,7 +2623,8 @@
       list.querySelectorAll("[data-pomo-task]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const task = state.tasks.find((x) => x.id === btn.dataset.pomoTask);
-          if (task) startPomodoro(task.title, 25);
+          const mins = Number(document.getElementById("focus-duration-select").value || 25);
+          if (task) startFocusTimer(task.title, mins);
         });
       });
 
@@ -2428,7 +2685,7 @@
       });
     }
 
-    /* AGENDA COMMUN + GOOGLE CALENDAR + TEMPS LIBRE À DEUX */
+    /* AGENDA COMMUN + GOOGLE CALENDAR */
     function getProjectedAgendaItems() {
       const scopeFilter = document.getElementById("agenda-scope-filter").value;
       const myId = state.user ? state.user.id : null;
@@ -2452,7 +2709,6 @@
           isGoogle: false
         });
 
-        // Projection visuelle des tâches récurrentes à venir sur 30 jours
         const rep = t.repeat_mode || "none";
         if (rep !== "none" && !t.done) {
           let cur = t.due_date;
@@ -2532,7 +2788,7 @@
             <button type="button" class="cal-cell ${otherMonth ? "other-month" : ""} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" data-cal-day="${iso}">
               <div class="cal-day-top">
                 <span class="cal-day-num">${date.getDate()}</span>
-                ${freeTogether ? `<span class="free-badge" title="Journée peu chargée : temps libre potentiel à deux">Libre</span>` : ""}
+                ${freeTogether ? `<span class="free-badge">Libre</span>` : ""}
               </div>
               <div class="cal-dots">
                 ${dayItems
@@ -2673,10 +2929,10 @@
       });
     }
 
-    /* CARTE MENTALE 3D (PAN + ORBIT + RECHERCHE + PONTS + IMBRICATION D&D + NŒUDS ENRICHIS) */
+    /* CARTE MENTALE 3D À 360° RÉEL */
     const mmCam = {
       yaw: 0.35,
-      pitch: 0.18,
+      pitch: 0.2,
       zoom: 1,
       panX: 0,
       panY: 0,
@@ -2817,7 +3073,7 @@
       const edges = Array.isArray(current.edges) ? current.edges : [];
       const rect = stage.getBoundingClientRect();
       const w = rect.width || 600;
-      const h = rect.height || 450;
+      const h = rect.height || 460;
 
       updateSearchMatches(nodes);
       const matchedIds = new Set(mmCam.searchMatches.map((n) => n.id));
@@ -2872,7 +3128,6 @@
           <div><span>${escapeHtml(node.icon || "💡")}</span> <span>${escapeHtml(node.label)}</span></div>
           ${badges.length ? `<div class="mm-node-badges">${badges.map((b) => `<span>${b}</span>`).join("")}</div>` : ""}`;
 
-        /* Imbrication d'une carte par glisser-déposer sur ce nœud */
         el.addEventListener("dragover", (ev) => {
           ev.preventDefault();
           el.classList.add("drop-target");
@@ -2887,12 +3142,12 @@
 
           node.portalMapId = targetMap.id;
           node.icon = "📂";
-          node.label = `${targetMap.title}`;
+          node.label = targetMap.title;
           current.updated_at = new Date().toISOString();
           saveCache();
           renderMindmaps();
           await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
-          showToast(`Carte « ${targetMap.title} » imbriquée dans ce nœud`);
+          showToast(`Carte « ${targetMap.title} » imbriquée`);
         });
 
         el.addEventListener("pointerdown", (ev) => {
@@ -2948,6 +3203,287 @@
       });
     }
 
+    /* VITALITÉ & SPORT (HYDRATATION, SOMMEIL SCIENTIFIQUE, RITUELS, MUSCU + COACH IA) */
+    function computeSleepDurationHours(bedTime, wakeTime) {
+      const [bh, bm] = (bedTime || "23:30").split(":").map(Number);
+      const [wh, wm] = (wakeTime || "08:00").split(":").map(Number);
+      let startMin = bh * 60 + bm;
+      let endMin = wh * 60 + wm;
+      if (endMin <= startMin) endMin += 24 * 60;
+      return (endMin - startMin) / 60;
+    }
+
+    function timeToCircadianMinutes(timeStr) {
+      const [h, m] = (timeStr || "00:00").split(":").map(Number);
+      let mins = h * 60 + m;
+      if (mins < 12 * 60) mins += 24 * 60;
+      return mins;
+    }
+
+    function analyzeSleepScientifically() {
+      const logs = state.sleepLogs.slice(0, 7);
+      if (!logs.length) {
+        return {
+          avgHours: 0,
+          summary: "Enregistre ta première nuit pour obtenir une analyse sur ta durée (repère adulte 7–9 h) et ta régularité circadienne."
+        };
+      }
+
+      const durations = logs.map((l) => computeSleepDurationHours(l.bed, l.wake));
+      const avgHours = durations.reduce((a, b) => a + b, 0) / durations.length;
+
+      const wakeMins = logs.map((l) => {
+        const [h, m] = l.wake.split(":").map(Number);
+        return h * 60 + m;
+      });
+      const wakeSpread = wakeMins.length > 1 ? Math.max(...wakeMins) - Math.min(...wakeMins) : 0;
+
+      const bedMins = logs.map((l) => timeToCircadianMinutes(l.bed));
+      const bedSpread = bedMins.length > 1 ? Math.max(...bedMins) - Math.min(...bedMins) : 0;
+
+      const latest = logs[0];
+      const latestHours = computeSleepDurationHours(latest.bed, latest.wake);
+      const tips = [];
+
+      if (avgHours < 7) {
+        tips.push(`Ta moyenne est de ${avgHours.toFixed(1)} h/nuit (sous le repère scientifique de 7–9 h) : une dette de sommeil ralentit la récupération musculaire et la vigilance.`);
+      } else if (avgHours <= 9) {
+        tips.push(`Ta moyenne est de ${avgHours.toFixed(1)} h/nuit, pile dans la zone optimale recommandée (7–9 h).`);
+      } else {
+        tips.push(`Ta moyenne est de ${avgHours.toFixed(1)} h/nuit : si tu te sens encore fatigué au réveil, surveille la fragmentation du sommeil.`);
+      }
+
+      if (wakeSpread > 60) {
+        tips.push(`Ton heure de réveil varie de ${wakeSpread} min sur la semaine : en chronobiologie, stabiliser l'heure de lever (±30 min) ancre bien mieux l'horloge interne que de forcer le coucher.`);
+      } else if (logs.length >= 2) {
+        tips.push(`Très bonne régularité circadienne (écart de lever limité à ${wakeSpread} min).`);
+      }
+
+      if (latest.factor === "Caféine tardive") {
+        tips.push("La demi-vie de la caféine est d'environ 5 à 6 h : couper le café/thé 8 h avant le coucher préserve le sommeil profond.");
+      } else if (latest.factor === "Écrans tard") {
+        tips.push("La lumière bleue et la stimulation cognitive retardent la sécrétion de mélatonine : essaie 20–30 min de calme sans écran avant de dormir.");
+      } else if (latestHours < 6.5) {
+        tips.push("Après une nuit courte (< 6 h 30), privilégie une séance de sport modérée ou technique plutôt qu'un effort maximal.");
+      }
+
+      return { avgHours, summary: tips.join(" ") };
+    }
+
+    function generateCoachAdvice() {
+      const goal = document.getElementById("coach-goal-select").value;
+      const latestSleep = state.sleepLogs[0];
+      const sleepHours = latestSleep ? computeSleepDurationHours(latestSleep.bed, latestSleep.wake) : 7.5;
+      const todayWater = state.waterLogs.filter((w) => w.date === todayISO()).reduce((s, w) => s + Number(w.ml || 0), 0);
+
+      const templates = {
+        push: "Séance Push : Pompes inclinées ou Développé haltères (4×8–12), Développé épaules (3×10), Élévations latérales (3×12–15), Dips ou Extensions triceps (3×10–12).",
+        pull: "Séance Pull : Tractions ou Rowing buste penché (4×8–12), Tirage horizontal (3×10–12), Oiseau arrière d'épaule (3×15), Curl biceps (3×10–12).",
+        legs: "Séance Bas du corps : Squats ou Goblet squats (4×10), Fentes marchées (3×10/jambe), Soulevé de terre jambes tendues (3×10), Mollets debout (3×15).",
+        fullbody: "Séance Full Body : Squats (3×12), Pompes (3×10–15), Rowing haltère (3×10/bras), Gainage planche (3×45s).",
+        mobility: "Récupération & Mobilité (20 min) : Ouverture thoracique, étirements fléchisseurs de hanche, mobilité épaules et respiration lente."
+      };
+
+      const notes = [templates[goal] || templates.fullbody];
+      if (sleepHours < 6.5) {
+        notes.push(`⚠️ Dernière nuit courte (${sleepHours.toFixed(1)} h) : garde 2 répétitions en réserve sur chaque série et allonge les temps de repos à 2 min.`);
+      } else {
+        notes.push("💡 Progression : si tu valides toutes tes répétitions proprement, ajoute +1 rep par série ou +1 à 2 kg à la prochaine séance.");
+      }
+      if (todayWater < 800) {
+        notes.push("💧 Pense à boire 300–500 ml d'eau avant de démarrer.");
+      }
+      return notes.join(" ");
+    }
+
+    function renderVitalite() {
+      const today = todayISO();
+      const waterGoal = Number(state.style.waterGoal || 2200);
+      const todayLogs = state.waterLogs.filter((w) => w.date === today);
+      const totalMl = todayLogs.reduce((s, w) => s + Number(w.ml || 0), 0);
+      const pct = Math.min(100, Math.round((totalMl / waterGoal) * 100));
+
+      document.getElementById("water-progress-label").textContent = `${totalMl} / ${waterGoal} ml (${pct} %)`;
+      document.getElementById("water-progress-fill").style.width = `${pct}%`;
+      document.getElementById("top-water-val").textContent = String(totalMl);
+
+      const waterList = document.getElementById("water-logs-list");
+      waterList.innerHTML = todayLogs.length
+        ? todayLogs
+            .map(
+              (w) => `
+              <div class="budget-row" style="padding:7px 10px;">
+                <span>🥤 <strong>${escapeHtml(w.drink)}</strong> — ${Number(w.ml)} ml <small style="color:var(--text-muted);">(${escapeHtml(w.time || "")})</small></span>
+                <button type="button" class="danger" data-del-water="${w.id}" style="padding:2px 7px;font-size:0.75rem;">×</button>
+              </div>`
+            )
+            .join("")
+        : '<small style="color:var(--text-muted);">Aucune prise enregistrée aujourd\'hui.</small>';
+
+      waterList.querySelectorAll("[data-del-water]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.waterLogs = state.waterLogs.filter((x) => x.id !== btn.dataset.delWater);
+          saveCache();
+          renderVitalite();
+          renderRecapBanner();
+        });
+      });
+
+      /* Rituels */
+      const ritualsBox = document.getElementById("rituals-list");
+      ritualsBox.innerHTML = state.rituals
+        .map((r) => {
+          const doneToday = r.doneDate === today;
+          return `
+            <div class="budget-row" style="padding:8px 10px;">
+              <label class="row" style="gap:8px;cursor:pointer;">
+                <input type="checkbox" data-toggle-ritual="${r.id}" ${doneToday ? "checked" : ""} />
+                <span style="${doneToday ? "text-decoration:line-through;opacity:0.7;" : ""}">${escapeHtml(r.label)}</span>
+              </label>
+              <div class="row" style="gap:6px;">
+                <span class="pill" style="font-size:0.72rem;">🔥 ${r.streak || 0} j</span>
+                <button type="button" class="danger" data-del-ritual="${r.id}" style="padding:2px 6px;font-size:0.74rem;">×</button>
+              </div>
+            </div>`;
+        })
+        .join("");
+
+      ritualsBox.querySelectorAll("[data-toggle-ritual]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const r = state.rituals.find((x) => x.id === cb.dataset.toggleRitual);
+          if (!r) return;
+          if (cb.checked && r.doneDate !== today) {
+            r.streak = (r.streak || 0) + 1;
+            r.doneDate = today;
+          } else if (!cb.checked && r.doneDate === today) {
+            r.streak = Math.max(0, (r.streak || 1) - 1);
+            r.doneDate = "";
+          }
+          saveCache();
+          renderVitalite();
+        });
+      });
+
+      ritualsBox.querySelectorAll("[data-del-ritual]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.rituals = state.rituals.filter((x) => x.id !== btn.dataset.delRitual);
+          saveCache();
+          renderVitalite();
+        });
+      });
+
+      /* Sommeil & Coach */
+      if (!document.getElementById("sf-date").value) document.getElementById("sf-date").value = today;
+      const sleepAnalysis = analyzeSleepScientifically();
+      document.getElementById("sleep-coach-text").textContent = sleepAnalysis.summary;
+      document.getElementById("sleep-avg-label").textContent = sleepAnalysis.avgHours
+        ? `Moyenne 7j : ${sleepAnalysis.avgHours.toFixed(1)} h`
+        : "";
+
+      const last7 = state.sleepLogs.slice(0, 7).reverse();
+      const barsEl = document.getElementById("sleep-bars");
+      barsEl.innerHTML = last7.length
+        ? last7
+            .map((l) => {
+              const hrs = computeSleepDurationHours(l.bed, l.wake);
+              const hPct = Math.min(100, Math.max(15, Math.round((hrs / 10) * 100)));
+              const col = hrs >= 7 && hrs <= 9 ? "var(--ok)" : hrs < 6.5 ? "var(--danger)" : "var(--warn)";
+              return `
+                <div class="sleep-bar-col" title="${l.date} : ${hrs.toFixed(1)} h (${l.bed} → ${l.wake})">
+                  <small style="font-size:0.7rem;color:var(--text-muted);">${hrs.toFixed(1)}h</small>
+                  <div class="sleep-bar-fill" style="height:${hPct}%;background:${col};"></div>
+                  <small style="font-size:0.68rem;">${l.date.slice(5)}</small>
+                </div>`;
+            })
+            .join("")
+        : '<small style="color:var(--text-muted);grid-column:1/-1;text-align:center;">Aucune nuit enregistrée pour le graphique 7 jours.</small>';
+
+      /* Sport / Muscu */
+      const wList = document.getElementById("workouts-list");
+      wList.innerHTML = state.workouts.length
+        ? state.workouts
+            .map((w) => {
+              const doneSets = Number(w.doneSets || 0);
+              const totalSets = Number(w.sets || 4);
+              const setButtons = Array.from({ length: totalSets }, (_, idx) => {
+                const checked = idx < doneSets;
+                return `<button type="button" data-w-set="${w.id}:${idx + 1}" style="padding:4px 9px;font-size:0.78rem;${checked ? "background:var(--ok);color:#04130d;font-weight:700;" : ""}">S${idx + 1}</button>`;
+              }).join("");
+
+              return `
+                <div class="budget-row">
+                  <div>
+                    <strong>${escapeHtml(w.title)}</strong>
+                    <div class="meta">
+                      <span>${totalSets} × ${w.reps} reps @ ${w.weight} kg</span>
+                      <span>• Repos ${w.restSec || 90}s</span>
+                      <span>• ${escapeHtml(w.date)}</span>
+                    </div>
+                  </div>
+                  <div class="row" style="gap:5px;">
+                    ${setButtons}
+                    <button type="button" data-w-agenda="${w.id}" title="Planifier dans l'Agenda" style="padding:4px 8px;font-size:0.76rem;">📅</button>
+                    <button type="button" class="danger" data-w-del="${w.id}" style="padding:4px 8px;font-size:0.76rem;">×</button>
+                  </div>
+                </div>`;
+            })
+            .join("")
+        : '<small style="color:var(--text-muted);">Ajoute un exercice ou utilise le Coach IA pour générer ta séance.</small>';
+
+      wList.querySelectorAll("[data-w-set]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [id, setNumStr] = btn.dataset.wSet.split(":");
+          const w = state.workouts.find((x) => x.id === id);
+          if (!w) return;
+          const setNum = Number(setNumStr);
+          w.doneSets = w.doneSets === setNum ? setNum - 1 : setNum;
+          saveCache();
+          renderVitalite();
+          if (w.doneSets === setNum && setNum < Number(w.sets || 4)) {
+            startRestTimer(w.restSec || 90);
+          }
+        });
+      });
+
+      wList.querySelectorAll("[data-w-agenda]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const w = state.workouts.find((x) => x.id === btn.dataset.wAgenda);
+          if (!w) return;
+          let room = state.rooms.find((r) => r.space_id === state.activeSpaceId);
+          if (!room) return showToast("Crée d'abord une pièce dans ton espace");
+          const task = sanitizeTaskPayload({
+            id: crypto.randomUUID(),
+            space_id: state.activeSpaceId,
+            room_id: room.id,
+            title: `🏋️ Sport : ${w.title}`,
+            locus: "Séance entraînement",
+            priority: "normal",
+            repeat_mode: "none",
+            due_date: todayISO(),
+            due_time: "18:00",
+            note: "",
+            subtasks: [],
+            done: false,
+            created_by: state.user.id,
+            updated_at: new Date().toISOString()
+          });
+          state.tasks.unshift(task);
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
+          showToast("Séance planifiée dans l'Agenda");
+        });
+      });
+
+      wList.querySelectorAll("[data-w-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.workouts = state.workouts.filter((x) => x.id !== btn.dataset.wDel);
+          saveCache();
+          renderVitalite();
+        });
+      });
+    }
+
     /* BUDGET */
     function renderBudget() {
       const monthInput = document.getElementById("budget-month");
@@ -2962,7 +3498,6 @@
       const totalExpense = monthItems.filter((b) => b.type === "expense").reduce((s, b) => s + Number(b.amount || 0), 0);
       const fixedCharges = monthItems.filter((b) => b.type === "expense" && b.recurring).reduce((s, b) => s + Number(b.amount || 0), 0);
       const solde = totalIncome - totalExpense;
-      const realMargin = totalIncome - fixedCharges - (totalExpense - fixedCharges);
 
       document.getElementById("budget-kpis").innerHTML = `
         <div class="recap-stat-card">
@@ -2979,7 +3514,7 @@
         </div>
         <div class="recap-stat-card">
           <small style="color:var(--text-muted);">Solde / Marge</small>
-          <div class="recap-big-num" style="color:${solde >= 0 ? "var(--ok)" : "#f87171"};">${realMargin.toFixed(2)} €</div>
+          <div class="recap-big-num" style="color:${solde >= 0 ? "var(--ok)" : "#f87171"};">${solde.toFixed(2)} €</div>
         </div>
       `;
 
@@ -3078,6 +3613,7 @@
 
     function renderAll() {
       applyComfortModes();
+      renderFocusBar();
       renderSpaces();
       renderRecapBanner();
       renderPalaceTree();
@@ -3085,6 +3621,7 @@
       renderTasks();
       renderAgenda();
       renderMindmaps();
+      renderVitalite();
       renderBudget();
       renderChat();
       renderActivityLog();
@@ -3249,6 +3786,158 @@
       await fetchGoogleCalendarEvents();
       showToast("Synchronisation terminée");
     });
+
+    /* Hydratation & Respiration rapide */
+    function addWaterEntry(drink, ml) {
+      state.waterLogs.unshift({
+        id: crypto.randomUUID(),
+        date: todayISO(),
+        time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
+        drink,
+        ml: Number(ml)
+      });
+      saveCache();
+      renderVitalite();
+      renderRecapBanner();
+      runAutoBackupIfNeeded(true);
+      showToast(`💧 +${ml} ml (${drink})`);
+    }
+
+    document.getElementById("btn-quick-water").addEventListener("click", () => addWaterEntry("Eau", 250));
+    document.querySelectorAll("[data-quick-drink]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [drink, ml] = btn.dataset.quickDrink.split(":");
+        addWaterEntry(drink, Number(ml));
+      });
+    });
+
+    document.getElementById("water-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const drink = document.getElementById("wf-drink").value;
+      const ml = Number(document.getElementById("wf-ml").value || 250);
+      if (ml > 0) addWaterEntry(drink, ml);
+    });
+
+    /* Modale respiration guidée */
+    function stopBreathingSession() {
+      clearInterval(state.breatheTimer.intervalId);
+      clearTimeout(state.breatheTimer.stepTimeout);
+      const circle = document.getElementById("breath-circle");
+      circle.className = "breath-circle";
+      circle.textContent = "Prêt";
+      document.getElementById("breath-step-text").textContent = "Clique sur Démarrer";
+    }
+
+    function openBreatheModal() {
+      document.getElementById("breathe-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-breathe-open").addEventListener("click", openBreatheModal);
+    document.getElementById("btn-breathe-card").addEventListener("click", openBreatheModal);
+    document.getElementById("btn-close-breathe").addEventListener("click", () => {
+      stopBreathingSession();
+      document.getElementById("breathe-modal").classList.add("hidden");
+    });
+    document.getElementById("btn-stop-breathe").addEventListener("click", stopBreathingSession);
+
+    document.getElementById("btn-start-breathe").addEventListener("click", () => {
+      stopBreathingSession();
+      const circle = document.getElementById("breath-circle");
+      const stepText = document.getElementById("breath-step-text");
+      let cycle = 0;
+
+      const runCycle = () => {
+        if (cycle >= 6) {
+          stopBreathingSession();
+          stepText.textContent = "✨ Pause terminée — bien joué";
+          return;
+        }
+        cycle += 1;
+        circle.className = "breath-circle inhale";
+        circle.textContent = "Inspire";
+        stepText.textContent = `Cycle ${cycle}/6 — Inspire doucement (4 s)...`;
+
+        state.breatheTimer.stepTimeout = setTimeout(() => {
+          circle.className = "breath-circle hold";
+          circle.textContent = "Garde";
+          stepText.textContent = `Cycle ${cycle}/6 — Maintiens (2 s)...`;
+
+          state.breatheTimer.stepTimeout = setTimeout(() => {
+            circle.className = "breath-circle exhale";
+            circle.textContent = "Expire";
+            stepText.textContent = `Cycle ${cycle}/6 — Expire longuement (4 s)...`;
+            state.breatheTimer.stepTimeout = setTimeout(runCycle, 4000);
+          }, 2000);
+        }, 4000);
+      };
+      runCycle();
+    });
+
+    /* Rituels, Sommeil & Sport */
+    document.getElementById("ritual-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("ritual-input");
+      const label = input.value.trim();
+      if (!label) return;
+      state.rituals.push({ id: crypto.randomUUID(), label, doneDate: "", streak: 0 });
+      input.value = "";
+      saveCache();
+      renderVitalite();
+    });
+
+    document.getElementById("sleep-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("sf-date").value || todayISO();
+      const bed = document.getElementById("sf-bed").value || "23:30";
+      const wake = document.getElementById("sf-wake").value || "08:00";
+      const quality = Number(document.getElementById("sf-quality").value || 4);
+      const factor = document.getElementById("sf-factor").value;
+
+      state.sleepLogs = state.sleepLogs.filter((x) => x.date !== date);
+      state.sleepLogs.unshift({ id: crypto.randomUUID(), date, bed, wake, quality, factor });
+      state.sleepLogs.sort((a, b) => b.date.localeCompare(a.date));
+      saveCache();
+      renderVitalite();
+      runAutoBackupIfNeeded(true);
+      showToast("Nuit enregistrée — analyse mise à jour");
+    });
+
+    document.getElementById("btn-coach-suggest").addEventListener("click", () => {
+      document.getElementById("sport-coach-text").textContent = generateCoachAdvice();
+    });
+
+    document.getElementById("workout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("wf-title").value.trim();
+      if (!title) return;
+      state.workouts.unshift({
+        id: crypto.randomUUID(),
+        title,
+        sets: Number(document.getElementById("wf-sets").value || 4),
+        reps: Number(document.getElementById("wf-reps").value || 10),
+        weight: Number(document.getElementById("wf-weight").value || 0),
+        restSec: Number(document.getElementById("wf-rest").value || 90),
+        doneSets: 0,
+        date: todayISO()
+      });
+      document.getElementById("wf-title").value = "";
+      saveCache();
+      renderVitalite();
+      runAutoBackupIfNeeded(true);
+      showToast("Exercice ajouté à la séance");
+    });
+
+    /* Contrôles Minuteur Focus */
+    document.getElementById("focus-duration-select").addEventListener("change", (e) => {
+      if (!state.focus.running) {
+        state.focus.durationMin = Number(e.target.value || 25);
+        state.focus.remainingSec = state.focus.durationMin * 60;
+        renderFocusBar();
+      }
+    });
+    document.getElementById("btn-focus-start").addEventListener("click", () => startFocusTimer());
+    document.getElementById("btn-focus-pause").addEventListener("click", pauseFocusTimer);
+    document.getElementById("btn-focus-reset").addEventListener("click", resetFocusTimer);
 
     document.getElementById("btn-zen-mode").addEventListener("click", () => {
       state.zenMode = !state.zenMode;
@@ -3471,7 +4160,7 @@
       saveCache();
       switchTab("budget");
       renderAll();
-      showToast("Tâche envoyée dans Budget (ajuste le montant)");
+      showToast("Tâche envoyée dans Budget");
     });
 
     document.getElementById("btn-qm-delete").addEventListener("click", async () => {
@@ -3574,7 +4263,7 @@
       if (perm === "granted") {
         const dueToday = state.tasks.filter((t) => !t.done && t.due_date === todayISO());
         new Notification("Palais Mental", {
-          body: dueToday.length ? `${dueToday.length} tâche(s) prévue(s) aujourd'hui.` : "Rappels activés pour tes événements du jour."
+          body: dueToday.length ? `${dueToday.length} tâche(s) prévue(s) aujourd'hui.` : "Rappels activés pour tes événements et ton hydratation."
         });
       } else {
         showToast("Permission de notification refusée");
@@ -3604,11 +4293,11 @@
       a.click();
     });
 
-    /* Événements Carte Mentale 3D */
+    /* Événements Carte Mentale 3D (Rotation 360° complète sans plafond) */
     document.getElementById("mindmap-stage").addEventListener("pointerdown", (ev) => {
       if (ev.target.closest(".mm-node")) return;
       const mode = document.getElementById("mm-drag-mode").value;
-      const forceOrbit = ev.shiftKey || mode === "orbit";
+      const forcePan = ev.shiftKey || mode === "pan";
       let lx = ev.clientX;
       let ly = ev.clientY;
       const onMove = (mv) => {
@@ -3616,12 +4305,12 @@
         const dy = mv.clientY - ly;
         lx = mv.clientX;
         ly = mv.clientY;
-        if (forceOrbit) {
-          mmCam.yaw += dx * 0.008;
-          mmCam.pitch = Math.max(-1.1, Math.min(1.1, mmCam.pitch + dy * 0.008));
-        } else {
+        if (forcePan) {
           mmCam.panX += dx;
           mmCam.panY += dy;
+        } else {
+          mmCam.yaw = (mmCam.yaw + dx * 0.008) % (Math.PI * 2);
+          mmCam.pitch = (mmCam.pitch + dy * 0.008) % (Math.PI * 2);
         }
         renderMindmaps();
       };
@@ -3655,7 +4344,7 @@
 
     document.getElementById("btn-mm-reset-cam").addEventListener("click", () => {
       mmCam.yaw = 0.35;
-      mmCam.pitch = 0.18;
+      mmCam.pitch = 0.2;
       mmCam.zoom = 1;
       mmCam.panX = 0;
       mmCam.panY = 0;
@@ -3976,12 +4665,14 @@
         card: document.getElementById("style-card").value,
         radius: document.getElementById("style-radius").value,
         density: document.getElementById("style-density").value,
-        recapBudget: document.getElementById("style-recap-budget").value
+        recapBudget: document.getElementById("style-recap-budget").value,
+        waterGoal: Number(document.getElementById("style-water-goal").value || 2200),
+        wellnessReminderMin: Number(document.getElementById("style-wellness-reminder").value || 0)
       };
       localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
       applyStyle();
       renderAll();
-      showToast("Esthétique V3 enregistrée");
+      showToast("Esthétique & réglages V4 enregistrés");
     });
 
     document.getElementById("auto-backup-enabled").addEventListener("change", (e) => {
@@ -3993,7 +4684,7 @@
       const blob = new Blob([JSON.stringify(buildBackupObject(), null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "palais-mental-v3-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = "palais-mental-v4-" + new Date().toISOString().slice(0, 10) + ".json";
       a.click();
     });
 
@@ -4021,9 +4712,13 @@
         if (Array.isArray(parsed.messages)) state.messages = parsed.messages;
         if (Array.isArray(parsed.budgetItems)) state.budgetItems = parsed.budgetItems;
         if (Array.isArray(parsed.activityLog)) state.activityLog = parsed.activityLog;
+        if (Array.isArray(parsed.waterLogs)) state.waterLogs = parsed.waterLogs;
+        if (Array.isArray(parsed.sleepLogs)) state.sleepLogs = parsed.sleepLogs;
+        if (Array.isArray(parsed.workouts)) state.workouts = parsed.workouts;
+        if (Array.isArray(parsed.rituals)) state.rituals = parsed.rituals;
         saveCache();
         renderAll();
-        showToast("Sauvegarde V3 importée");
+        showToast("Sauvegarde V4 importée");
       } catch (_) {
         showToast("Fichier JSON invalide");
       }
@@ -4032,6 +4727,8 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeQuickEditModal();
+        stopBreathingSession();
+        document.getElementById("breathe-modal").classList.add("hidden");
         document.getElementById("global-search-results").classList.add("hidden");
       }
       const tag = (e.target && e.target.tagName) || "";
