@@ -400,7 +400,7 @@
         Mot de passe
         <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••••••" />
       </label>
-      <button type="submit" class="primary">Se connecter</button>
+      <button type="submit" id="btn-login" class="primary">Se connecter</button>
       <div id="auth-error" style="color:#fca5a5;font-size:0.84rem;min-height:18px;"></div>
     </form>
   </div>
@@ -667,4 +667,608 @@
 
     function applyStyle() {
       const s = state.style;
-      document.documentElement.style.setProperty("--accent", s.accent || "
+      const accent = s.accent || "#38bdf8";
+      document.documentElement.style.setProperty("--accent", accent);
+      document.documentElement.style.setProperty("--accent-soft", accent + "29");
+      document.body.dataset.theme = s.theme || "default";
+      document.body.dataset.density = s.density || "comfortable";
+      document.getElementById("style-accent").value = accent;
+      document.getElementById("style-theme").value = s.theme || "default";
+      document.getElementById("style-density").value = s.density || "comfortable";
+    }
+
+    function updateNetworkUI() {
+      const online = navigator.onLine;
+      const dot = document.getElementById("conn-dot");
+      const label = document.getElementById("conn-label");
+      dot.className = "dot" + (online ? (state.queue.length ? " warn" : "") : " off");
+      label.textContent = online ? (state.queue.length ? "Synchro en attente" : "En ligne") : "Hors-ligne";
+      document.getElementById("queue-badge").textContent = "File synchro : " + state.queue.length;
+    }
+
+    function saveCache() {
+      localStorage.setItem(STORAGE_KEYS.cache, JSON.stringify({
+        spaces: state.spaces,
+        rooms: state.rooms,
+        tasks: state.tasks,
+        mindmaps: state.mindmaps,
+        messages: state.messages
+      }));
+    }
+
+    function loadCache() {
+      try {
+        const c = JSON.parse(localStorage.getItem(STORAGE_KEYS.cache) || "null");
+        if (!c) return;
+        state.spaces = c.spaces || [];
+        state.rooms = c.rooms || [];
+        state.tasks = c.tasks || [];
+        state.mindmaps = c.mindmaps || [];
+        state.messages = c.messages || [];
+      } catch (_) {}
+    }
+
+    function saveQueue() {
+      localStorage.setItem(STORAGE_KEYS.queue, JSON.stringify(state.queue));
+      updateNetworkUI();
+    }
+
+    function markDirtyForBackup() {
+      state.autoBackup.dirtySinceBackup = true;
+      localStorage.setItem(STORAGE_KEYS.autoBackup, JSON.stringify(state.autoBackup));
+      runAutoBackupIfNeeded(true);
+    }
+
+    function buildBackupObject() {
+      return {
+        exportedAt: new Date().toISOString(),
+        version: 1,
+        spaces: state.spaces,
+        rooms: state.rooms,
+        tasks: state.tasks,
+        mindmaps: state.mindmaps,
+        messages: state.messages
+      };
+    }
+
+    function runAutoBackupIfNeeded(fromChange = false) {
+      if (!state.autoBackup.enabled) return;
+      const now = Date.now();
+      const last = state.autoBackup.lastSavedAt ? new Date(state.autoBackup.lastSavedAt).getTime() : 0;
+      const elapsed24h = now - last >= 24 * 60 * 60 * 1000;
+      if (fromChange || elapsed24h) {
+        state.autoBackup.lastSnapshot = buildBackupObject();
+        state.autoBackup.lastSavedAt = new Date().toISOString();
+        state.autoBackup.dirtySinceBackup = false;
+        localStorage.setItem(STORAGE_KEYS.autoBackup, JSON.stringify(state.autoBackup));
+        renderBackupInfo();
+      }
+    }
+
+    function renderBackupInfo() {
+      document.getElementById("auto-backup-enabled").checked = !!state.autoBackup.enabled;
+      const info = document.getElementById("last-backup-info");
+      if (state.autoBackup.lastSavedAt) {
+        info.textContent = "Dernière sauvegarde auto : " + new Date(state.autoBackup.lastSavedAt).toLocaleString("fr-FR");
+      } else {
+        info.textContent = "Dernière sauvegarde auto : aucune enregistrée.";
+      }
+    }
+
+    async function enqueueOp(op) {
+      state.queue.push({ id: crypto.randomUUID(), ts: Date.now(), ...op });
+      saveQueue();
+      markDirtyForBackup();
+      if (navigator.onLine) await flushQueue();
+    }
+
+    async function flushQueue() {
+      if (!navigator.onLine || !state.queue.length || !state.user) return;
+      const remaining = [];
+      for (const item of state.queue) {
+        try {
+          let res;
+          if (item.action === "upsert") {
+            res = await sb.from(item.table).upsert(item.payload);
+          } else if (item.action === "insert") {
+            res = await sb.from(item.table).insert(item.payload);
+          } else if (item.action === "delete") {
+            res = await sb.from(item.table).delete().eq("id", item.payload.id);
+          }
+          if (res && res.error) throw res.error;
+        } catch (err) {
+          console.error("Erreur synchro:", err);
+          remaining.push(item);
+        }
+      }
+      state.queue = remaining;
+      saveQueue();
+      if (!remaining.length) await fetchAllData();
+    }
+
+    async function ensureMemberAndSpaces() {
+      const { data: member, error } = await sb
+        .from("palace_members")
+        .select("*")
+        .eq("user_id", state.user.id)
+        .maybeSingle();
+
+      if (error || !member) {
+        throw new Error("Compte non autorisé dans palace_members (vérifie ton UID dans Supabase).");
+      }
+      state.member = member;
+      document.getElementById("member-badge").textContent =
+        (member.display_name || "Membre") + " (" + member.role_tag + ")";
+
+      const defaultSpaces = [
+        { id: "space-mine-a", name: "Mon Palais (A)", kind: "private_a" },
+        { id: "space-mine-b", name: "Son Palais (B)", kind: "private_b" },
+        { id: "space-shared", name: "Palais Commun", kind: "shared" }
+      ];
+
+      await sb.from("palace_spaces").upsert(defaultSpaces, { onConflict: "id", ignoreDuplicates: true });
+    }
+
+    async function fetchAllData() {
+      if (!navigator.onLine) {
+        loadCache();
+        renderAll();
+        return;
+      }
+      const [spRes, rmRes, tkRes, mmRes, msgRes] = await Promise.all([
+        sb.from("palace_spaces").select("*"),
+        sb.from("palace_rooms").select("*").order("created_at", { ascending: true }),
+        sb.from("palace_tasks").select("*").order("created_at", { ascending: false }),
+        sb.from("palace_mindmaps").select("*").order("created_at", { ascending: true }),
+        sb.from("palace_messages").select("*").order("created_at", { ascending: true }).limit(150)
+      ]);
+
+      if (!spRes.error && spRes.data) state.spaces = spRes.data;
+      if (!rmRes.error && rmRes.data) state.rooms = rmRes.data;
+      if (!tkRes.error && tkRes.data) state.tasks = tkRes.data;
+      if (!mmRes.error && mmRes.data) state.mindmaps = mmRes.data;
+      if (!msgRes.error && msgRes.data) state.messages = msgRes.data;
+
+      saveCache();
+      renderAll();
+    }
+
+    function setupRealtime() {
+      if (state.realtimeChannel) sb.removeChannel(state.realtimeChannel);
+      state.realtimeChannel = sb
+        .channel("palace-sync")
+        .on("postgres_changes", { event: "*", schema: "public", table: "palace_rooms" }, fetchAllData)
+        .on("postgres_changes", { event: "*", schema: "public", table: "palace_tasks" }, fetchAllData)
+        .on("postgres_changes", { event: "*", schema: "public", table: "palace_mindmaps" }, fetchAllData)
+        .on("postgres_changes", { event: "*", schema: "public", table: "palace_messages" }, fetchAllData)
+        .subscribe();
+    }
+
+    function renderSpaces() {
+      document.querySelectorAll(".space-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.space === state.activeSpaceId);
+      });
+      const labels = {
+        "space-mine-a": "Mon Palais (A)",
+        "space-mine-b": "Son Palais (B)",
+        "space-shared": "Palais Commun"
+      };
+      document.getElementById("current-space-label").textContent = labels[state.activeSpaceId] || "";
+    }
+
+    function renderRooms() {
+      const container = document.getElementById("rooms-list");
+      const spaceRooms = state.rooms.filter((r) => r.space_id === state.activeSpaceId);
+      if (!spaceRooms.some((r) => r.id === state.activeRoomId)) {
+        state.activeRoomId = spaceRooms[0] ? spaceRooms[0].id : null;
+        if (state.activeRoomId) localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
+      }
+
+      if (!spaceRooms.length) {
+        container.innerHTML = '<small style="color:var(--text-muted);">Aucune pièce dans cet espace. Crée la première ci-dessous.</small>';
+        return;
+      }
+
+      container.innerHTML = spaceRooms
+        .map(
+          (r) => `
+          <button type="button" class="room-chip ${r.id === state.activeRoomId ? "active" : ""}" data-room-id="${r.id}">
+            <span>${escapeHtml(r.icon || "🏛️")}</span>
+            <span>${escapeHtml(r.name)}</span>
+          </button>`
+        )
+        .join("");
+
+      container.querySelectorAll("[data-room-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeRoomId = btn.dataset.roomId;
+          localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
+          renderRooms();
+          renderTasks();
+        });
+      });
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("tasks-list");
+      const filter = document.getElementById("filter-status").value;
+      let items = state.tasks.filter(
+        (t) => t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId)
+      );
+      if (filter === "open") items = items.filter((t) => !t.done);
+      if (filter === "done") items = items.filter((t) => t.done);
+
+      if (!items.length) {
+        list.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche à afficher ici.</small>';
+        return;
+      }
+
+      list.innerHTML = items
+        .map((t) => {
+          const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
+          return `
+            <div class="task-item ${t.done ? "done" : ""}">
+              <div class="task-top">
+                <label class="row" style="gap:8px;cursor:pointer;">
+                  <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} />
+                  <span class="task-title">${escapeHtml(t.title)}</span>
+                </label>
+                <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
+              </div>
+              <div class="meta">
+                ${t.locus ? `<span>📍 ${escapeHtml(t.locus)}</span>` : ""}
+                <span>⚡ ${escapeHtml(t.priority || "normal")}</span>
+                ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>` : ""}
+                ${t.repeat_rule && t.repeat_rule !== "none" ? `<span>🔁 ${escapeHtml(t.repeat_rule)}</span>` : ""}
+              </div>
+              ${t.note ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(t.note)}</div>` : ""}
+              ${subs
+                .map(
+                  (s, idx) => `
+                  <label class="subtask-row">
+                    <input type="checkbox" data-toggle-sub="${t.id}:${idx}" ${s.done ? "checked" : ""} />
+                    <span style="${s.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(s.text)}</span>
+                  </label>`
+                )
+                .join("")}
+            </div>`;
+        })
+        .join("");
+
+      list.querySelectorAll("[data-toggle-task]").forEach((cb) => {
+        cb.addEventListener("change", async () => {
+          const task = state.tasks.find((x) => x.id === cb.dataset.toggleTask);
+          if (!task) return;
+          task.done = cb.checked;
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderTasks();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+        });
+      });
+
+      list.querySelectorAll("[data-toggle-sub]").forEach((cb) => {
+        cb.addEventListener("change", async () => {
+          const [taskId, idxStr] = cb.dataset.toggleSub.split(":");
+          const task = state.tasks.find((x) => x.id === taskId);
+          if (!task || !Array.isArray(task.subtasks)) return;
+          task.subtasks[Number(idxStr)].done = cb.checked;
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderTasks();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+        });
+      });
+
+      list.querySelectorAll("[data-del-task]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delTask;
+          state.tasks = state.tasks.filter((x) => x.id !== id);
+          saveCache();
+          renderTasks();
+          renderAgenda();
+          await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
+        });
+      });
+    }
+
+    function renderAgenda() {
+      const box = document.getElementById("agenda-list");
+      const dated = state.tasks
+        .filter((t) => t.space_id === state.activeSpaceId && t.due_date)
+        .sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || "")));
+
+      if (!dated.length) {
+        box.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche avec une date dans cet espace.</small>';
+        return;
+      }
+
+      box.innerHTML = dated
+        .map((t) => {
+          const d = t.due_date.replace(/-/g, "");
+          const tm = (t.due_time || "09:00").replace(":", "") + "00";
+          const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+            t.title
+          )}&dates=${d}T${tm}/${d}T${tm}&details=${encodeURIComponent(t.note || "")}`;
+          return `
+            <div class="task-item">
+              <div class="task-top">
+                <strong>${escapeHtml(t.title)}</strong>
+                <a href="${gcalUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.84rem;">+ Google Agenda</a>
+              </div>
+              <div class="meta"><span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span></div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function renderMindmaps() {
+      const sel = document.getElementById("mindmap-select");
+      const stage = document.getElementById("mindmap-stage");
+      const svg = document.getElementById("mindmap-svg");
+      const spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+
+      if (!spaceMaps.some((m) => m.id === state.activeMindmapId)) {
+        state.activeMindmapId = spaceMaps[0] ? spaceMaps[0].id : null;
+      }
+
+      sel.innerHTML = spaceMaps.length
+        ? spaceMaps.map((m) => `<option value="${m.id}" ${m.id === state.activeMindmapId ? "selected" : ""}>${escapeHtml(m.title)}</option>`).join("")
+        : '<option value="">Aucune carte</option>';
+
+      stage.querySelectorAll(".mm-node").forEach((n) => n.remove());
+      svg.innerHTML = "";
+
+      const current = spaceMaps.find((m) => m.id === state.activeMindmapId);
+      if (!current) return;
+
+      const nodes = Array.isArray(current.nodes) ? current.nodes : [];
+      const edges = Array.isArray(current.edges) ? current.edges : [];
+      const rect = stage.getBoundingClientRect();
+      const w = rect.width || 600;
+      const h = rect.height || 390;
+
+      edges.forEach((e) => {
+        const a = nodes.find((n) => n.id === e.from);
+        const b = nodes.find((n) => n.id === e.to);
+        if (!a || !b) return;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", (a.x / 100) * w);
+        line.setAttribute("y1", (a.y / 100) * h);
+        line.setAttribute("x2", (b.x / 100) * w);
+        line.setAttribute("y2", (b.y / 100) * h);
+        line.setAttribute("stroke", "#38bdf8");
+        line.setAttribute("stroke-width", "2");
+        svg.appendChild(line);
+      });
+
+      nodes.forEach((node) => {
+        const el = document.createElement("div");
+        el.className = "mm-node" + (node.id === state.selectedNodeId ? " selected" : "");
+        el.style.left = node.x + "%";
+        el.style.top = node.y + "%";
+        el.textContent = node.label;
+
+        el.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation();
+          if (state.linkSourceNodeId && state.linkSourceNodeId !== node.id) {
+            current.edges = [...edges, { from: state.linkSourceNodeId, to: node.id }];
+            state.linkSourceNodeId = null;
+            saveCache();
+            renderMindmaps();
+            enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+            showToast("Lien créé");
+            return;
+          }
+          state.selectedNodeId = node.id;
+          renderMindmaps();
+
+          const move = (mv) => {
+            const r = stage.getBoundingClientRect();
+            node.x = Math.max(8, Math.min(92, ((mv.clientX - r.left) / r.width) * 100));
+            node.y = Math.max(8, Math.min(92, ((mv.clientY - r.top) / r.height) * 100));
+            renderMindmaps();
+          };
+          const up = async () => {
+            window.removeEventListener("pointermove", move);
+            window.removeEventListener("pointerup", up);
+            saveCache();
+            await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+          };
+          window.addEventListener("pointermove", move);
+          window.addEventListener("pointerup", up);
+        });
+
+        stage.appendChild(el);
+      });
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chat-box");
+      const msgs = state.messages.filter((m) => m.space_id === state.activeSpaceId);
+      if (!msgs.length) {
+        box.innerHTML = '<small style="color:var(--text-muted);">Aucun message dans cet espace.</small>';
+        return;
+      }
+      box.innerHTML = msgs
+        .map((m) => {
+          const mine = state.user && m.author_id === state.user.id;
+          return `
+            <div class="msg ${mine ? "mine" : ""}">
+              <div>${escapeHtml(m.content)}</div>
+              <small>${escapeHtml(m.author_name || "Membre")} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
+            </div>`;
+        })
+        .join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderAll() {
+      renderSpaces();
+      renderRooms();
+      renderTasks();
+      renderAgenda();
+      renderMindmaps();
+      renderChat();
+      renderBackupInfo();
+      updateNetworkUI();
+    }
+
+    async function bootSession(session) {
+      const authScreen = document.getElementById("auth-screen");
+      const appScreen = document.getElementById("app-screen");
+      const errBox = document.getElementById("auth-error");
+
+      if (!session || !session.user) {
+        state.user = null;
+        authScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        return;
+      }
+
+      try {
+        state.user = session.user;
+        await ensureMemberAndSpaces();
+        authScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
+        errBox.textContent = "";
+        await flushQueue();
+        await fetchAllData();
+        setupRealtime();
+        runAutoBackupIfNeeded(false);
+      } catch (err) {
+        errBox.textContent = err.message || "Accès refusé.";
+        await sb.auth.signOut();
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btn-login");
+      const errBox = document.getElementById("auth-error");
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      errBox.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Connexion...";
+
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) {
+          errBox.textContent = "Erreur : " + error.message;
+        } else if (data && data.session) {
+          await bootSession(data.session);
+        }
+      } catch (err) {
+        errBox.textContent = "Erreur réseau : " + (err.message || err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Se connecter";
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      bootSession(null);
+    });
+
+    document.getElementById("btn-sync-now").addEventListener("click", async () => {
+      await flushQueue();
+      await fetchAllData();
+      showToast("Synchronisation terminée");
+    });
+
+    document.querySelectorAll(".space-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSpaceId = btn.dataset.space;
+        localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const target = tab.dataset.tab;
+        ["palais", "planning", "mindmap", "chat", "style", "data"].forEach((id) => {
+          document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+        });
+        if (target === "mindmap") renderMindmaps();
+      });
+    });
+
+    document.getElementById("room-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const icon = document.getElementById("room-icon").value.trim() || "🏛️";
+      const name = document.getElementById("room-name").value.trim();
+      if (!name) return;
+      const room = {
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        name,
+        icon,
+        created_by: state.user.id,
+        created_at: new Date().toISOString()
+      };
+      state.rooms.push(room);
+      state.activeRoomId = room.id;
+      localStorage.setItem(STORAGE_KEYS.room, room.id);
+      document.getElementById("room-name").value = "";
+      saveCache();
+      renderRooms();
+      renderTasks();
+      await enqueueOp({ action: "insert", table: "palace_rooms", payload: room });
+      showToast("Pièce ajoutée");
+    });
+
+    document.getElementById("task-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.activeRoomId) {
+        showToast("Crée d'abord une pièce dans cet espace");
+        return;
+      }
+      const title = document.getElementById("task-title").value.trim();
+      if (!title) return;
+      const rawSubs = document.getElementById("task-subtasks").value.trim();
+      const subtasks = rawSubs
+        ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: false }))
+        : [];
+
+      const task = {
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        room_id: state.activeRoomId,
+        title,
+        locus: document.getElementById("task-locus").value.trim(),
+        priority: document.getElementById("task-priority").value,
+        repeat_rule: document.getElementById("task-repeat").value,
+        due_date: document.getElementById("task-date").value || null,
+        due_time: document.getElementById("task-time").value || null,
+        note: document.getElementById("task-note").value.trim(),
+        subtasks,
+        done: false,
+        created_by: state.user.id,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      };
+
+      state.tasks.unshift(task);
+      document.getElementById("task-form").reset();
+      saveCache();
+      renderTasks();
+      renderAgenda();
+      await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
+      showToast("Tâche enregistrée");
+    });
+
+    document.getElementById("filter-status").addEventListener("change", renderTasks);
+
+    document.getElementById("btn-export-ics").addEventListener("click", () => {
+      const dated = state.tasks.filter((t) => t.space_id === state.activeSpaceId && t.due_date);
+      if (!dated.length) return showToast("Aucune tâche datée à exporter");
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palais Mental//FR"];
+      dated.forEach((t) => {
+        const d = t.due_date.replace(/-/g, "");
+        const tm = (t.due_time || "09:0
