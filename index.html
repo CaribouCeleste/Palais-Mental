@@ -1120,8 +1120,8 @@
                     const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
                     return `
                       <div class="tree-task-branch">
-                        <div class="tree-task-node ${t.done ? "done" : ""} ${t.priority === "high" ? "high" : ""}" data-tree-task="${t.id}">
-                          <span>${t.done ? "✅" : "○"}</span>
+                        <div class="tree-task-node ${t.done ? "done" : ""} ${t.priority === "high" ? "high" : ""}" data-tree-edit="${t.id}" title="Cliquer pour modifier">
+                          <span data-tree-check="${t.id}" title="Cocher / décocher" style="padding:0 4px;">${t.done ? "✅" : "○"}</span>
                           <span>${escapeHtml(t.title)}</span>
                           ${t.locus ? `<small style="color:var(--accent);">📍${escapeHtml(t.locus)}</small>` : ""}
                         </div>
@@ -1161,15 +1161,25 @@
         });
       });
 
-      container.querySelectorAll("[data-tree-task]").forEach((node) => {
-        node.addEventListener("click", async () => {
-          const task = state.tasks.find((x) => x.id === node.dataset.treeTask);
+      container.querySelectorAll("[data-tree-check]").forEach((chk) => {
+        chk.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          const task = state.tasks.find((x) => x.id === chk.dataset.treeCheck);
           if (!task) return;
-          task.done = !task.done;
-          task.updated_at = new Date().toISOString();
-          saveCache();
+          await toggleTaskDone(task, !task.done);
+        });
+      });
+
+      container.querySelectorAll("[data-tree-edit]").forEach((node) => {
+        node.addEventListener("click", () => {
+          const task = state.tasks.find((x) => x.id === node.dataset.treeEdit);
+          if (!task) return;
+          state.activeRoomId = task.room_id;
+          localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
+          state.editingTaskId = task.id;
           renderAll();
-          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+          const formEl = document.querySelector(`[data-edit-form="${task.id}"]`);
+          if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "center" });
         });
       });
     }
