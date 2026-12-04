@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Palais Mental" />
-  <title>Palais Mental</title>
+  <title>Palais Mental V2</title>
   <link id="dynamic-manifest" rel="manifest" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -26,12 +26,14 @@
       --danger: #ef4444;
       --pad: 14px;
       --radius: 14px;
+      --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body[data-theme="mineral"] {
       --bg-base: #0c1215;
       --bg-surface: #131c21;
       --bg-card: #1b282f;
+      --bg-card-hover: #24353e;
       --border: #2c3e48;
     }
 
@@ -39,6 +41,7 @@
       --bg-base: #150f24;
       --bg-surface: #1e1633;
       --bg-card: #2a1f47;
+      --bg-card-hover: #352759;
       --border: #3f2f66;
     }
 
@@ -46,11 +49,54 @@
       --bg-base: #0b1612;
       --bg-surface: #11221c;
       --bg-card: #193128;
+      --bg-card-hover: #214034;
       --border: #284c3f;
+    }
+
+    body[data-theme="terracotta"] {
+      --bg-base: #1c120e;
+      --bg-surface: #261914;
+      --bg-card: #36231c;
+      --bg-card-hover: #452d24;
+      --border: #593b30;
+    }
+
+    body[data-theme="nuit-or"] {
+      --bg-base: #070b19;
+      --bg-surface: #0e152e;
+      --bg-card: #162147;
+      --bg-card-hover: #1f2e61;
+      --border: #2d4185;
+    }
+
+    body[data-theme="clair"] {
+      --bg-base: #f4f1ea;
+      --bg-surface: #ffffff;
+      --bg-card: #ebe6dc;
+      --bg-card-hover: #e0d9cc;
+      --border: #cfc6b6;
+      --text: #1c1917;
+      --text-muted: #57534e;
+    }
+
+    body[data-font="serif"] {
+      --font-main: Georgia, "Times New Roman", serif;
+    }
+
+    body[data-font="mono"] {
+      --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     body[data-density="compact"] {
       --pad: 9px;
+    }
+
+    body[data-radius="sharp"] {
+      --radius: 5px;
+    }
+
+    body[data-radius="pill"] {
+      --radius: 22px;
     }
 
     * {
@@ -60,11 +106,18 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top right, var(--accent-soft), transparent 42%), var(--bg-base);
+      font-family: var(--font-main);
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 45%), var(--bg-base);
       color: var(--text);
       min-height: 100dvh;
       line-height: 1.45;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    body[data-space-mood="shared"] {
+      background: radial-gradient(circle at top left, rgba(244, 114, 182, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom right, var(--accent-soft), transparent 45%),
+                  var(--bg-base);
     }
 
     .hidden { display: none !important; }
@@ -74,7 +127,7 @@
       color: var(--text);
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: calc(var(--radius) * 0.72);
       padding: 9px 12px;
     }
 
@@ -99,6 +152,10 @@
       color: #fca5a5;
     }
 
+    body[data-theme="clair"] button.danger {
+      color: #b91c1c;
+    }
+
     .auth-shell {
       min-height: 100dvh;
       display: grid;
@@ -113,6 +170,21 @@
       padding: var(--pad);
     }
 
+    body[data-theme="clair"] .card {
+      background: var(--bg-surface);
+    }
+
+    body[data-card-style="glass"] .card {
+      background: color-mix(in srgb, var(--bg-card) 62%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    body[data-card-style="minimal"] .card {
+      background: transparent;
+      border: 1.5px solid var(--border);
+    }
+
     .auth-card {
       width: 100%;
       max-width: 420px;
@@ -121,7 +193,7 @@
     }
 
     .app-shell {
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 12px 14px 86px;
       display: grid;
@@ -155,6 +227,7 @@
       gap: 8px;
       font-size: 0.8rem;
       color: var(--text-muted);
+      margin-top: 4px;
     }
 
     .pill {
@@ -178,6 +251,119 @@
     .dot.warn { background: var(--warn); }
     .dot.off { background: var(--danger); }
 
+    /* Recherche globale */
+    .global-search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+      max-width: 380px;
+    }
+
+    .global-search-wrap input {
+      width: 100%;
+      padding-left: 12px;
+    }
+
+    .global-search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 120;
+      display: grid;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .gs-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    .gs-item:hover {
+      border-color: var(--accent);
+    }
+
+    /* Encart Recap / Wrapped du jour */
+    @keyframes wrappedSlideIn {
+      0% { opacity: 0; transform: translateY(-14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes wrappedPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
+      50% { box-shadow: 0 0 24px 2px var(--accent-soft); }
+    }
+
+    .recap-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--bg-card) 88%, black) 60%);
+      padding: 14px 16px;
+      animation: wrappedSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, wrappedPulseGlow 4s ease-in-out infinite;
+    }
+
+    .recap-slides {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .recap-stat-card {
+      background: color-mix(in srgb, var(--bg-surface) 82%, transparent);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 0.85);
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+      animation: wrappedSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .recap-stat-card:nth-child(2) { animation-delay: 0.08s; }
+    .recap-stat-card:nth-child(3) { animation-delay: 0.16s; }
+
+    .recap-big-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .recap-focus-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .recap-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
     .space-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -190,7 +376,7 @@
       align-items: flex-start;
       gap: 2px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: var(--radius);
       text-align: left;
     }
 
@@ -242,12 +428,13 @@
       gap: 8px;
     }
 
+    /* Arbre d'embranchements */
     .palace-tree-wrap {
       overflow-x: auto;
       padding: 14px 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: calc(var(--radius) * 0.85);
     }
 
     .palace-tree {
@@ -259,7 +446,7 @@
 
     .tree-root {
       padding: 12px 16px;
-      border-radius: 14px;
+      border-radius: var(--radius);
       background: var(--accent-soft);
       border: 2px solid var(--accent);
       font-weight: 700;
@@ -345,7 +532,11 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      max-width: 280px;
+      max-width: 290px;
+    }
+
+    .tree-task-node:hover {
+      border-color: var(--accent);
     }
 
     .tree-task-node.high {
@@ -392,9 +583,7 @@
       gap: 6px;
     }
 
-    .room-chip-select:hover {
-      background: transparent;
-    }
+    .room-chip-select:hover { background: transparent; }
 
     .room-chip-del {
       padding: 2px 6px;
@@ -408,7 +597,7 @@
       display: grid;
       gap: 6px;
       padding: 11px 12px;
-      border-radius: 12px;
+      border-radius: calc(var(--radius) * 0.85);
       background: var(--bg-surface);
       border: 1px solid var(--border);
     }
@@ -429,9 +618,7 @@
       gap: 8px;
     }
 
-    .task-title {
-      font-weight: 600;
-    }
+    .task-title { font-weight: 600; }
 
     .edit-box {
       display: grid;
@@ -459,6 +646,78 @@
       padding-left: 6px;
     }
 
+    /* Grille Calendrier Agenda */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cal-head {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+
+    .cal-cell {
+      min-height: 76px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .cal-cell.other-month {
+      opacity: 0.42;
+    }
+
+    .cal-cell.today {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .cal-cell.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .cal-day-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .cal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      width: 100%;
+    }
+
+    .cal-tag {
+      font-size: 0.68rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .cal-tag.shared {
+      background: rgba(244, 114, 182, 0.22);
+      border-left: 2px solid #f472b6;
+    }
+
     .agenda-group {
       display: grid;
       gap: 8px;
@@ -472,15 +731,19 @@
       color: var(--accent);
     }
 
+    /* Carte Mentale 3D */
     .mindmap-stage {
       position: relative;
-      height: 390px;
-      background: var(--bg-surface);
+      height: 440px;
+      background: radial-gradient(circle at center, var(--accent-soft), var(--bg-surface) 72%);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: calc(var(--radius) * 0.85);
       overflow: hidden;
       touch-action: none;
+      cursor: grab;
     }
+
+    .mindmap-stage:active { cursor: grabbing; }
 
     .mindmap-stage svg {
       position: absolute;
@@ -492,21 +755,30 @@
 
     .mm-node {
       position: absolute;
-      transform: translate(-50%, -50%);
-      min-width: 110px;
-      max-width: 190px;
+      min-width: 105px;
+      max-width: 195px;
       padding: 8px 11px;
       border-radius: 12px;
       background: var(--bg-card);
       border: 1.5px solid var(--accent);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
       font-size: 0.84rem;
-      cursor: grab;
+      cursor: pointer;
       user-select: none;
+      transition: opacity 0.15s ease, box-shadow 0.15s ease;
     }
 
     .mm-node.selected {
       outline: 2px solid #ffffff;
+    }
+
+    .mm-node.match {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .mm-node.dimmed {
+      opacity: 0.22;
     }
 
     .chat-box {
@@ -517,7 +789,7 @@
       padding: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: calc(var(--radius) * 0.85);
     }
 
     .msg {
@@ -540,6 +812,30 @@
       color: var(--text-muted);
       font-size: 0.72rem;
       margin-top: 3px;
+    }
+
+    /* Modale d'édition rapide */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.72);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: grid;
+      gap: 10px;
     }
 
     .toast {
@@ -582,18 +878,38 @@
   <div id="app-screen" class="app-shell hidden">
     <header class="topbar">
       <div class="brand">
-        <h1>🏛️ Palais Mental</h1>
+        <h1>🏛️ Palais Mental <span class="pill" style="font-size:0.72rem;">V2</span></h1>
         <div class="status-row">
           <span class="pill"><span id="conn-dot" class="dot"></span><span id="conn-label">Connecté</span></span>
           <span class="pill" id="member-badge">Membre</span>
           <span class="pill" id="queue-badge">File synchro : 0</span>
         </div>
       </div>
+
+      <div class="global-search-wrap">
+        <input id="global-search-input" type="search" placeholder="🔎 Recherche globale (pièces, tâches, locus, 3D)..." />
+        <div id="global-search-results" class="global-search-results hidden"></div>
+      </div>
+
       <div class="row">
+        <button id="btn-replay-recap" title="Afficher le Recap du jour">✨ Recap</button>
         <button id="btn-sync-now">Synchroniser</button>
         <button id="btn-logout" class="danger">Déconnexion</button>
       </div>
     </header>
+
+    <!-- Encart Focus / Recap du Jour style Wrapped -->
+    <section id="recap-banner" class="recap-banner">
+      <div class="row" style="justify-content:space-between;">
+        <div>
+          <strong id="recap-headline" style="font-size:1rem;">✨ Ton Recap du jour</strong>
+          <div id="recap-subtitle" style="font-size:0.82rem;color:var(--text-muted);"></div>
+        </div>
+        <button type="button" id="btn-close-recap" style="padding:5px 10px;font-size:0.8rem;">Replier</button>
+      </div>
+      <div id="recap-slides" class="recap-slides"></div>
+      <div id="recap-focus-list" class="recap-focus-list"></div>
+    </section>
 
     <section class="space-bar" aria-label="Choix de l'espace">
       <button id="space-btn-space-mine-a" class="space-btn" data-space="space-mine-a">
@@ -612,13 +928,14 @@
 
     <nav class="nav-tabs" aria-label="Sections">
       <button class="nav-tab active" data-tab="palais">Pièces & Tâches</button>
-      <button class="nav-tab" data-tab="planning">Planning & Agenda</button>
-      <button class="nav-tab" data-tab="mindmap">Carte Mentale</button>
+      <button class="nav-tab" data-tab="planning">Agenda Commun</button>
+      <button class="nav-tab" data-tab="mindmap">Carte Mentale 3D</button>
       <button class="nav-tab" data-tab="chat">Chat</button>
       <button class="nav-tab" data-tab="style">Profil & Esthétique</button>
       <button class="nav-tab" data-tab="data">Sauvegarde & Sync</button>
     </nav>
 
+    <!-- ONGLET PIÈCES & TÂCHES -->
     <section id="tab-palais" class="grid-2">
       <div class="card col" style="grid-column: 1 / -1;">
         <div class="row" style="justify-content:space-between;">
@@ -650,7 +967,7 @@
       </div>
 
       <div class="card col">
-        <strong>Nouvelle tâche ancrée</strong>
+        <strong>Nouvelle tâche ancrée <small style="color:var(--text-muted);font-weight:400;">(raccourci : N)</small></strong>
         <form id="task-form" class="col">
           <input id="task-title" type="text" required placeholder="Titre de la tâche..." />
           <div class="row">
@@ -694,20 +1011,55 @@
       </div>
     </section>
 
+    <!-- ONGLET AGENDA COMMUN -->
     <section id="tab-planning" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
-        <strong>Agenda partagé & planification</strong>
+        <strong>📅 Agenda commun & planification</strong>
         <div class="row">
+          <select id="agenda-view-mode">
+            <option value="month" selected>Vue Mois</option>
+            <option value="week">Vue Semaine</option>
+          </select>
           <label class="row" style="gap:6px;font-size:0.84rem;">
             <input id="agenda-include-shared" type="checkbox" checked />
             Inclure Palais Commun
           </label>
-          <button id="btn-export-ics">Exporter en .ics</button>
+          <button type="button" id="btn-enable-notif" style="font-size:0.82rem;">🔔 Rappels</button>
+          <button type="button" id="btn-export-ics" style="font-size:0.82rem;opacity:0.8;">Export .ics</button>
         </div>
       </div>
-      <div id="agenda-list" class="col"></div>
+
+      <!-- Ajout rapide d'un événement dans l'agenda sans pièce préalable -->
+      <form id="quick-event-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
+        <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:180px;" />
+        <input id="qe-date" type="date" required />
+        <input id="qe-time" type="time" />
+        <select id="qe-space">
+          <option value="space-shared" selected>Palais Commun</option>
+          <option value="active">Espace actif</option>
+        </select>
+        <button type="submit" class="primary">+ Ajouter à l'agenda</button>
+      </form>
+
+      <!-- Navigation calendrier -->
+      <div class="row" style="justify-content:space-between;">
+        <div class="row">
+          <button type="button" id="btn-cal-prev">◀</button>
+          <strong id="cal-period-label" style="min-width:160px;text-align:center;"></strong>
+          <button type="button" id="btn-cal-next">▶</button>
+          <button type="button" id="btn-cal-today" style="font-size:0.82rem;">Aujourd'hui</button>
+        </div>
+        <div class="row">
+          <span id="cal-selected-day-label" style="font-size:0.84rem;color:var(--accent);"></span>
+          <button type="button" id="btn-cal-clear-day" class="hidden" style="font-size:0.78rem;padding:4px 8px;">Voir tout</button>
+        </div>
+      </div>
+
+      <div id="calendar-grid" class="cal-grid"></div>
+      <div id="agenda-list" class="col" style="margin-top:8px;"></div>
     </section>
 
+    <!-- ONGLET CARTE MENTALE 3D -->
     <section id="tab-mindmap" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
         <div class="row">
@@ -716,23 +1068,39 @@
             <input id="mm-only-room" type="checkbox" />
             Pièce active uniquement
           </label>
-          <button id="btn-new-mindmap">+ Nouvelle carte</button>
+          <button type="button" id="btn-new-mindmap">+ Nouvelle carte</button>
         </div>
         <div class="row">
           <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:170px;" />
-          <button id="btn-add-mm-node" class="primary">+ Nœud</button>
-          <button id="btn-link-mm-node">Relier au nœud actif</button>
-          <button id="btn-del-mm-node" class="danger">Supprimer nœud</button>
+          <button type="button" id="btn-add-mm-node" class="primary">+ Nœud 3D</button>
+          <button type="button" id="btn-link-mm-node">Relier au nœud actif</button>
+          <button type="button" id="btn-del-mm-node" class="danger">Supprimer nœud</button>
         </div>
       </div>
+
+      <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
+        <div class="row" style="flex:1;min-width:220px;">
+          <input id="mm-search-input" type="search" placeholder="🔍 Rechercher un mot dans la carte 3D..." style="flex:1;min-width:180px;" />
+          <span id="mm-search-count" style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap;">0 résultat</span>
+          <button type="button" id="btn-mm-search-next" style="padding:6px 10px;font-size:0.82rem;">Suivant</button>
+          <button type="button" id="btn-mm-search-clear" style="padding:6px 10px;font-size:0.82rem;">Effacer</button>
+        </div>
+        <div class="row" style="gap:6px;">
+          <button type="button" id="btn-mm-zoom-in" style="padding:6px 10px;font-size:0.82rem;">Zoom +</button>
+          <button type="button" id="btn-mm-zoom-out" style="padding:6px 10px;font-size:0.82rem;">Zoom -</button>
+          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer 3D</button>
+        </div>
+      </div>
+
       <div id="mindmap-stage" class="mindmap-stage">
         <svg id="mindmap-svg"></svg>
       </div>
       <small style="color:var(--text-muted);">
-        Astuce : clique sur un nœud pour le sélectionner, fais-le glisser pour le positionner, puis clique sur « Relier au nœud actif » puis sur un second nœud pour créer un lien.
+        3D : glisse sur le fond pour tourner la caméra • molette pour zoomer • glisse un nœud pour le déplacer • clique « Relier au nœud actif » puis un second nœud pour créer un lien.
       </small>
     </section>
 
+    <!-- ONGLET CHAT -->
     <section id="tab-chat" class="card col hidden">
       <strong>Chat de l'espace actif</strong>
       <div id="chat-box" class="chat-box"></div>
@@ -745,8 +1113,9 @@
       </form>
     </section>
 
-    <section id="tab-style" class="card col hidden" style="max-width:540px;">
-      <strong>Profil & personnalisation esthétique</strong>
+    <!-- ONGLET PROFIL & ESTHÉTIQUE -->
+    <section id="tab-style" class="card col hidden" style="max-width:620px;">
+      <strong>Profil & personnalisation esthétique V2</strong>
       <label class="col" style="gap:4px;">
         Mon pseudo affiché
         <div class="row">
@@ -755,29 +1124,60 @@
         </div>
       </label>
       <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
-      <label class="col" style="gap:4px;">
-        Couleur d'accentuation
-        <input id="style-accent" type="color" value="#38bdf8" style="height:42px;width:100px;padding:3px;" />
-      </label>
-      <label class="col" style="gap:4px;">
-        Ambiance visuelle
-        <select id="style-theme">
-          <option value="default">Ardoise profonde</option>
-          <option value="mineral">Minéral</option>
-          <option value="crepuscule">Crépuscule</option>
-          <option value="foret">Forêt</option>
-        </select>
-      </label>
-      <label class="col" style="gap:4px;">
-        Densité d'affichage
-        <select id="style-density">
-          <option value="comfortable">Confortable</option>
-          <option value="compact">Compacte</option>
-        </select>
-      </label>
-      <button id="btn-save-style" class="primary">Appliquer et enregistrer</button>
+
+      <div class="grid-2">
+        <label class="col" style="gap:4px;">
+          Couleur d'accentuation
+          <input id="style-accent" type="color" value="#38bdf8" style="height:42px;width:100px;padding:3px;" />
+        </label>
+        <label class="col" style="gap:4px;">
+          Ambiance / Thème
+          <select id="style-theme">
+            <option value="default">Ardoise profonde</option>
+            <option value="mineral">Minéral</option>
+            <option value="crepuscule">Crépuscule</option>
+            <option value="foret">Forêt</option>
+            <option value="terracotta">Sable & Terracotta</option>
+            <option value="nuit-or">Bleu Nuit & Or</option>
+            <option value="clair">Mode Clair / Papier</option>
+          </select>
+        </label>
+        <label class="col" style="gap:4px;">
+          Typographie
+          <select id="style-font">
+            <option value="sans">Moderne (Sans-serif)</option>
+            <option value="serif">Éditoriale (Serif / Carnet)</option>
+            <option value="mono">Technique (Monospace)</option>
+          </select>
+        </label>
+        <label class="col" style="gap:4px;">
+          Style des cartes
+          <select id="style-card">
+            <option value="solid">Pleines</option>
+            <option value="glass">Verre dépoli (Glass)</option>
+            <option value="minimal">Contours minimalistes</option>
+          </select>
+        </label>
+        <label class="col" style="gap:4px;">
+          Arrondi des angles
+          <select id="style-radius">
+            <option value="sharp">Carré léger</option>
+            <option value="round">Doux (défaut)</option>
+            <option value="pill">Très arrondi</option>
+          </select>
+        </label>
+        <label class="col" style="gap:4px;">
+          Densité d'affichage
+          <select id="style-density">
+            <option value="comfortable">Confortable</option>
+            <option value="compact">Compacte</option>
+          </select>
+        </label>
+      </div>
+      <button type="button" id="btn-save-style" class="primary">Appliquer et enregistrer</button>
     </section>
 
+    <!-- ONGLET SAUVEGARDE & SYNC -->
     <section id="tab-data" class="card col hidden" style="max-width:640px;">
       <strong>Sauvegarde automatique (IndexedDB + JSON) & synchro</strong>
       <div class="row">
@@ -790,11 +1190,49 @@
         Dernière sauvegarde auto : aucune enregistrée.
       </div>
       <div class="row">
-        <button id="btn-download-backup" class="primary">Télécharger un instantané JSON</button>
-        <button id="btn-import-trigger">Importer un JSON</button>
+        <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON</button>
+        <button type="button" id="btn-import-trigger">Importer un JSON</button>
         <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
       </div>
     </section>
+  </div>
+
+  <!-- Modale d'édition rapide (ouverte depuis l'arbre ou la recherche) -->
+  <div id="quick-edit-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between;">
+        <strong>✏️ Modifier la tâche ancrée</strong>
+        <button type="button" id="btn-close-modal" style="padding:4px 9px;">✕</button>
+      </div>
+      <input id="qm-title" type="text" placeholder="Titre..." />
+      <div class="row">
+        <input id="qm-locus" type="text" placeholder="Repère visuel / locus..." style="flex:1;min-width:140px;" />
+        <select id="qm-priority">
+          <option value="low">Basse</option>
+          <option value="normal">Normale</option>
+          <option value="high">Haute</option>
+        </select>
+        <select id="qm-repeat">
+          <option value="none">Sans récurrence</option>
+          <option value="daily">Quotidien</option>
+          <option value="weekly">Hebdomadaire</option>
+          <option value="monthly">Mensuel</option>
+        </select>
+      </div>
+      <div class="row">
+        <input id="qm-date" type="date" />
+        <input id="qm-time" type="time" />
+        <input id="qm-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:150px;" />
+      </div>
+      <textarea id="qm-note" rows="2" placeholder="Note ou contexte..."></textarea>
+      <div class="row" style="justify-content:space-between;">
+        <button type="button" id="btn-qm-delete" class="danger">Supprimer</button>
+        <div class="row">
+          <button type="button" id="btn-qm-cancel">Annuler</button>
+          <button type="button" id="btn-qm-save" class="primary">Enregistrer</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="toast" class="toast hidden"></div>
@@ -816,7 +1254,7 @@
       room: "pm_active_room_v1",
       cache: "pm_cache_v1",
       queue: "pm_sync_queue_v1",
-      style: "pm_style_v1",
+      style: "pm_style_v2",
       autoBackup: "pm_autobackup_v1"
     };
 
@@ -826,6 +1264,10 @@
       activeSpaceId: localStorage.getItem(STORAGE_KEYS.space) || "space-shared",
       activeRoomId: localStorage.getItem(STORAGE_KEYS.room) || null,
       editingTaskId: null,
+      modalTaskId: null,
+      recapCollapsed: false,
+      calCursor: new Date(),
+      calSelectedDate: null,
       spaces: [],
       rooms: [],
       tasks: [],
@@ -839,12 +1281,14 @@
       style: JSON.parse(localStorage.getItem(STORAGE_KEYS.style) || JSON.stringify({
         accent: "#38bdf8",
         theme: "default",
+        font: "sans",
+        card: "solid",
+        radius: "round",
         density: "comfortable"
       })),
       autoBackup: JSON.parse(localStorage.getItem(STORAGE_KEYS.autoBackup) || JSON.stringify({
         enabled: true,
-        lastSavedAt: null,
-        dirtySinceBackup: false
+        lastSavedAt: null
       })),
       realtimeChannel: null
     };
@@ -896,12 +1340,25 @@
       };
     }
 
+    // Extraction / écriture de l'attribution membre dans la note sans modifier la DB
+    function getTaskAssignee(task) {
+      const m = String(task.note || "").match(/\[Pris par:\s*([^\]]+)\]/i);
+      return m ? m[1].trim() : "";
+    }
+
+    function setTaskAssignee(task, name) {
+      const cleaned = String(task.note || "").replace(/\s*\[Pris par:\s*[^\]]+\]/gi, "").trim();
+      task.note = name ? (cleaned ? `${cleaned} [Pris par: ${name}]` : `[Pris par: ${name}]`) : cleaned;
+    }
+
+    function getCleanNote(task) {
+      return String(task.note || "").replace(/\s*\[Pris par:\s*[^\]]+\]/gi, "").trim();
+    }
+
     function saveIndexedDBBackup(snapshot) {
       try {
         const req = indexedDB.open("PalaisMentalBackupDB", 1);
-        req.onupgradeneeded = () => {
-          req.result.createObjectStore("snapshots");
-        };
+        req.onupgradeneeded = () => req.result.createObjectStore("snapshots");
         req.onsuccess = () => {
           const tx = req.result.transaction("snapshots", "readwrite");
           tx.objectStore("snapshots").put(snapshot, "latest");
@@ -915,9 +1372,17 @@
       document.documentElement.style.setProperty("--accent", accent);
       document.documentElement.style.setProperty("--accent-soft", accent + "29");
       document.body.dataset.theme = s.theme || "default";
+      document.body.dataset.font = s.font || "sans";
+      document.body.dataset.cardStyle = s.card || "solid";
+      document.body.dataset.radius = s.radius || "round";
       document.body.dataset.density = s.density || "comfortable";
+      document.body.dataset.spaceMood = state.activeSpaceId === "space-shared" ? "shared" : "private";
+
       document.getElementById("style-accent").value = accent;
       document.getElementById("style-theme").value = s.theme || "default";
+      document.getElementById("style-font").value = s.font || "sans";
+      document.getElementById("style-card").value = s.card || "solid";
+      document.getElementById("style-radius").value = s.radius || "round";
       document.getElementById("style-density").value = s.density || "comfortable";
     }
 
@@ -978,7 +1443,6 @@
         const snap = buildBackupObject();
         saveIndexedDBBackup(snap);
         state.autoBackup.lastSavedAt = snap.exportedAt;
-        state.autoBackup.dirtySinceBackup = false;
         localStorage.setItem(STORAGE_KEYS.autoBackup, JSON.stringify(state.autoBackup));
         renderBackupInfo();
       }
@@ -987,11 +1451,9 @@
     function renderBackupInfo() {
       document.getElementById("auto-backup-enabled").checked = !!state.autoBackup.enabled;
       const info = document.getElementById("last-backup-info");
-      if (state.autoBackup.lastSavedAt) {
-        info.textContent = "Dernière sauvegarde auto (IndexedDB) : " + new Date(state.autoBackup.lastSavedAt).toLocaleString("fr-FR");
-      } else {
-        info.textContent = "Dernière sauvegarde auto : aucune enregistrée.";
-      }
+      info.textContent = state.autoBackup.lastSavedAt
+        ? "Dernière sauvegarde auto (IndexedDB) : " + new Date(state.autoBackup.lastSavedAt).toLocaleString("fr-FR")
+        : "Dernière sauvegarde auto : aucune enregistrée.";
     }
 
     async function enqueueOp(op) {
@@ -1016,13 +1478,9 @@
               : item.payload;
 
           let res;
-          if (item.action === "upsert") {
-            res = await sb.from(item.table).upsert(cleanPayload);
-          } else if (item.action === "insert") {
-            res = await sb.from(item.table).insert(cleanPayload);
-          } else if (item.action === "delete") {
-            res = await sb.from(item.table).delete().eq("id", cleanPayload.id);
-          }
+          if (item.action === "upsert") res = await sb.from(item.table).upsert(cleanPayload);
+          else if (item.action === "insert") res = await sb.from(item.table).insert(cleanPayload);
+          else if (item.action === "delete") res = await sb.from(item.table).delete().eq("id", cleanPayload.id);
           if (res && res.error) throw res.error;
         } catch (err) {
           console.error("Erreur synchro:", err);
@@ -1053,7 +1511,6 @@
         { id: "space-mine-b", space_type: "mine_b", title: "Son Palais", updated_at: new Date().toISOString() },
         { id: "space-shared", space_type: "shared", title: "Palais Commun", updated_at: new Date().toISOString() }
       ];
-
       await sb.from("palace_spaces").upsert(defaultSpaces, { onConflict: "id", ignoreDuplicates: true });
     }
 
@@ -1105,6 +1562,88 @@
       return labels[spaceId] || "Palais";
     }
 
+    function switchTab(target) {
+      document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
+      ["palais", "planning", "mindmap", "chat", "style", "data"].forEach((id) => {
+        document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
+      });
+      if (target === "mindmap") renderMindmaps();
+      if (target === "planning") renderAgenda();
+    }
+
+    /* ENCART RECAP / WRAPPED DU JOUR */
+    function renderRecapBanner() {
+      const banner = document.getElementById("recap-banner");
+      if (state.recapCollapsed) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+
+      const today = todayISO();
+      const pseudo = (state.member && state.member.display_name) || "Explorateur";
+      const openTasks = state.tasks.filter((t) => !t.done);
+      const dueTodayOrLate = openTasks.filter((t) => t.due_date && t.due_date <= today);
+      const highPrio = openTasks.filter((t) => t.priority === "high");
+      const sharedOpen = openTasks.filter((t) => t.space_id === "space-shared");
+      const doneTotal = state.tasks.filter((t) => t.done).length;
+
+      const dateFr = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      document.getElementById("recap-headline").textContent = `✨ Recap du jour de ${pseudo}`;
+      document.getElementById("recap-subtitle").textContent = `${dateFr.charAt(0).toUpperCase() + dateFr.slice(1)} — ton point d'étape en un coup d'œil`;
+
+      document.getElementById("recap-slides").innerHTML = `
+        <div class="recap-stat-card">
+          <small style="color:var(--text-muted);">🎯 À traiter aujourd'hui / urgent</small>
+          <div class="recap-big-num">${dueTodayOrLate.length + highPrio.length}</div>
+          <small>${dueTodayOrLate.length} datée(s) • ${highPrio.length} priorité haute</small>
+        </div>
+        <div class="recap-stat-card">
+          <small style="color:var(--text-muted);">🤝 Palais Commun actif</small>
+          <div class="recap-big-num">${sharedOpen.length}</div>
+          <small>tâche(s) partagée(s) en cours</small>
+        </div>
+        <div class="recap-stat-card">
+          <small style="color:var(--text-muted);">🏆 Progression globale</small>
+          <div class="recap-big-num">${doneTotal}</div>
+          <small>tâche(s) déjà accomplie(s)</small>
+        </div>
+      `;
+
+      const priorityQueue = [
+        ...dueTodayOrLate,
+        ...highPrio.filter((t) => !dueTodayOrLate.some((d) => d.id === t.id))
+      ].slice(0, 5);
+
+      const focusEl = document.getElementById("recap-focus-list");
+      if (!priorityQueue.length) {
+        focusEl.innerHTML = `<span class="recap-chip">🌿 Journée dégagée — aucune urgence en attente.</span>`;
+        return;
+      }
+
+      focusEl.innerHTML = priorityQueue
+        .map(
+          (t) => `
+          <span class="recap-chip">
+            <input type="checkbox" data-recap-check="${t.id}" />
+            <span style="cursor:pointer;" data-recap-open="${t.id}">${escapeHtml(t.title)}</span>
+            <small style="color:var(--accent);">(${escapeHtml(getSpaceLabel(t.space_id))})</small>
+          </span>`
+        )
+        .join("");
+
+      focusEl.querySelectorAll("[data-recap-check]").forEach((cb) => {
+        cb.addEventListener("change", async () => {
+          const task = state.tasks.find((x) => x.id === cb.dataset.recapCheck);
+          if (task) await toggleTaskDone(task, cb.checked);
+        });
+      });
+
+      focusEl.querySelectorAll("[data-recap-open]").forEach((el) => {
+        el.addEventListener("click", () => openQuickEditModal(el.dataset.recapOpen));
+      });
+    }
+
     function renderSpaces() {
       const role = state.member && state.member.role_tag;
       document.querySelectorAll(".space-btn").forEach((btn) => {
@@ -1124,6 +1663,7 @@
         localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
       }
 
+      document.body.dataset.spaceMood = state.activeSpaceId === "space-shared" ? "shared" : "private";
       document.getElementById("current-space-label").textContent = getSpaceLabel(state.activeSpaceId);
     }
 
@@ -1164,6 +1704,27 @@
         await enqueueOp({ action: "insert", table: "palace_tasks", payload: spawnedNext });
         showToast("Prochaine occurrence créée (" + spawnedNext.due_date + ")");
       }
+    }
+
+    /* MODALE D'ÉDITION RAPIDE */
+    function openQuickEditModal(taskId) {
+      const task = state.tasks.find((x) => x.id === taskId);
+      if (!task) return;
+      state.modalTaskId = task.id;
+      document.getElementById("qm-title").value = task.title || "";
+      document.getElementById("qm-locus").value = task.locus || "";
+      document.getElementById("qm-priority").value = task.priority || "normal";
+      document.getElementById("qm-repeat").value = task.repeat_mode || "none";
+      document.getElementById("qm-date").value = task.due_date || "";
+      document.getElementById("qm-time").value = task.due_time || "";
+      document.getElementById("qm-subtasks").value = (Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => s.text).join("; ");
+      document.getElementById("qm-note").value = getCleanNote(task);
+      document.getElementById("quick-edit-modal").classList.remove("hidden");
+    }
+
+    function closeQuickEditModal() {
+      state.modalTaskId = null;
+      document.getElementById("quick-edit-modal").classList.add("hidden");
     }
 
     function renderPalaceTree() {
@@ -1235,22 +1796,12 @@
         chk.addEventListener("click", async (ev) => {
           ev.stopPropagation();
           const task = state.tasks.find((x) => x.id === chk.dataset.treeCheck);
-          if (!task) return;
-          await toggleTaskDone(task, !task.done);
+          if (task) await toggleTaskDone(task, !task.done);
         });
       });
 
       container.querySelectorAll("[data-tree-edit]").forEach((node) => {
-        node.addEventListener("click", () => {
-          const task = state.tasks.find((x) => x.id === node.dataset.treeEdit);
-          if (!task) return;
-          state.activeRoomId = task.room_id;
-          localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
-          state.editingTaskId = task.id;
-          renderAll();
-          const formEl = document.querySelector(`[data-edit-form="${task.id}"]`);
-          if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        });
+        node.addEventListener("click", () => openQuickEditModal(node.dataset.treeEdit));
       });
     }
 
@@ -1359,8 +1910,8 @@
           const repeatVal = t.repeat_mode || "none";
           const overdue = !t.done && t.due_date && t.due_date < today;
           const canMoveShared = state.activeSpaceId !== "space-shared";
-          const isEditing = state.editingTaskId === t.id;
-          const subText = subs.map((s) => s.text).join("; ");
+          const assignee = getTaskAssignee(t);
+          const cleanNote = getCleanNote(t);
 
           return `
             <div class="task-item ${t.done ? "done" : ""} ${overdue ? "overdue" : ""}">
@@ -1370,7 +1921,7 @@
                   <span class="task-title">${escapeHtml(t.title)}</span>
                 </label>
                 <div class="row" style="gap:6px;">
-                  <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">${isEditing ? "Fermer" : "Modifier"}</button>
+                  <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>
                   ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">→ Commun</button>` : ""}
                   <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
                 </div>
@@ -1381,8 +1932,9 @@
                 ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>` : ""}
                 ${overdue ? `<span style="color:#fca5a5;">⚠️ En retard</span>` : ""}
                 ${repeatVal && repeatVal !== "none" ? `<span>🔁 ${escapeHtml(repeatVal)}</span>` : ""}
+                ${assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(assignee)}</span>` : ""}
               </div>
-              ${t.note ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(t.note)}</div>` : ""}
+              ${cleanNote ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(cleanNote)}</div>` : ""}
               ${subs
                 .map(
                   (s, idx) => `
@@ -1392,37 +1944,6 @@
                   </label>`
                 )
                 .join("")}
-              ${
-                isEditing
-                  ? `<div class="edit-box" data-edit-form="${t.id}">
-                      <input type="text" data-ef-title value="${escapeHtml(t.title)}" placeholder="Titre..." />
-                      <div class="row">
-                        <input type="text" data-ef-locus value="${escapeHtml(t.locus || "")}" placeholder="Locus..." style="flex:1;min-width:140px;" />
-                        <select data-ef-priority>
-                          <option value="low" ${t.priority === "low" ? "selected" : ""}>Basse</option>
-                          <option value="normal" ${(t.priority || "normal") === "normal" ? "selected" : ""}>Normale</option>
-                          <option value="high" ${t.priority === "high" ? "selected" : ""}>Haute</option>
-                        </select>
-                        <select data-ef-repeat>
-                          <option value="none" ${repeatVal === "none" ? "selected" : ""}>Sans récurrence</option>
-                          <option value="daily" ${repeatVal === "daily" ? "selected" : ""}>Quotidien</option>
-                          <option value="weekly" ${repeatVal === "weekly" ? "selected" : ""}>Hebdomadaire</option>
-                          <option value="monthly" ${repeatVal === "monthly" ? "selected" : ""}>Mensuel</option>
-                        </select>
-                      </div>
-                      <div class="row">
-                        <input type="date" data-ef-date value="${escapeHtml(t.due_date || "")}" />
-                        <input type="time" data-ef-time value="${escapeHtml(t.due_time || "")}" />
-                        <input type="text" data-ef-subtasks value="${escapeHtml(subText)}" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:150px;" />
-                      </div>
-                      <textarea rows="2" data-ef-note placeholder="Note...">${escapeHtml(t.note || "")}</textarea>
-                      <div class="row">
-                        <button type="button" class="primary" data-save-edit="${t.id}">Enregistrer</button>
-                        <button type="button" data-cancel-edit>Annuler</button>
-                      </div>
-                    </div>`
-                  : ""
-              }
             </div>`;
         })
         .join("");
@@ -1430,60 +1951,12 @@
       list.querySelectorAll("[data-toggle-task]").forEach((cb) => {
         cb.addEventListener("change", async () => {
           const task = state.tasks.find((x) => x.id === cb.dataset.toggleTask);
-          if (!task) return;
-          await toggleTaskDone(task, cb.checked);
+          if (task) await toggleTaskDone(task, cb.checked);
         });
       });
 
       list.querySelectorAll("[data-edit-task]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.editingTaskId = state.editingTaskId === btn.dataset.editTask ? null : btn.dataset.editTask;
-          renderTasks();
-        });
-      });
-
-      list.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.editingTaskId = null;
-          renderTasks();
-        });
-      });
-
-      list.querySelectorAll("[data-save-edit]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.saveEdit;
-          const task = state.tasks.find((x) => x.id === id);
-          const box = list.querySelector(`[data-edit-form="${id}"]`);
-          if (!task || !box) return;
-
-          const newTitle = box.querySelector("[data-ef-title]").value.trim();
-          if (!newTitle) {
-            showToast("Le titre est obligatoire");
-            return;
-          }
-
-          const prevMap = new Map((Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => [s.text, !!s.done]));
-          const rawSubs = box.querySelector("[data-ef-subtasks]").value.trim();
-          const newSubs = rawSubs
-            ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: prevMap.get(text) || false }))
-            : [];
-
-          task.title = newTitle;
-          task.locus = box.querySelector("[data-ef-locus]").value.trim();
-          task.priority = box.querySelector("[data-ef-priority]").value;
-          task.repeat_mode = box.querySelector("[data-ef-repeat]").value;
-          task.due_date = box.querySelector("[data-ef-date]").value || null;
-          task.due_time = box.querySelector("[data-ef-time]").value || null;
-          task.note = box.querySelector("[data-ef-note]").value.trim();
-          task.subtasks = newSubs;
-          task.updated_at = new Date().toISOString();
-          state.editingTaskId = null;
-
-          saveCache();
-          renderAll();
-          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
-          showToast("Tâche mise à jour");
-        });
+        btn.addEventListener("click", () => openQuickEditModal(btn.dataset.editTask));
       });
 
       list.querySelectorAll("[data-toggle-sub]").forEach((cb) => {
@@ -1529,7 +2002,6 @@
       list.querySelectorAll("[data-del-task]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.delTask;
-          if (state.editingTaskId === id) state.editingTaskId = null;
           state.tasks = state.tasks.filter((x) => x.id !== id);
           saveCache();
           renderAll();
@@ -1539,11 +2011,87 @@
       });
     }
 
+    /* AGENDA COMMUN INTERACTIF */
+    function renderCalendarGrid(datedTasks) {
+      const grid = document.getElementById("calendar-grid");
+      const mode = document.getElementById("agenda-view-mode").value;
+      const periodLabel = document.getElementById("cal-period-label");
+      const today = todayISO();
+      const cursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth(), state.calCursor.getDate());
+
+      const daysNames = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+      let cells = [];
+
+      if (mode === "week") {
+        const dayOfWeek = (cursor.getDay() + 6) % 7;
+        const monday = new Date(cursor);
+        monday.setDate(cursor.getDate() - dayOfWeek);
+        const sunday = new Date(monday);
+        sunday.setDate(monday.getDate() + 6);
+        periodLabel.textContent = `Semaine du ${monday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} au ${sunday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
+
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(monday);
+          d.setDate(monday.getDate() + i);
+          cells.push({ date: d, otherMonth: false });
+        }
+      } else {
+        const year = cursor.getFullYear();
+        const month = cursor.getMonth();
+        periodLabel.textContent = cursor.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const startDate = new Date(year, month, 1 - startOffset);
+
+        for (let i = 0; i < 35; i++) {
+          const d = new Date(startDate);
+          d.setDate(startDate.getDate() + i);
+          cells.push({ date: d, otherMonth: d.getMonth() !== month });
+        }
+      }
+
+      const headersHtml = daysNames.map((n) => `<div class="cal-head">${n}</div>`).join("");
+      const cellsHtml = cells
+        .map(({ date, otherMonth }) => {
+          const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+          const dayItems = datedTasks.filter((t) => t.due_date === iso);
+          const isToday = iso === today;
+          const isSelected = iso === state.calSelectedDate;
+          return `
+            <button type="button" class="cal-cell ${otherMonth ? "other-month" : ""} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" data-cal-day="${iso}">
+              <span class="cal-day-num">${date.getDate()}</span>
+              <div class="cal-dots">
+                ${dayItems
+                  .slice(0, 3)
+                  .map(
+                    (t) =>
+                      `<span class="cal-tag ${t.space_id === "space-shared" ? "shared" : ""}">${escapeHtml(t.title)}</span>`
+                  )
+                  .join("")}
+                ${dayItems.length > 3 ? `<small style="color:var(--text-muted);font-size:0.68rem;">+${dayItems.length - 3}</small>` : ""}
+              </div>
+            </button>`;
+        })
+        .join("");
+
+      grid.innerHTML = headersHtml + cellsHtml;
+
+      grid.querySelectorAll("[data-cal-day]").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const clicked = cell.dataset.calDay;
+          state.calSelectedDate = state.calSelectedDate === clicked ? null : clicked;
+          document.getElementById("qe-date").value = clicked;
+          renderAgenda();
+        });
+      });
+    }
+
     function renderAgenda() {
       const box = document.getElementById("agenda-list");
       const includeShared = document.getElementById("agenda-include-shared").checked;
       const today = todayISO();
       const weekLimit = addDaysISO(today, 7);
+      const myPseudo = (state.member && state.member.display_name) || "Moi";
 
       const dated = state.tasks
         .filter((t) => {
@@ -1552,17 +2100,35 @@
         })
         .sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || "")));
 
-      if (!dated.length) {
-        box.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche planifiée avec une date.</small>';
+      renderCalendarGrid(dated);
+
+      const selLabel = document.getElementById("cal-selected-day-label");
+      const clearBtn = document.getElementById("btn-cal-clear-day");
+      if (state.calSelectedDate) {
+        selLabel.textContent = "Filtre jour : " + state.calSelectedDate;
+        clearBtn.classList.remove("hidden");
+      } else {
+        selLabel.textContent = "";
+        clearBtn.classList.add("hidden");
+      }
+
+      const visibleDated = state.calSelectedDate
+        ? dated.filter((t) => t.due_date === state.calSelectedDate)
+        : dated;
+
+      if (!visibleDated.length) {
+        box.innerHTML = '<small style="color:var(--text-muted);">Aucun événement sur cette période.</small>';
         return;
       }
 
-      const groups = [
-        { title: "⚠️ En retard", items: dated.filter((t) => !t.done && t.due_date < today) },
-        { title: "📌 Aujourd'hui", items: dated.filter((t) => t.due_date === today) },
-        { title: "🗓️ Cette semaine", items: dated.filter((t) => t.due_date > today && t.due_date <= weekLimit) },
-        { title: "🔭 Plus tard", items: dated.filter((t) => t.due_date > weekLimit) }
-      ].filter((g) => g.items.length);
+      const groups = state.calSelectedDate
+        ? [{ title: `📅 Journée du ${state.calSelectedDate}`, items: visibleDated }]
+        : [
+            { title: "⚠️ En retard", items: visibleDated.filter((t) => !t.done && t.due_date < today) },
+            { title: "📌 Aujourd'hui", items: visibleDated.filter((t) => t.due_date === today) },
+            { title: "🗓️ Cette semaine", items: visibleDated.filter((t) => t.due_date > today && t.due_date <= weekLimit) },
+            { title: "🔭 Plus tard", items: visibleDated.filter((t) => t.due_date > weekLimit) }
+          ].filter((g) => g.items.length);
 
       box.innerHTML = groups
         .map(
@@ -1572,11 +2138,8 @@
             ${g.items
               .map((t) => {
                 const room = state.rooms.find((r) => r.id === t.room_id);
-                const d = t.due_date.replace(/-/g, "");
-                const tm = (t.due_time || "09:00").replace(":", "") + "00";
-                const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-                  t.title
-                )}&dates=${d}T${tm}/${d}T${tm}&details=${encodeURIComponent(t.note || "")}`;
+                const assignee = getTaskAssignee(t);
+                const isMine = assignee && assignee.toLowerCase() === myPseudo.toLowerCase();
                 return `
                   <div class="task-item ${t.done ? "done" : ""}">
                     <div class="task-top">
@@ -1585,13 +2148,17 @@
                         <strong>${escapeHtml(t.title)}</strong>
                       </label>
                       <div class="row" style="gap:6px;">
+                        <button type="button" data-agenda-claim="${t.id}" style="padding:4px 8px;font-size:0.78rem;">
+                          ${isMine ? "✓ Pris par moi" : "🙋 Je prends"}
+                        </button>
                         <button type="button" data-agenda-plus1="${t.id}" style="padding:4px 8px;font-size:0.78rem;">+1 jour</button>
-                        <a href="${gcalUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.82rem;">+ Google</a>
+                        <button type="button" data-agenda-edit="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>
                       </div>
                     </div>
                     <div class="meta">
                       <span>🏛️ ${escapeHtml(getSpaceLabel(t.space_id))}${room ? " • " + escapeHtml(room.name) : ""}</span>
                       <span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>
+                      ${assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(assignee)}</span>` : ""}
                     </div>
                   </div>`;
               })
@@ -1603,8 +2170,22 @@
       box.querySelectorAll("[data-agenda-toggle]").forEach((cb) => {
         cb.addEventListener("change", async () => {
           const task = state.tasks.find((x) => x.id === cb.dataset.agendaToggle);
+          if (task) await toggleTaskDone(task, cb.checked);
+        });
+      });
+
+      box.querySelectorAll("[data-agenda-claim]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const task = state.tasks.find((x) => x.id === btn.dataset.agendaClaim);
           if (!task) return;
-          await toggleTaskDone(task, cb.checked);
+          const current = getTaskAssignee(task);
+          const next = current && current.toLowerCase() === myPseudo.toLowerCase() ? "" : myPseudo;
+          setTaskAssignee(task, next);
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+          showToast(next ? `Attribué à ${next}` : "Attribution retirée");
         });
       });
 
@@ -1620,6 +2201,91 @@
           showToast("Reportée au " + task.due_date);
         });
       });
+
+      box.querySelectorAll("[data-agenda-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => openQuickEditModal(btn.dataset.agendaEdit));
+      });
+    }
+
+    /* CARTE MENTALE 3D + RECHERCHE PAR MOT */
+    const mmCam = {
+      yaw: 0.35,
+      pitch: 0.18,
+      zoom: 1,
+      searchQuery: "",
+      searchMatches: [],
+      searchIndex: -1
+    };
+
+    function normalizeNode3D(node, idx = 0) {
+      const angle = idx * 1.15;
+      const radius = 140 + (idx % 3) * 45;
+      const fallbackX = typeof node.x === "number" ? (node.x - 50) * 3.4 : Math.cos(angle) * radius;
+      const fallbackY = typeof node.y === "number" ? (node.y - 50) * 2.4 : Math.sin(angle) * radius * 0.7;
+      const fallbackZ = typeof node.z === "number" ? node.z : Math.sin(angle * 1.7) * 140;
+      return {
+        ...node,
+        x3: typeof node.x3 === "number" ? node.x3 : fallbackX,
+        y3: typeof node.y3 === "number" ? node.y3 : fallbackY,
+        z3: typeof node.z3 === "number" ? node.z3 : fallbackZ
+      };
+    }
+
+    function project3D(pt, width, height) {
+      const cosY = Math.cos(mmCam.yaw);
+      const sinY = Math.sin(mmCam.yaw);
+      const cosP = Math.cos(mmCam.pitch);
+      const sinP = Math.sin(mmCam.pitch);
+
+      const x1 = pt.x3 * cosY - pt.z3 * sinY;
+      const z1 = pt.x3 * sinY + pt.z3 * cosY;
+      const y2 = pt.y3 * cosP - z1 * sinP;
+      const z2 = pt.y3 * sinP + z1 * cosP;
+
+      const fov = 560 * mmCam.zoom;
+      const depth = Math.max(140, 560 + z2);
+      const scale = fov / depth;
+
+      return {
+        sx: width / 2 + x1 * scale,
+        sy: height / 2 + y2 * scale,
+        z2,
+        scale: Math.max(0.55, Math.min(1.45, scale))
+      };
+    }
+
+    function updateSearchMatches(nodes) {
+      const q = mmCam.searchQuery.trim().toLowerCase();
+      if (!q) {
+        mmCam.searchMatches = [];
+        mmCam.searchIndex = -1;
+      } else {
+        mmCam.searchMatches = nodes.filter((n) => String(n.label || "").toLowerCase().includes(q));
+        if (!mmCam.searchMatches.length) mmCam.searchIndex = -1;
+        else if (mmCam.searchIndex < 0 || mmCam.searchIndex >= mmCam.searchMatches.length) mmCam.searchIndex = 0;
+      }
+
+      const countEl = document.getElementById("mm-search-count");
+      if (!q) countEl.textContent = "0 résultat";
+      else if (!mmCam.searchMatches.length) countEl.textContent = "Aucun résultat";
+      else countEl.textContent = `${mmCam.searchIndex + 1} / ${mmCam.searchMatches.length}`;
+    }
+
+    function focusNode3D(node) {
+      if (!node) return;
+      state.selectedNodeId = node.id;
+      const cosY = Math.cos(mmCam.yaw);
+      const sinY = Math.sin(mmCam.yaw);
+      const cosP = Math.cos(mmCam.pitch);
+      const sinP = Math.sin(mmCam.pitch);
+
+      const x1 = node.x3 * cosY - node.z3 * sinY;
+      const z1 = node.x3 * sinY + node.z3 * cosY;
+      const y2 = node.y3 * cosP - z1 * sinP;
+      const z2 = node.y3 * sinP + z1 * cosP;
+
+      mmCam.yaw -= Math.atan2(x1, 560 + z2) * 0.5;
+      mmCam.pitch += Math.atan2(y2, 560 + z2) * 0.5;
     }
 
     function renderMindmaps() {
@@ -1646,33 +2312,57 @@
       svg.innerHTML = "";
 
       const current = spaceMaps.find((m) => m.id === state.activeMindmapId);
-      if (!current) return;
+      if (!current) {
+        updateSearchMatches([]);
+        return;
+      }
 
-      const nodes = Array.isArray(current.nodes) ? current.nodes : [];
+      current.nodes = (Array.isArray(current.nodes) ? current.nodes : []).map((n, i) => normalizeNode3D(n, i));
+      const nodes = current.nodes;
       const edges = Array.isArray(current.edges) ? current.edges : [];
       const rect = stage.getBoundingClientRect();
       const w = rect.width || 600;
-      const h = rect.height || 390;
+      const h = rect.height || 440;
+
+      updateSearchMatches(nodes);
+      const matchedIds = new Set(mmCam.searchMatches.map((n) => n.id));
+      const hasSearch = mmCam.searchQuery.trim().length > 0;
+
+      const projectedMap = new Map();
+      nodes.forEach((n) => projectedMap.set(n.id, project3D(n, w, h)));
 
       edges.forEach((e) => {
-        const a = nodes.find((n) => n.id === e.from);
-        const b = nodes.find((n) => n.id === e.to);
+        const a = projectedMap.get(e.from);
+        const b = projectedMap.get(e.to);
         if (!a || !b) return;
         const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", (a.x / 100) * w);
-        line.setAttribute("y1", (a.y / 100) * h);
-        line.setAttribute("x2", (b.x / 100) * w);
-        line.setAttribute("y2", (b.y / 100) * h);
-        line.setAttribute("stroke", "#38bdf8");
-        line.setAttribute("stroke-width", "2");
+        line.setAttribute("x1", a.sx);
+        line.setAttribute("y1", a.sy);
+        line.setAttribute("x2", b.sx);
+        line.setAttribute("y2", b.sy);
+        line.setAttribute("stroke", state.style.accent || "#38bdf8");
+        line.setAttribute("stroke-width", (1.6 * ((a.scale + b.scale) / 2)).toFixed(2));
+        line.setAttribute("opacity", hasSearch && (!matchedIds.has(e.from) || !matchedIds.has(e.to)) ? "0.16" : "0.75");
         svg.appendChild(line);
       });
 
-      nodes.forEach((node) => {
+      const orderedNodes = [...nodes].sort((n1, n2) => projectedMap.get(n1.id).z2 - projectedMap.get(n2.id).z2);
+
+      orderedNodes.forEach((node) => {
+        const p = projectedMap.get(node.id);
+        const isMatch = matchedIds.has(node.id);
+        const isDimmed = hasSearch && !isMatch;
+
         const el = document.createElement("div");
-        el.className = "mm-node" + (node.id === state.selectedNodeId ? " selected" : "");
-        el.style.left = node.x + "%";
-        el.style.top = node.y + "%";
+        el.className =
+          "mm-node" +
+          (node.id === state.selectedNodeId ? " selected" : "") +
+          (isMatch ? " match" : "") +
+          (isDimmed ? " dimmed" : "");
+        el.style.left = p.sx + "px";
+        el.style.top = p.sy + "px";
+        el.style.transform = `translate(-50%, -50%) scale(${p.scale.toFixed(3)})`;
+        el.style.zIndex = String(Math.round(10 + (p.z2 + 300) / 10) + (isMatch ? 30 : 0));
         el.textContent = node.label;
 
         el.addEventListener("pointerdown", (ev) => {
@@ -1684,16 +2374,24 @@
             saveCache();
             renderMindmaps();
             enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
-            showToast("Lien créé");
+            showToast("Lien 3D créé");
             return;
           }
+
           state.selectedNodeId = node.id;
           renderMindmaps();
 
+          let lastX = ev.clientX;
+          let lastY = ev.clientY;
           const move = (mv) => {
-            const r = stage.getBoundingClientRect();
-            node.x = Math.max(8, Math.min(92, ((mv.clientX - r.left) / r.width) * 100));
-            node.y = Math.max(8, Math.min(92, ((mv.clientY - r.top) / r.height) * 100));
+            const dx = (mv.clientX - lastX) / mmCam.zoom;
+            const dy = (mv.clientY - lastY) / mmCam.zoom;
+            lastX = mv.clientX;
+            lastY = mv.clientY;
+            node.x3 += dx;
+            node.y3 += dy;
+            node.x = Math.max(8, Math.min(92, 50 + (node.x3 / 340) * 50));
+            node.y = Math.max(8, Math.min(92, 50 + (node.y3 / 240) * 50));
             renderMindmaps();
           };
           const up = async () => {
@@ -1734,6 +2432,7 @@
 
     function renderAll() {
       renderSpaces();
+      renderRecapBanner();
       renderPalaceTree();
       renderRooms();
       renderTasks();
@@ -1742,6 +2441,115 @@
       renderChat();
       renderBackupInfo();
       updateNetworkUI();
+    }
+
+    /* RECHERCHE GLOBALE */
+    function runGlobalSearch(query) {
+      const box = document.getElementById("global-search-results");
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        box.classList.add("hidden");
+        box.innerHTML = "";
+        return;
+      }
+
+      const hits = [];
+      state.rooms.forEach((r) => {
+        if (String(r.name || "").toLowerCase().includes(q)) {
+          hits.push({
+            type: "room",
+            id: r.id,
+            spaceId: r.space_id,
+            title: `${r.icon || "🏛️"} Pièce : ${r.name}`,
+            sub: getSpaceLabel(r.space_id)
+          });
+        }
+      });
+
+      state.tasks.forEach((t) => {
+        const hay = `${t.title} ${t.locus || ""} ${t.note || ""}`.toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({
+            type: "task",
+            id: t.id,
+            spaceId: t.space_id,
+            roomId: t.room_id,
+            title: `${t.done ? "✅" : "📌"} ${t.title}`,
+            sub: `${getSpaceLabel(t.space_id)}${t.locus ? " • 📍 " + t.locus : ""}`
+          });
+        }
+      });
+
+      state.mindmaps.forEach((m) => {
+        (Array.isArray(m.nodes) ? m.nodes : []).forEach((n) => {
+          if (String(n.label || "").toLowerCase().includes(q)) {
+            hits.push({
+              type: "node3d",
+              mapId: m.id,
+              nodeId: n.id,
+              spaceId: m.space_id,
+              label: n.label,
+              title: `🧠 Nœud 3D : ${n.label}`,
+              sub: `${m.title} (${getSpaceLabel(m.space_id)})`
+            });
+          }
+        });
+      });
+
+      if (!hits.length) {
+        box.innerHTML = '<small style="color:var(--text-muted);padding:6px;">Aucun résultat dans le Palais.</small>';
+        box.classList.remove("hidden");
+        return;
+      }
+
+      box.innerHTML = hits
+        .slice(0, 12)
+        .map(
+          (h, i) => `
+          <button type="button" class="gs-item" data-gs-idx="${i}">
+            <strong>${escapeHtml(h.title)}</strong>
+            <small style="color:var(--text-muted);">${escapeHtml(h.sub)}</small>
+          </button>`
+        )
+        .join("");
+      box.classList.remove("hidden");
+
+      box.querySelectorAll("[data-gs-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const h = hits[Number(btn.dataset.gsIdx)];
+          if (!h) return;
+          state.activeSpaceId = h.spaceId;
+          localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
+          box.classList.add("hidden");
+
+          if (h.type === "room") {
+            state.activeRoomId = h.id;
+            localStorage.setItem(STORAGE_KEYS.room, h.id);
+            switchTab("palais");
+            renderAll();
+          } else if (h.type === "task") {
+            if (h.roomId) {
+              state.activeRoomId = h.roomId;
+              localStorage.setItem(STORAGE_KEYS.room, h.roomId);
+            }
+            switchTab("palais");
+            renderAll();
+            openQuickEditModal(h.id);
+          } else if (h.type === "node3d") {
+            state.activeMindmapId = h.mapId;
+            mmCam.searchQuery = h.label;
+            document.getElementById("mm-search-input").value = h.label;
+            switchTab("mindmap");
+            renderAll();
+            const map = state.mindmaps.find((x) => x.id === h.mapId);
+            const node = map && map.nodes.find((x) => x.id === h.nodeId);
+            if (node) {
+              focusNode3D(node);
+              renderMindmaps();
+            }
+          }
+        });
+      });
     }
 
     async function bootSession(session) {
@@ -1772,6 +2580,7 @@
       }
     }
 
+    /* ÉVÉNEMENTS */
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("btn-login");
@@ -1785,11 +2594,8 @@
 
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) {
-          errBox.textContent = "Erreur : " + error.message;
-        } else if (data && data.session) {
-          await bootSession(data.session);
-        }
+        if (error) errBox.textContent = "Erreur : " + error.message;
+        else if (data && data.session) await bootSession(data.session);
       } catch (err) {
         errBox.textContent = "Erreur réseau : " + (err.message || err);
       } finally {
@@ -1807,6 +2613,27 @@
       await flushQueue();
       await fetchAllData();
       showToast("Synchronisation terminée");
+    });
+
+    document.getElementById("global-search-input").addEventListener("input", (e) => runGlobalSearch(e.target.value));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".global-search-wrap")) {
+        document.getElementById("global-search-results").classList.add("hidden");
+      }
+    });
+
+    document.getElementById("btn-close-recap").addEventListener("click", () => {
+      state.recapCollapsed = true;
+      renderRecapBanner();
+    });
+
+    document.getElementById("btn-replay-recap").addEventListener("click", () => {
+      state.recapCollapsed = false;
+      const banner = document.getElementById("recap-banner");
+      banner.style.animation = "none";
+      banner.offsetHeight;
+      banner.style.animation = "";
+      renderRecapBanner();
     });
 
     document.getElementById("btn-toggle-tree").addEventListener("click", (e) => {
@@ -1837,38 +2664,24 @@
     document.getElementById("btn-save-profile").addEventListener("click", async () => {
       const newName = document.getElementById("profile-display-name").value.trim();
       if (!newName || !state.user) return;
-      const { error } = await sb
-        .from("palace_members")
-        .update({ display_name: newName })
-        .eq("user_id", state.user.id);
-      if (error) {
-        showToast("Erreur pseudo : " + error.message);
-        return;
-      }
+      const { error } = await sb.from("palace_members").update({ display_name: newName }).eq("user_id", state.user.id);
+      if (error) return showToast("Erreur pseudo : " + error.message);
       state.member.display_name = newName;
       document.getElementById("member-badge").textContent = newName;
+      renderRecapBanner();
       showToast("Pseudo enregistré");
     });
 
     document.querySelectorAll(".space-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeSpaceId = btn.dataset.space;
-        state.editingTaskId = null;
         localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
         renderAll();
       });
     });
 
     document.querySelectorAll(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        const target = tab.dataset.tab;
-        ["palais", "planning", "mindmap", "chat", "style", "data"].forEach((id) => {
-          document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
-        });
-        if (target === "mindmap") renderMindmaps();
-      });
+      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
     });
 
     document.getElementById("room-form").addEventListener("submit", async (e) => {
@@ -1896,10 +2709,7 @@
 
     document.getElementById("task-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!state.activeRoomId) {
-        showToast("Crée d'abord une pièce dans cet espace");
-        return;
-      }
+      if (!state.activeRoomId) return showToast("Crée d'abord une pièce dans cet espace");
       const title = document.getElementById("task-title").value.trim();
       if (!title) return;
       const rawSubs = document.getElementById("task-subtasks").value.trim();
@@ -1933,9 +2743,147 @@
       showToast("Tâche enregistrée");
     });
 
+    /* Modale d'édition rapide */
+    document.getElementById("btn-close-modal").addEventListener("click", closeQuickEditModal);
+    document.getElementById("btn-qm-cancel").addEventListener("click", closeQuickEditModal);
+    document.getElementById("quick-edit-modal").addEventListener("click", (e) => {
+      if (e.target.id === "quick-edit-modal") closeQuickEditModal();
+    });
+
+    document.getElementById("btn-qm-save").addEventListener("click", async () => {
+      const task = state.tasks.find((x) => x.id === state.modalTaskId);
+      if (!task) return;
+      const newTitle = document.getElementById("qm-title").value.trim();
+      if (!newTitle) return showToast("Le titre est obligatoire");
+
+      const prevMap = new Map((Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => [s.text, !!s.done]));
+      const rawSubs = document.getElementById("qm-subtasks").value.trim();
+      const newSubs = rawSubs
+        ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: prevMap.get(text) || false }))
+        : [];
+      const assignee = getTaskAssignee(task);
+
+      task.title = newTitle;
+      task.locus = document.getElementById("qm-locus").value.trim();
+      task.priority = document.getElementById("qm-priority").value;
+      task.repeat_mode = document.getElementById("qm-repeat").value;
+      task.due_date = document.getElementById("qm-date").value || null;
+      task.due_time = document.getElementById("qm-time").value || null;
+      task.note = document.getElementById("qm-note").value.trim();
+      if (assignee) setTaskAssignee(task, assignee);
+      task.subtasks = newSubs;
+      task.updated_at = new Date().toISOString();
+
+      closeQuickEditModal();
+      saveCache();
+      renderAll();
+      await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+      showToast("Tâche mise à jour");
+    });
+
+    document.getElementById("btn-qm-delete").addEventListener("click", async () => {
+      const id = state.modalTaskId;
+      if (!id) return;
+      state.tasks = state.tasks.filter((x) => x.id !== id);
+      closeQuickEditModal();
+      saveCache();
+      renderAll();
+      await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
+      showToast("Tâche supprimée");
+    });
+
     document.getElementById("filter-status").addEventListener("change", renderTasks);
     document.getElementById("agenda-include-shared").addEventListener("change", renderAgenda);
+    document.getElementById("agenda-view-mode").addEventListener("change", renderAgenda);
     document.getElementById("mm-only-room").addEventListener("change", renderMindmaps);
+
+    document.getElementById("btn-cal-prev").addEventListener("click", () => {
+      const mode = document.getElementById("agenda-view-mode").value;
+      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() - 7);
+      else state.calCursor.setMonth(state.calCursor.getMonth() - 1);
+      renderAgenda();
+    });
+
+    document.getElementById("btn-cal-next").addEventListener("click", () => {
+      const mode = document.getElementById("agenda-view-mode").value;
+      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() + 7);
+      else state.calCursor.setMonth(state.calCursor.getMonth() + 1);
+      renderAgenda();
+    });
+
+    document.getElementById("btn-cal-today").addEventListener("click", () => {
+      state.calCursor = new Date();
+      state.calSelectedDate = todayISO();
+      renderAgenda();
+    });
+
+    document.getElementById("btn-cal-clear-day").addEventListener("click", () => {
+      state.calSelectedDate = null;
+      renderAgenda();
+    });
+
+    document.getElementById("quick-event-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("qe-title").value.trim();
+      const date = document.getElementById("qe-date").value;
+      const time = document.getElementById("qe-time").value || null;
+      const targetSpace = document.getElementById("qe-space").value === "active" ? state.activeSpaceId : "space-shared";
+      if (!title || !date) return;
+
+      let room = state.rooms.find((r) => r.space_id === targetSpace && r.name.toLowerCase() === "agenda") ||
+                 state.rooms.find((r) => r.space_id === targetSpace);
+      if (!room) {
+        room = {
+          id: crypto.randomUUID(),
+          space_id: targetSpace,
+          name: "Agenda",
+          icon: "📅",
+          created_by: state.user.id,
+          created_at: new Date().toISOString()
+        };
+        state.rooms.push(room);
+        await enqueueOp({ action: "insert", table: "palace_rooms", payload: room });
+      }
+
+      const task = sanitizeTaskPayload({
+        id: crypto.randomUUID(),
+        space_id: targetSpace,
+        room_id: room.id,
+        title,
+        locus: "",
+        priority: "normal",
+        repeat_mode: "none",
+        due_date: date,
+        due_time: time,
+        note: "",
+        subtasks: [],
+        done: false,
+        created_by: state.user.id,
+        updated_at: new Date().toISOString()
+      });
+
+      state.tasks.unshift(task);
+      document.getElementById("qe-title").value = "";
+      saveCache();
+      renderAll();
+      await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
+      showToast("Événement ajouté à l'agenda");
+    });
+
+    document.getElementById("btn-enable-notif").addEventListener("click", async () => {
+      if (!("Notification" in window)) return showToast("Notifications non supportées ici");
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        const dueToday = state.tasks.filter((t) => !t.done && t.due_date === todayISO());
+        new Notification("Palais Mental", {
+          body: dueToday.length
+            ? `${dueToday.length} tâche(s) prévue(s) aujourd'hui.`
+            : "Rappels activés pour tes événements du jour."
+        });
+      } else {
+        showToast("Permission de notification refusée");
+      }
+    });
 
     document.getElementById("btn-export-ics").addEventListener("click", () => {
       const includeShared = document.getElementById("agenda-include-shared").checked;
@@ -1963,20 +2911,92 @@
       a.click();
     });
 
+    /* Événements Carte Mentale 3D */
+    document.getElementById("mindmap-stage").addEventListener("pointerdown", (ev) => {
+      if (ev.target.closest(".mm-node")) return;
+      let lx = ev.clientX;
+      let ly = ev.clientY;
+      const onMove = (mv) => {
+        mmCam.yaw += (mv.clientX - lx) * 0.008;
+        mmCam.pitch = Math.max(-1.1, Math.min(1.1, mmCam.pitch + (mv.clientY - ly) * 0.008));
+        lx = mv.clientX;
+        ly = mv.clientY;
+        renderMindmaps();
+      };
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      };
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+    });
+
+    document.getElementById("mindmap-stage").addEventListener(
+      "wheel",
+      (ev) => {
+        ev.preventDefault();
+        mmCam.zoom = Math.max(0.55, Math.min(2.2, mmCam.zoom + (ev.deltaY < 0 ? 0.1 : -0.1)));
+        renderMindmaps();
+      },
+      { passive: false }
+    );
+
+    document.getElementById("btn-mm-zoom-in").addEventListener("click", () => {
+      mmCam.zoom = Math.min(2.2, +(mmCam.zoom + 0.15).toFixed(2));
+      renderMindmaps();
+    });
+
+    document.getElementById("btn-mm-zoom-out").addEventListener("click", () => {
+      mmCam.zoom = Math.max(0.55, +(mmCam.zoom - 0.15).toFixed(2));
+      renderMindmaps();
+    });
+
+    document.getElementById("btn-mm-reset-cam").addEventListener("click", () => {
+      mmCam.yaw = 0.35;
+      mmCam.pitch = 0.18;
+      mmCam.zoom = 1;
+      renderMindmaps();
+    });
+
+    document.getElementById("mm-search-input").addEventListener("input", (e) => {
+      mmCam.searchQuery = e.target.value || "";
+      mmCam.searchIndex = 0;
+      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      const nodes = current && Array.isArray(current.nodes) ? current.nodes : [];
+      updateSearchMatches(nodes);
+      if (mmCam.searchMatches[0]) focusNode3D(mmCam.searchMatches[0]);
+      renderMindmaps();
+    });
+
+    document.getElementById("btn-mm-search-next").addEventListener("click", () => {
+      if (!mmCam.searchMatches.length) return showToast("Aucun nœud correspondant");
+      mmCam.searchIndex = (mmCam.searchIndex + 1) % mmCam.searchMatches.length;
+      focusNode3D(mmCam.searchMatches[mmCam.searchIndex]);
+      renderMindmaps();
+    });
+
+    document.getElementById("btn-mm-search-clear").addEventListener("click", () => {
+      document.getElementById("mm-search-input").value = "";
+      mmCam.searchQuery = "";
+      mmCam.searchMatches = [];
+      mmCam.searchIndex = -1;
+      renderMindmaps();
+    });
+
     document.getElementById("mindmap-select").addEventListener("change", (e) => {
       state.activeMindmapId = e.target.value;
       renderMindmaps();
     });
 
     document.getElementById("btn-new-mindmap").addEventListener("click", async () => {
-      const title = prompt("Nom de la carte mentale :");
+      const title = prompt("Nom de la carte mentale 3D :");
       if (!title || !title.trim()) return;
       const map = {
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
         room_id: state.activeRoomId || null,
         title: title.trim(),
-        nodes: [{ id: crypto.randomUUID(), label: title.trim(), x: 50, y: 50 }],
+        nodes: [{ id: crypto.randomUUID(), label: title.trim(), x: 50, y: 50, x3: 0, y3: 0, z3: 0 }],
         edges: [],
         updated_at: new Date().toISOString()
       };
@@ -1992,7 +3012,21 @@
       const input = document.getElementById("mm-node-label");
       const label = input.value.trim();
       if (!current || !label) return;
-      current.nodes = [...(current.nodes || []), { id: crypto.randomUUID(), label, x: 30 + Math.random() * 40, y: 30 + Math.random() * 40 }];
+      const x3 = (Math.random() - 0.5) * 280;
+      const y3 = (Math.random() - 0.5) * 180;
+      const z3 = (Math.random() - 0.5) * 240;
+      current.nodes = [
+        ...(current.nodes || []),
+        {
+          id: crypto.randomUUID(),
+          label,
+          x3,
+          y3,
+          z3,
+          x: Math.max(8, Math.min(92, 50 + (x3 / 340) * 50)),
+          y: Math.max(8, Math.min(92, 50 + (y3 / 240) * 50))
+        }
+      ];
       current.updated_at = new Date().toISOString();
       input.value = "";
       saveCache();
@@ -2043,11 +3077,15 @@
       state.style = {
         accent: document.getElementById("style-accent").value,
         theme: document.getElementById("style-theme").value,
+        font: document.getElementById("style-font").value,
+        card: document.getElementById("style-card").value,
+        radius: document.getElementById("style-radius").value,
         density: document.getElementById("style-density").value
       };
       localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
       applyStyle();
-      showToast("Esthétique enregistrée");
+      renderMindmaps();
+      showToast("Esthétique V2 enregistrée");
     });
 
     document.getElementById("auto-backup-enabled").addEventListener("change", (e) => {
@@ -2081,6 +3119,21 @@
         showToast("Sauvegarde importée localement");
       } catch (_) {
         showToast("Fichier JSON invalide");
+      }
+    });
+
+    /* Raccourcis clavier : N pour nouvelle tâche, Échap pour fermer modale */
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeQuickEditModal();
+        document.getElementById("global-search-results").classList.add("hidden");
+      }
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "n" || e.key === "N") {
+        e.preventDefault();
+        switchTab("palais");
+        document.getElementById("task-title").focus();
       }
     });
 
