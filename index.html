@@ -433,6 +433,16 @@
       font-weight: 600;
     }
 
+    .edit-box {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      margin-top: 4px;
+    }
+
     .meta {
       display: flex;
       flex-wrap: wrap;
@@ -677,6 +687,7 @@
               <option value="today">Aujourd'hui / En retard</option>
               <option value="done">Terminées</option>
             </select>
+            <button type="button" id="btn-clear-done-tasks">Effacer terminées</button>
           </div>
         </div>
         <div id="tasks-list" class="col"></div>
@@ -701,6 +712,10 @@
       <div class="row" style="justify-content:space-between;">
         <div class="row">
           <select id="mindmap-select"></select>
+          <label class="row" style="gap:6px;font-size:0.82rem;color:var(--text-muted);">
+            <input id="mm-only-room" type="checkbox" />
+            Pièce active uniquement
+          </label>
           <button id="btn-new-mindmap">+ Nouvelle carte</button>
         </div>
         <div class="row">
@@ -722,6 +737,9 @@
       <strong>Chat de l'espace actif</strong>
       <div id="chat-box" class="chat-box"></div>
       <form id="chat-form" class="row">
+        <select id="chat-room-tag" style="max-width:170px;">
+          <option value="">Sans pièce</option>
+        </select>
         <input id="chat-input" type="text" required placeholder="Écrire un message..." style="flex:1;" />
         <button type="submit" class="primary">Envoyer</button>
       </form>
@@ -807,6 +825,7 @@
       member: null,
       activeSpaceId: localStorage.getItem(STORAGE_KEYS.space) || "space-shared",
       activeRoomId: localStorage.getItem(STORAGE_KEYS.room) || null,
+      editingTaskId: null,
       spaces: [],
       rooms: [],
       tasks: [],
@@ -854,6 +873,18 @@
       const d = new Date((dateStr || todayISO()) + "T12:00:00");
       d.setDate(d.getDate() + days);
       return d.toISOString().slice(0, 10);
+    }
+
+    function nextRecurringDate(dateStr, mode) {
+      const base = dateStr || todayISO();
+      if (mode === "daily") return addDaysISO(base, 1);
+      if (mode === "weekly") return addDaysISO(base, 7);
+      if (mode === "monthly") {
+        const d = new Date(base + "T12:00:00");
+        d.setMonth(d.getMonth() + 1);
+        return d.toISOString().slice(0, 10);
+      }
+      return null;
     }
 
     function sanitizeTaskPayload(raw) {
@@ -1096,6 +1127,45 @@
       document.getElementById("current-space-label").textContent = getSpaceLabel(state.activeSpaceId);
     }
 
+    async function toggleTaskDone(task, isDone) {
+      const wasDone = !!task.done;
+      task.done = isDone;
+      task.updated_at = new Date().toISOString();
+
+      let spawnedNext = null;
+      const rep = task.repeat_mode || "none";
+      if (!wasDone && isDone && rep !== "none") {
+        const nextDate = nextRecurringDate(task.due_date, rep);
+        spawnedNext = sanitizeTaskPayload({
+          id: crypto.randomUUID(),
+          space_id: task.space_id,
+          room_id: task.room_id,
+          title: task.title,
+          locus: task.locus || "",
+          priority: task.priority || "normal",
+          repeat_mode: rep,
+          due_date: nextDate,
+          due_time: task.due_time || null,
+          note: task.note || "",
+          subtasks: Array.isArray(task.subtasks)
+            ? task.subtasks.map((s) => ({ text: s.text, done: false }))
+            : [],
+          done: false,
+          created_by: state.user ? state.user.id : task.created_by,
+          updated_at: new Date().toISOString()
+        });
+        state.tasks.unshift(spawnedNext);
+      }
+
+      saveCache();
+      renderAll();
+      await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+      if (spawnedNext) {
+        await enqueueOp({ action: "insert", table: "palace_tasks", payload: spawnedNext });
+        showToast("Prochaine occurrence créée (" + spawnedNext.due_date + ")");
+      }
+    }
+
     function renderPalaceTree() {
       const container = document.getElementById("palace-tree");
       const showDone = document.getElementById("tree-show-done").checked;
@@ -1186,11 +1256,17 @@
 
     function renderRooms() {
       const container = document.getElementById("rooms-list");
+      const chatRoomSel = document.getElementById("chat-room-tag");
       const spaceRooms = state.rooms.filter((r) => r.space_id === state.activeSpaceId);
+
       if (!spaceRooms.some((r) => r.id === state.activeRoomId)) {
         state.activeRoomId = spaceRooms[0] ? spaceRooms[0].id : null;
         if (state.activeRoomId) localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
       }
+
+      chatRoomSel.innerHTML =
+        '<option value="">Sans pièce</option>' +
+        spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
 
       if (!spaceRooms.length) {
         container.innerHTML = '<small style="color:var(--text-muted);">Aucune pièce dans cet espace. Crée la première ci-dessous.</small>';
@@ -1283,6 +1359,9 @@
           const repeatVal = t.repeat_mode || "none";
           const overdue = !t.done && t.due_date && t.due_date < today;
           const canMoveShared = state.activeSpaceId !== "space-shared";
+          const isEditing = state.editingTaskId === t.id;
+          const subText = subs.map((s) => s.text).join("; ");
+
           return `
             <div class="task-item ${t.done ? "done" : ""} ${overdue ? "overdue" : ""}">
               <div class="task-top">
@@ -1291,6 +1370,7 @@
                   <span class="task-title">${escapeHtml(t.title)}</span>
                 </label>
                 <div class="row" style="gap:6px;">
+                  <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">${isEditing ? "Fermer" : "Modifier"}</button>
                   ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">→ Commun</button>` : ""}
                   <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
                 </div>
@@ -1312,6 +1392,37 @@
                   </label>`
                 )
                 .join("")}
+              ${
+                isEditing
+                  ? `<div class="edit-box" data-edit-form="${t.id}">
+                      <input type="text" data-ef-title value="${escapeHtml(t.title)}" placeholder="Titre..." />
+                      <div class="row">
+                        <input type="text" data-ef-locus value="${escapeHtml(t.locus || "")}" placeholder="Locus..." style="flex:1;min-width:140px;" />
+                        <select data-ef-priority>
+                          <option value="low" ${t.priority === "low" ? "selected" : ""}>Basse</option>
+                          <option value="normal" ${(t.priority || "normal") === "normal" ? "selected" : ""}>Normale</option>
+                          <option value="high" ${t.priority === "high" ? "selected" : ""}>Haute</option>
+                        </select>
+                        <select data-ef-repeat>
+                          <option value="none" ${repeatVal === "none" ? "selected" : ""}>Sans récurrence</option>
+                          <option value="daily" ${repeatVal === "daily" ? "selected" : ""}>Quotidien</option>
+                          <option value="weekly" ${repeatVal === "weekly" ? "selected" : ""}>Hebdomadaire</option>
+                          <option value="monthly" ${repeatVal === "monthly" ? "selected" : ""}>Mensuel</option>
+                        </select>
+                      </div>
+                      <div class="row">
+                        <input type="date" data-ef-date value="${escapeHtml(t.due_date || "")}" />
+                        <input type="time" data-ef-time value="${escapeHtml(t.due_time || "")}" />
+                        <input type="text" data-ef-subtasks value="${escapeHtml(subText)}" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:150px;" />
+                      </div>
+                      <textarea rows="2" data-ef-note placeholder="Note...">${escapeHtml(t.note || "")}</textarea>
+                      <div class="row">
+                        <button type="button" class="primary" data-save-edit="${t.id}">Enregistrer</button>
+                        <button type="button" data-cancel-edit>Annuler</button>
+                      </div>
+                    </div>`
+                  : ""
+              }
             </div>`;
         })
         .join("");
@@ -1320,11 +1431,58 @@
         cb.addEventListener("change", async () => {
           const task = state.tasks.find((x) => x.id === cb.dataset.toggleTask);
           if (!task) return;
-          task.done = cb.checked;
+          await toggleTaskDone(task, cb.checked);
+        });
+      });
+
+      list.querySelectorAll("[data-edit-task]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.editingTaskId = state.editingTaskId === btn.dataset.editTask ? null : btn.dataset.editTask;
+          renderTasks();
+        });
+      });
+
+      list.querySelectorAll("[data-cancel-edit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.editingTaskId = null;
+          renderTasks();
+        });
+      });
+
+      list.querySelectorAll("[data-save-edit]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.saveEdit;
+          const task = state.tasks.find((x) => x.id === id);
+          const box = list.querySelector(`[data-edit-form="${id}"]`);
+          if (!task || !box) return;
+
+          const newTitle = box.querySelector("[data-ef-title]").value.trim();
+          if (!newTitle) {
+            showToast("Le titre est obligatoire");
+            return;
+          }
+
+          const prevMap = new Map((Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => [s.text, !!s.done]));
+          const rawSubs = box.querySelector("[data-ef-subtasks]").value.trim();
+          const newSubs = rawSubs
+            ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: prevMap.get(text) || false }))
+            : [];
+
+          task.title = newTitle;
+          task.locus = box.querySelector("[data-ef-locus]").value.trim();
+          task.priority = box.querySelector("[data-ef-priority]").value;
+          task.repeat_mode = box.querySelector("[data-ef-repeat]").value;
+          task.due_date = box.querySelector("[data-ef-date]").value || null;
+          task.due_time = box.querySelector("[data-ef-time]").value || null;
+          task.note = box.querySelector("[data-ef-note]").value.trim();
+          task.subtasks = newSubs;
           task.updated_at = new Date().toISOString();
+          state.editingTaskId = null;
+
           saveCache();
           renderAll();
           await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+          showToast("Tâche mise à jour");
         });
       });
 
@@ -1371,10 +1529,12 @@
       list.querySelectorAll("[data-del-task]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.delTask;
+          if (state.editingTaskId === id) state.editingTaskId = null;
           state.tasks = state.tasks.filter((x) => x.id !== id);
           saveCache();
           renderAll();
           await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
+          showToast("Tâche supprimée");
         });
       });
     }
@@ -1444,11 +1604,7 @@
         cb.addEventListener("change", async () => {
           const task = state.tasks.find((x) => x.id === cb.dataset.agendaToggle);
           if (!task) return;
-          task.done = cb.checked;
-          task.updated_at = new Date().toISOString();
-          saveCache();
-          renderAll();
-          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+          await toggleTaskDone(task, cb.checked);
         });
       });
 
@@ -1470,7 +1626,13 @@
       const sel = document.getElementById("mindmap-select");
       const stage = document.getElementById("mindmap-stage");
       const svg = document.getElementById("mindmap-svg");
-      const spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+      const onlyRoom = document.getElementById("mm-only-room").checked;
+
+      let spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+      if (onlyRoom && state.activeRoomId) {
+        const roomFiltered = spaceMaps.filter((m) => m.room_id === state.activeRoomId);
+        if (roomFiltered.length) spaceMaps = roomFiltered;
+      }
 
       if (!spaceMaps.some((m) => m.id === state.activeMindmapId)) {
         state.activeMindmapId = spaceMaps[0] ? spaceMaps[0].id : null;
@@ -1655,6 +1817,23 @@
 
     document.getElementById("tree-show-done").addEventListener("change", renderPalaceTree);
 
+    document.getElementById("btn-clear-done-tasks").addEventListener("click", async () => {
+      const doneTasks = state.tasks.filter(
+        (t) => t.done && t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId)
+      );
+      if (!doneTasks.length) return showToast("Aucune tâche terminée à effacer");
+      if (!confirm(`Effacer ${doneTasks.length} tâche(s) terminée(s) ?`)) return;
+
+      const ids = new Set(doneTasks.map((t) => t.id));
+      state.tasks = state.tasks.filter((t) => !ids.has(t.id));
+      saveCache();
+      renderAll();
+      for (const id of ids) {
+        await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
+      }
+      showToast("Tâches terminées effacées");
+    });
+
     document.getElementById("btn-save-profile").addEventListener("click", async () => {
       const newName = document.getElementById("profile-display-name").value.trim();
       if (!newName || !state.user) return;
@@ -1674,6 +1853,7 @@
     document.querySelectorAll(".space-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeSpaceId = btn.dataset.space;
+        state.editingTaskId = null;
         localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
         renderAll();
       });
@@ -1728,7 +1908,7 @@
         : [];
       const repeatVal = document.getElementById("task-repeat").value;
 
-      const task = {
+      const task = sanitizeTaskPayload({
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
         room_id: state.activeRoomId,
@@ -1743,7 +1923,7 @@
         done: false,
         created_by: state.user.id,
         updated_at: new Date().toISOString()
-      };
+      });
 
       state.tasks.unshift(task);
       document.getElementById("task-form").reset();
@@ -1755,6 +1935,7 @@
 
     document.getElementById("filter-status").addEventListener("change", renderTasks);
     document.getElementById("agenda-include-shared").addEventListener("change", renderAgenda);
+    document.getElementById("mm-only-room").addEventListener("change", renderMindmaps);
 
     document.getElementById("btn-export-ics").addEventListener("click", () => {
       const includeShared = document.getElementById("agenda-include-shared").checked;
@@ -1840,8 +2021,10 @@
     document.getElementById("chat-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = document.getElementById("chat-input");
-      const content = input.value.trim();
-      if (!content) return;
+      const roomTag = document.getElementById("chat-room-tag").value;
+      const rawContent = input.value.trim();
+      if (!rawContent) return;
+      const content = roomTag ? `[${roomTag}] ${rawContent}` : rawContent;
       const msg = {
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
