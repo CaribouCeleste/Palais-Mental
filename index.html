@@ -242,7 +242,6 @@
       gap: 8px;
     }
 
-    /* Visuel d'embranchements Palais Mental */
     .palace-tree-wrap {
       overflow-x: auto;
       padding: 14px 10px;
@@ -371,15 +370,38 @@
     .room-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
+      gap: 4px;
+      padding: 4px 6px 4px 10px;
       border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       font-size: 0.88rem;
     }
 
     .room-chip.active {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+
+    .room-chip-select {
+      background: transparent;
+      border: 0;
+      padding: 2px 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .room-chip-select:hover {
+      background: transparent;
+    }
+
+    .room-chip-del {
+      padding: 2px 6px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
     }
 
     .task-item {
@@ -588,7 +610,6 @@
     </nav>
 
     <section id="tab-palais" class="grid-2">
-      <!-- Carte visuelle d'embranchements au premier coup d'œil -->
       <div class="card col" style="grid-column: 1 / -1;">
         <div class="row" style="justify-content:space-between;">
           <strong>🌳 Vue d'ensemble du Palais (embranchements)</strong>
@@ -835,6 +856,15 @@
       return d.toISOString().slice(0, 10);
     }
 
+    function sanitizeTaskPayload(raw) {
+      if (!raw || typeof raw !== "object") return raw;
+      const { repeat_rule, ...rest } = raw;
+      return {
+        ...rest,
+        repeat_mode: rest.repeat_mode || repeat_rule || "none"
+      };
+    }
+
     function saveIndexedDBBackup(snapshot) {
       try {
         const req = indexedDB.open("PalaisMentalBackupDB", 1);
@@ -885,7 +915,7 @@
         if (!c) return;
         state.spaces = c.spaces || [];
         state.rooms = c.rooms || [];
-        state.tasks = c.tasks || [];
+        state.tasks = (c.tasks || []).map(sanitizeTaskPayload);
         state.mindmaps = c.mindmaps || [];
         state.messages = c.messages || [];
       } catch (_) {}
@@ -934,7 +964,11 @@
     }
 
     async function enqueueOp(op) {
-      state.queue.push({ id: crypto.randomUUID(), ts: Date.now(), ...op });
+      const cleanOp =
+        op.table === "palace_tasks" && op.action !== "delete"
+          ? { ...op, payload: sanitizeTaskPayload(op.payload) }
+          : op;
+      state.queue.push({ id: crypto.randomUUID(), ts: Date.now(), ...cleanOp });
       saveQueue();
       runAutoBackupIfNeeded(true);
       if (navigator.onLine) await flushQueue();
@@ -945,13 +979,18 @@
       const remaining = [];
       for (const item of state.queue) {
         try {
+          const cleanPayload =
+            item.table === "palace_tasks" && item.action !== "delete"
+              ? sanitizeTaskPayload(item.payload)
+              : item.payload;
+
           let res;
           if (item.action === "upsert") {
-            res = await sb.from(item.table).upsert(item.payload);
+            res = await sb.from(item.table).upsert(cleanPayload);
           } else if (item.action === "insert") {
-            res = await sb.from(item.table).insert(item.payload);
+            res = await sb.from(item.table).insert(cleanPayload);
           } else if (item.action === "delete") {
-            res = await sb.from(item.table).delete().eq("id", item.payload.id);
+            res = await sb.from(item.table).delete().eq("id", cleanPayload.id);
           }
           if (res && res.error) throw res.error;
         } catch (err) {
@@ -975,7 +1014,6 @@
         throw new Error("Compte non autorisé dans palace_members (vérifie ton UID dans Supabase).");
       }
       state.member = member;
-      // Masque (user_a) / (user_b) : affiche uniquement le pseudo
       document.getElementById("member-badge").textContent = member.display_name || "Membre";
       document.getElementById("profile-display-name").value = member.display_name || "";
 
@@ -1004,9 +1042,7 @@
 
       if (!spRes.error && spRes.data) state.spaces = spRes.data;
       if (!rmRes.error && rmRes.data) state.rooms = rmRes.data;
-      if (!tkRes.error && tkRes.data) {
-        state.tasks = tkRes.data.map((t) => ({ ...t, repeat_rule: t.repeat_rule || t.repeat_mode || "none" }));
-      }
+      if (!tkRes.error && tkRes.data) state.tasks = tkRes.data.map(sanitizeTaskPayload);
       if (!mmRes.error && mmRes.data) state.mindmaps = mmRes.data;
       if (!msgRes.error && msgRes.data) {
         state.messages = msgRes.data.map((m) => ({ ...m, author_id: m.author_id || m.sender_id }));
@@ -1060,7 +1096,6 @@
       document.getElementById("current-space-label").textContent = getSpaceLabel(state.activeSpaceId);
     }
 
-    // Arbre visuel d'embranchements : Espace -> Pièces -> Tâches -> Sous-tâches
     function renderPalaceTree() {
       const container = document.getElementById("palace-tree");
       const showDone = document.getElementById("tree-show-done").checked;
@@ -1155,10 +1190,13 @@
       container.innerHTML = spaceRooms
         .map(
           (r) => `
-          <button type="button" class="room-chip ${r.id === state.activeRoomId ? "active" : ""}" data-room-id="${r.id}">
-            <span>${escapeHtml(r.icon || "🏛️")}</span>
-            <span>${escapeHtml(r.name)}</span>
-          </button>`
+          <span class="room-chip ${r.id === state.activeRoomId ? "active" : ""}">
+            <button type="button" class="room-chip-select" data-room-id="${r.id}">
+              <span>${escapeHtml(r.icon || "🏛️")}</span>
+              <span>${escapeHtml(r.name)}</span>
+            </button>
+            <button type="button" class="room-chip-del" data-del-room="${r.id}" title="Supprimer la pièce">×</button>
+          </span>`
         )
         .join("");
 
@@ -1167,6 +1205,37 @@
           state.activeRoomId = btn.dataset.roomId;
           localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
           renderAll();
+        });
+      });
+
+      container.querySelectorAll("[data-del-room]").forEach((btn) => {
+        btn.addEventListener("click", async (ev) => {
+          ev.stopPropagation();
+          const roomId = btn.dataset.delRoom;
+          const room = state.rooms.find((x) => x.id === roomId);
+          if (!room) return;
+          const linkedTasks = state.tasks.filter((t) => t.room_id === roomId);
+          const msg = linkedTasks.length
+            ? `Supprimer la pièce « ${room.name} » ainsi que ses ${linkedTasks.length} tâche(s) ?`
+            : `Supprimer la pièce « ${room.name} » ?`;
+          if (!confirm(msg)) return;
+
+          state.tasks = state.tasks.filter((t) => t.room_id !== roomId);
+          state.rooms = state.rooms.filter((x) => x.id !== roomId);
+          if (state.activeRoomId === roomId) {
+            const nextRoom = state.rooms.find((x) => x.space_id === state.activeSpaceId);
+            state.activeRoomId = nextRoom ? nextRoom.id : null;
+            if (state.activeRoomId) localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
+            else localStorage.removeItem(STORAGE_KEYS.room);
+          }
+          saveCache();
+          renderAll();
+
+          for (const t of linkedTasks) {
+            await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id: t.id } });
+          }
+          await enqueueOp({ action: "delete", table: "palace_rooms", payload: { id: roomId } });
+          showToast("Pièce supprimée");
         });
       });
     }
@@ -1201,7 +1270,7 @@
       list.innerHTML = items
         .map((t) => {
           const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
-          const repeatVal = t.repeat_rule || t.repeat_mode || "none";
+          const repeatVal = t.repeat_mode || "none";
           const overdue = !t.done && t.due_date && t.due_date < today;
           const canMoveShared = state.activeSpaceId !== "space-shared";
           return `
@@ -1666,7 +1735,7 @@
         updated_at: new Date().toISOString()
       };
 
-      state.tasks.unshift({ ...task, repeat_rule: repeatVal });
+      state.tasks.unshift(task);
       document.getElementById("task-form").reset();
       saveCache();
       renderAll();
@@ -1689,7 +1758,7 @@
         const tm = (t.due_time || "09:00").replace(":", "") + "00";
         lines.push("BEGIN:VEVENT", "UID:" + t.id, "DTSTART:" + d + "T" + tm, "SUMMARY:" + t.title);
         if (t.locus) lines.push("LOCATION:" + t.locus);
-        const rep = t.repeat_rule || t.repeat_mode;
+        const rep = t.repeat_mode;
         if (rep === "daily") lines.push("RRULE:FREQ=DAILY");
         if (rep === "weekly") lines.push("RRULE:FREQ=WEEKLY");
         if (rep === "monthly") lines.push("RRULE:FREQ=MONTHLY");
@@ -1811,7 +1880,7 @@
       try {
         const parsed = JSON.parse(await file.text());
         if (Array.isArray(parsed.rooms)) state.rooms = parsed.rooms;
-        if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+        if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks.map(sanitizeTaskPayload);
         if (Array.isArray(parsed.mindmaps)) state.mindmaps = parsed.mindmaps;
         if (Array.isArray(parsed.messages)) state.messages = parsed.messages;
         saveCache();
