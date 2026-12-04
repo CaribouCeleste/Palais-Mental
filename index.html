@@ -32,7 +32,7 @@
       margin: 0; padding-bottom: env(safe-area-inset-bottom); font-family: var(--font-main);
       background: radial-gradient(circle at top right, var(--accent-soft), transparent 48%), var(--bg-base);
       color: var(--text); min-height: 100dvh; line-height: 1.48;
-      overflow-wrap: anywhere; word-break: break-word; transition: background 0.25s ease, color 0.2s ease;
+      overflow-wrap: normal; word-break: normal; transition: background 0.25s ease, color 0.2s ease;
     }
     body[data-space-mood="shared"] {
       background: radial-gradient(circle at top left, rgba(244, 114, 182, 0.14), transparent 45%),
@@ -139,11 +139,14 @@
     body[data-ui-mode="mobile"] .cal-grid,
     @media (max-width: 720px) {
       .cal-grid { gap: 4px; }
-      .cal-cell { min-height: 58px; padding: 5px 4px; border-radius: 8px; }
-      .cal-day-num { font-size: 0.76rem; }
+      .cal-cell { min-height: 54px; padding: 5px 3px; border-radius: 8px; align-items: center; text-align: center; }
+      .cal-day-top { justify-content: center; gap: 4px; }
+      .cal-day-num { font-size: 0.8rem; }
       .free-badge { display: none; }
+      .free-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
       .cal-tag { font-size: 0.62rem; padding: 1px 3px; }
     }
+    .free-dot { display: none; }
 
     .focus-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(90deg, var(--accent-soft), var(--bg-surface)); border: 1px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
     .focus-clock { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); min-width: 68px; }
@@ -171,11 +174,13 @@
     .room-chip-select:hover { background: transparent; }
     .room-chip-del { padding: 2px 7px; font-size: 0.82rem; min-height: 30px; border-radius: 7px; color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
-    .task-item { display: grid; gap: 6px; padding: 11px 12px; border-radius: calc(var(--radius) * 0.85); background: var(--bg-surface); border: 1px solid var(--border); min-width: 0; }
+    .task-item { display: grid; gap: 8px; padding: 12px; border-radius: calc(var(--radius) * 0.85); background: var(--bg-surface); border: 1px solid var(--border); min-width: 0; width: 100%; }
     .task-item.overdue { border-color: rgba(239, 68, 68, 0.55); }
     .task-item.done .task-title { text-decoration: line-through; opacity: 0.65; }
     .task-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .task-title { font-weight: 600; }
+    .task-check-label { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; flex: 1 1 200px; min-width: 0; }
+    .task-check-label input { flex-shrink: 0; margin-top: 2px; min-height: 20px; width: 20px; }
+    .task-title { font-weight: 600; flex: 1; min-width: 0; line-height: 1.35; }
     .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; color: var(--text-muted); }
     .subtask-row { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; padding-left: 4px; }
 
@@ -191,7 +196,7 @@
     .cal-cell.selected { background: var(--accent-soft); border-color: var(--accent); }
     .cal-day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 2px; }
     .cal-day-num { font-size: 0.78rem; font-weight: 700; }
-    .free-badge { font-size: 0.6rem; padding: 1px 4px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .free-badge { font-size: 0.6rem; padding: 1px 4px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); white-space: nowrap; }
     .cal-dots { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 0; }
     .cal-tag { font-size: 0.65rem; padding: 1px 4px; border-radius: 4px; background: var(--accent-soft); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .cal-tag.shared { background: rgba(244, 114, 182, 0.22); border-left: 2px solid #f472b6; }
@@ -1028,7 +1033,8 @@
           let payload = item.table === "palace_tasks" && item.action !== "delete" ? sanitizeTaskPayload(item.payload) : item.payload;
           if (item.table === "palace_messages" && item.action !== "delete") {
             const authorId = payload.author_id || payload.sender_id || uid;
-            payload = { ...payload, author_id: authorId, sender_id: authorId };
+            const text = payload.content ?? payload.body ?? "";
+            payload = { ...payload, author_id: authorId, sender_id: authorId, content: text, body: text };
           }
           let res;
           if (item.action === "upsert") res = await sb.from(item.table).upsert(payload);
@@ -1070,7 +1076,10 @@
       if (!tkRes.error && tkRes.data) state.tasks = tkRes.data.map(sanitizeTaskPayload);
       if (!mmRes.error && mmRes.data) state.mindmaps = mmRes.data;
       if (!msgRes.error && msgRes.data) {
-        state.messages = msgRes.data.map((m) => ({ ...m, author_id: m.author_id || m.sender_id, sender_id: m.sender_id || m.author_id }));
+        state.messages = msgRes.data.map((m) => {
+          const text = m.content ?? m.body ?? "";
+          return { ...m, author_id: m.author_id || m.sender_id, sender_id: m.sender_id || m.author_id, content: text, body: text };
+        });
       }
       saveCache(); renderAll();
     }
@@ -1273,7 +1282,7 @@
       return `
         <div class="task-item ${t.done ? "done" : ""} ${isOverdue ? "overdue" : ""}">
           <div class="task-top">
-            <label class="row" style="gap:8px;cursor:pointer;flex:1;min-width:0;"><input type="checkbox" ${t.done ? "checked" : ""} data-toggle-task="${t.id}" /><span class="task-title">${escapeHtml(t.title)}</span></label>
+            <label class="task-check-label"><input type="checkbox" ${t.done ? "checked" : ""} data-toggle-task="${t.id}" /><span class="task-title">${escapeHtml(t.title)}</span></label>
             <div class="row" style="gap:5px;">
               ${!t.done ? `<button type="button" data-focus-task="${t.id}" style="padding:5px 9px;font-size:0.76rem;min-height:32px;">🎯 Focus</button>` : ""}
               ${state.activeSpaceId === "space-shared" && !t.done ? `<button type="button" data-claim-task="${t.id}" style="padding:5px 9px;font-size:0.76rem;min-height:32px;">${meta.assignee === myName ? "Libérer" : "Je m'en charge"}</button>` : ""}
@@ -1370,7 +1379,7 @@
         cells.map((c) => {
           const dayItems = allItems.filter((x) => x.due_date === c.dateStr), isFree = !c.otherMonth && dayItems.length === 0;
           const tags = dayItems.slice(0, 2).map((ev) => `<span class="cal-tag ${ev.isGoogle ? "gcal" : ev.isShared ? "shared" : ""}">${ev.due_time ? escapeHtml(ev.due_time) + " " : ""}${escapeHtml(ev.title)}</span>`).join("");
-          return `<button type="button" class="cal-cell ${c.otherMonth ? "other-month" : ""} ${c.dateStr === today ? "today" : ""} ${c.dateStr === state.calSelectedDate ? "selected" : ""}" data-cal-day="${c.dateStr}"><div class="cal-day-top"><span class="cal-day-num">${c.dayNum}</span>${isFree ? `<span class="free-badge">Libre</span>` : ""}</div><div class="cal-dots">${tags}${dayItems.length > 2 ? `<span style="font-size:0.62rem;color:var(--text-muted);">+${dayItems.length - 2}</span>` : ""}</div></button>`;
+          return `<button type="button" class="cal-cell ${c.otherMonth ? "other-month" : ""} ${c.dateStr === today ? "today" : ""} ${c.dateStr === state.calSelectedDate ? "selected" : ""}" data-cal-day="${c.dateStr}"><div class="cal-day-top"><span class="cal-day-num">${c.dayNum}</span>${isFree ? `<span class="free-badge">Libre</span><span class="free-dot" title="Libre"></span>` : ""}</div><div class="cal-dots">${tags}${dayItems.length > 2 ? `<span style="font-size:0.62rem;color:var(--text-muted);">+${dayItems.length - 2}</span>` : ""}</div></button>`;
         }).join("");
 
       gridEl.querySelectorAll("[data-cal-day]").forEach((btn) => btn.addEventListener("click", () => {
@@ -1385,7 +1394,7 @@
       if (!shown.length) { listEl.innerHTML = `<span style="color:var(--text-muted);font-size:0.86rem;">💚 Journée libre / aucun événement planifié.</span>`; return; }
       const grouped = {};
       shown.forEach((it) => { (grouped[it.due_date] = grouped[it.due_date] || []).push(it); });
-      listEl.innerHTML = Object.keys(grouped).sort().map((dk) => `<div class="agenda-group"><h4>${escapeHtml(dk)} ${dk === today ? "(Aujourd'hui)" : ""}</h4>${grouped[dk].map((ev) => `<div class="budget-row"><div><strong>${ev.due_time ? escapeHtml(ev.due_time) + " • " : ""}${escapeHtml(ev.title)}</strong><div class="meta"><span>${escapeHtml(ev.spaceLabel)}</span><span>⏱️ ${ev.durationMin || 60} min</span>${ev.isShared ? `<span>🤝 Commun</span>` : ""}${ev.done ? `<span>✅ Terminé</span>` : ""}</div></div>${!ev.isGoogle ? `<button type="button" data-agenda-edit="${ev.id}" style="padding:6px 10px;font-size:0.8rem;min-height:34px;">Modifier</button>` : `<span class="pill">Externe</span>`}</div>`).join("")}</div>`).join("");
+      listEl.innerHTML = Object.keys(grouped).sort().map((dk) => `<div class="agenda-group"><h4>${escapeHtml(dk)} ${dk === today ? "(Aujourd'hui)" : ""}</h4>${grouped[dk].map((ev) => `<div class="budget-row"><div style="flex:1;min-width:0;"><strong>${ev.due_time ? escapeHtml(ev.due_time) + " • " : ""}${escapeHtml(ev.title)}</strong><div class="meta"><span>${escapeHtml(ev.spaceLabel)}</span><span>⏱️ ${ev.durationMin || 60} min</span>${ev.isShared ? `<span>🤝 Commun</span>` : ""}${ev.done ? `<span>✅ Terminé</span>` : ""}</div></div>${!ev.isGoogle ? `<button type="button" data-agenda-edit="${ev.id}" style="padding:6px 10px;font-size:0.8rem;min-height:34px;">Modifier</button>` : `<span class="pill">Externe</span>`}</div>`).join("")}</div>`).join("");
       listEl.querySelectorAll("[data-agenda-edit]").forEach((btn) => btn.addEventListener("click", () => openQuickEditModal(btn.dataset.agendaEdit)));
     }
 
@@ -1590,7 +1599,8 @@
       renderList(box, msgs, `<span style="color:var(--text-muted);font-size:0.86rem;">Aucun message dans cet espace.</span>`, (m) => {
         const mine = state.user && (m.author_id || m.sender_id) === state.user.id, rm = state.rooms.find((r) => r.id === m.room_id);
         const hr = m.created_at ? new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
-        return `<div class="msg ${mine ? "mine" : ""}"><div>${escapeHtml(m.body)}</div><small>${rm ? escapeHtml(rm.icon || "🏛️") + " " + escapeHtml(rm.name) + " • " : ""}${escapeHtml(hr)}</small></div>`;
+        const txt = m.content ?? m.body ?? "";
+        return `<div class="msg ${mine ? "mine" : ""}"><div>${escapeHtml(txt)}</div><small>${rm ? escapeHtml(rm.icon || "🏛️") + " " + escapeHtml(rm.name) + " • " : ""}${escapeHtml(hr)}</small></div>`;
       });
       box.scrollTop = box.scrollHeight;
     }
@@ -1891,7 +1901,7 @@
       e.preventDefault(); const body = $("chat-input").value.trim(); if (!body) return;
       const uid = await requireUserId();
       if (!uid) return showToast("Session expirée — reconnecte-toi");
-      const msg = { id: crypto.randomUUID(), space_id: state.activeSpaceId, room_id: $("chat-room-tag").value || null, author_id: uid, sender_id: uid, body, created_at: new Date().toISOString() };
+      const msg = { id: crypto.randomUUID(), space_id: state.activeSpaceId, room_id: $("chat-room-tag").value || null, author_id: uid, sender_id: uid, content: body, body, created_at: new Date().toISOString() };
       state.messages.push(msg); $("chat-input").value = "";
       persist(renderChat); await enqueueOp({ action: "insert", table: "palace_messages", payload: msg });
     });
