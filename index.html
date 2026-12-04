@@ -1271,4 +1271,146 @@
       const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palais Mental//FR"];
       dated.forEach((t) => {
         const d = t.due_date.replace(/-/g, "");
-        const tm = (t.due_time || "09:0
+        const tm = (t.due_time || "09:00").replace(":", "") + "00";
+        lines.push("BEGIN:VEVENT", "UID:" + t.id, "DTSTART:" + d + "T" + tm, "SUMMARY:" + t.title, "END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "palais-mental.ics";
+      a.click();
+    });
+
+    document.getElementById("mindmap-select").addEventListener("change", (e) => {
+      state.activeMindmapId = e.target.value;
+      renderMindmaps();
+    });
+
+    document.getElementById("btn-new-mindmap").addEventListener("click", async () => {
+      const title = prompt("Nom de la carte mentale :");
+      if (!title || !title.trim()) return;
+      const map = {
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        title: title.trim(),
+        nodes: [{ id: crypto.randomUUID(), label: title.trim(), x: 50, y: 50 }],
+        edges: [],
+        created_by: state.user.id,
+        created_at: new Date().toISOString()
+      };
+      state.mindmaps.push(map);
+      state.activeMindmapId = map.id;
+      saveCache();
+      renderMindmaps();
+      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: map });
+    });
+
+    document.getElementById("btn-add-mm-node").addEventListener("click", async () => {
+      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      const input = document.getElementById("mm-node-label");
+      const label = input.value.trim();
+      if (!current || !label) return;
+      current.nodes = [...(current.nodes || []), { id: crypto.randomUUID(), label, x: 30 + Math.random() * 40, y: 30 + Math.random() * 40 }];
+      input.value = "";
+      saveCache();
+      renderMindmaps();
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+    });
+
+    document.getElementById("btn-link-mm-node").addEventListener("click", () => {
+      if (!state.selectedNodeId) return showToast("Sélectionne d'abord un nœud");
+      state.linkSourceNodeId = state.selectedNodeId;
+      showToast("Clique sur le second nœud à relier");
+    });
+
+    document.getElementById("btn-del-mm-node").addEventListener("click", async () => {
+      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!current || !state.selectedNodeId) return;
+      current.nodes = (current.nodes || []).filter((n) => n.id !== state.selectedNodeId);
+      current.edges = (current.edges || []).filter((e) => e.from !== state.selectedNodeId && e.to !== state.selectedNodeId);
+      state.selectedNodeId = null;
+      saveCache();
+      renderMindmaps();
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+    });
+
+    document.getElementById("chat-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const content = input.value.trim();
+      if (!content) return;
+      const msg = {
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        author_id: state.user.id,
+        author_name: (state.member && state.member.display_name) || "Membre",
+        content,
+        created_at: new Date().toISOString()
+      };
+      state.messages.push(msg);
+      input.value = "";
+      saveCache();
+      renderChat();
+      await enqueueOp({ action: "insert", table: "palace_messages", payload: msg });
+    });
+
+    document.getElementById("btn-save-style").addEventListener("click", () => {
+      state.style = {
+        accent: document.getElementById("style-accent").value,
+        theme: document.getElementById("style-theme").value,
+        density: document.getElementById("style-density").value
+      };
+      localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
+      applyStyle();
+      showToast("Esthétique enregistrée");
+    });
+
+    document.getElementById("auto-backup-enabled").addEventListener("change", (e) => {
+      state.autoBackup.enabled = e.target.checked;
+      localStorage.setItem(STORAGE_KEYS.autoBackup, JSON.stringify(state.autoBackup));
+    });
+
+    document.getElementById("btn-download-backup").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(buildBackupObject(), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "palais-mental-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.click();
+    });
+
+    document.getElementById("btn-import-trigger").addEventListener("click", () => {
+      document.getElementById("import-file-input").click();
+    });
+
+    document.getElementById("import-file-input").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed.rooms)) state.rooms = parsed.rooms;
+        if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
+        if (Array.isArray(parsed.mindmaps)) state.mindmaps = parsed.mindmaps;
+        if (Array.isArray(parsed.messages)) state.messages = parsed.messages;
+        saveCache();
+        renderAll();
+        showToast("Sauvegarde importée localement");
+      } catch (_) {
+        showToast("Fichier JSON invalide");
+      }
+    });
+
+    window.addEventListener("online", () => {
+      updateNetworkUI();
+      flushQueue();
+    });
+    window.addEventListener("offline", updateNetworkUI);
+
+    applyStyle();
+    updateNetworkUI();
+
+    sb.auth.getSession().then(({ data }) => bootSession(data ? data.session : null));
+    sb.auth.onAuthStateChange((_event, session) => bootSession(session));
+  </script>
+</body>
+</html>
