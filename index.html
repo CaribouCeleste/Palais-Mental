@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Palais Mental" />
-  <title>Palais Mental V2</title>
+  <title>Palais Mental V3</title>
   <link id="dynamic-manifest" rel="manifest" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -193,7 +193,7 @@
     }
 
     .app-shell {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 12px 14px 86px;
       display: grid;
@@ -251,18 +251,14 @@
     .dot.warn { background: var(--warn); }
     .dot.off { background: var(--danger); }
 
-    /* Recherche globale */
     .global-search-wrap {
       position: relative;
       flex: 1;
-      min-width: 220px;
-      max-width: 380px;
+      min-width: 210px;
+      max-width: 340px;
     }
 
-    .global-search-wrap input {
-      width: 100%;
-      padding-left: 12px;
-    }
+    .global-search-wrap input { width: 100%; }
 
     .global-search-results {
       position: absolute;
@@ -294,11 +290,8 @@
       font-size: 0.84rem;
     }
 
-    .gs-item:hover {
-      border-color: var(--accent);
-    }
+    .gs-item:hover { border-color: var(--accent); }
 
-    /* Encart Recap / Wrapped du jour */
     @keyframes wrappedSlideIn {
       0% { opacity: 0; transform: translateY(-14px) scale(0.98); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -321,7 +314,7 @@
 
     .recap-slides {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -336,14 +329,11 @@
       animation: wrappedSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .recap-stat-card:nth-child(2) { animation-delay: 0.08s; }
-    .recap-stat-card:nth-child(3) { animation-delay: 0.16s; }
-
     .recap-big-num {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       color: var(--accent);
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .recap-focus-list {
@@ -535,18 +525,9 @@
       max-width: 290px;
     }
 
-    .tree-task-node:hover {
-      border-color: var(--accent);
-    }
-
-    .tree-task-node.high {
-      border-left: 3px solid var(--danger);
-    }
-
-    .tree-task-node.done {
-      opacity: 0.55;
-      text-decoration: line-through;
-    }
+    .tree-task-node:hover { border-color: var(--accent); }
+    .tree-task-node.high { border-left: 3px solid var(--danger); }
+    .tree-task-node.done { opacity: 0.55; text-decoration: line-through; }
 
     .tree-subtasks {
       margin-left: 16px;
@@ -602,14 +583,8 @@
       border: 1px solid var(--border);
     }
 
-    .task-item.overdue {
-      border-color: rgba(239, 68, 68, 0.55);
-    }
-
-    .task-item.done .task-title {
-      text-decoration: line-through;
-      opacity: 0.65;
-    }
+    .task-item.overdue { border-color: rgba(239, 68, 68, 0.55); }
+    .task-item.done .task-title { text-decoration: line-through; opacity: 0.65; }
 
     .task-top {
       display: flex;
@@ -619,16 +594,6 @@
     }
 
     .task-title { font-weight: 600; }
-
-    .edit-box {
-      display: grid;
-      gap: 8px;
-      padding: 10px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--accent);
-      margin-top: 4px;
-    }
 
     .meta {
       display: flex;
@@ -644,6 +609,31 @@
       gap: 8px;
       font-size: 0.85rem;
       padding-left: 6px;
+    }
+
+    /* Vue Kanban */
+    .kanban-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .kanban-col {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) * 0.85);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .kanban-col-head {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
     }
 
     /* Grille Calendrier Agenda */
@@ -662,7 +652,7 @@
     }
 
     .cal-cell {
-      min-height: 76px;
+      min-height: 82px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -675,28 +665,31 @@
       cursor: pointer;
     }
 
-    .cal-cell.other-month {
-      opacity: 0.42;
+    .cal-cell.other-month { opacity: 0.42; }
+    .cal-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .cal-cell.selected { background: var(--accent-soft); border-color: var(--accent); }
+
+    .cal-day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
     }
 
-    .cal-cell.today {
-      border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent);
-    }
+    .cal-day-num { font-size: 0.8rem; font-weight: 700; }
 
-    .cal-cell.selected {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .cal-day-num {
-      font-size: 0.8rem;
-      font-weight: 700;
+    .free-badge {
+      font-size: 0.64rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
     .cal-dots {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 3px;
       width: 100%;
     }
@@ -718,11 +711,12 @@
       border-left: 2px solid #f472b6;
     }
 
-    .agenda-group {
-      display: grid;
-      gap: 8px;
+    .cal-tag.gcal {
+      background: rgba(245, 158, 11, 0.2);
+      border-left: 2px solid #f59e0b;
     }
 
+    .agenda-group { display: grid; gap: 8px; }
     .agenda-group h4 {
       margin: 4px 0 0;
       font-size: 0.86rem;
@@ -732,9 +726,35 @@
     }
 
     /* Carte Mentale 3D */
+    .mm-maps-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .mm-map-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    .mm-map-pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .mm-map-pill.drag-over {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45);
+    }
+
     .mindmap-stage {
       position: relative;
-      height: 440px;
+      height: 450px;
       background: radial-gradient(circle at center, var(--accent-soft), var(--bg-surface) 72%);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.85);
@@ -755,34 +775,63 @@
 
     .mm-node {
       position: absolute;
-      min-width: 105px;
-      max-width: 195px;
+      min-width: 108px;
+      max-width: 205px;
       padding: 8px 11px;
       border-radius: 12px;
       background: var(--bg-card);
       border: 1.5px solid var(--accent);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       cursor: pointer;
       user-select: none;
       transition: opacity 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .mm-node.selected {
-      outline: 2px solid #ffffff;
-    }
-
+    .mm-node.selected { outline: 2px solid #ffffff; }
     .mm-node.match {
       border-color: var(--ok);
       box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45), 0 10px 24px rgba(0, 0, 0, 0.45);
     }
-
-    .mm-node.dimmed {
-      opacity: 0.22;
+    .mm-node.dimmed { opacity: 0.22; }
+    .mm-node.drop-target {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55);
     }
 
+    .mm-node-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 4px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Budget */
+    .budget-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+
+    .budget-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+
+    .amt-in { color: var(--ok); font-weight: 700; }
+    .amt-out { color: #f87171; font-weight: 700; }
+
     .chat-box {
-      height: 320px;
+      height: 300px;
       overflow-y: auto;
       display: grid;
       gap: 8px;
@@ -814,7 +863,6 @@
       margin-top: 3px;
     }
 
-    /* Modale d'édition rapide */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -878,27 +926,30 @@
   <div id="app-screen" class="app-shell hidden">
     <header class="topbar">
       <div class="brand">
-        <h1>🏛️ Palais Mental <span class="pill" style="font-size:0.72rem;">V2</span></h1>
+        <h1>🏛️ Palais Mental <span class="pill" style="font-size:0.72rem;">V3</span></h1>
         <div class="status-row">
           <span class="pill"><span id="conn-dot" class="dot"></span><span id="conn-label">Connecté</span></span>
           <span class="pill" id="member-badge">Membre</span>
           <span class="pill" id="queue-badge">File synchro : 0</span>
+          <span class="pill hidden" id="pomodoro-pill" style="border-color:var(--ok);color:#6ee7b7;">⏱️ <span id="pomodoro-time">25:00</span></span>
         </div>
       </div>
 
       <div class="global-search-wrap">
-        <input id="global-search-input" type="search" placeholder="🔎 Recherche globale (pièces, tâches, locus, 3D)..." />
+        <input id="global-search-input" type="search" placeholder="🔎 Recherche globale (pièces, tâches, budget, 3D)..." />
         <div id="global-search-results" class="global-search-results hidden"></div>
       </div>
 
       <div class="row">
-        <button id="btn-replay-recap" title="Afficher le Recap du jour">✨ Recap</button>
-        <button id="btn-sync-now">Synchroniser</button>
-        <button id="btn-logout" class="danger">Déconnexion</button>
+        <button type="button" id="btn-replay-recap" title="Afficher le Recap du jour">✨ Recap</button>
+        <button type="button" id="btn-zen-mode" title="Mode Écran allégé / Zen">🧘 Zen</button>
+        <button type="button" id="btn-privacy-lock" title="Masquer les espaces privés">🙈 Masquer</button>
+        <button type="button" id="btn-sync-now">Synchroniser</button>
+        <button type="button" id="btn-logout" class="danger">Déconnexion</button>
       </div>
     </header>
 
-    <!-- Encart Focus / Recap du Jour style Wrapped -->
+    <!-- Encart Recap / Wrapped du jour + Synthèse fin de journée -->
     <section id="recap-banner" class="recap-banner">
       <div class="row" style="justify-content:space-between;">
         <div>
@@ -930,14 +981,15 @@
       <button class="nav-tab active" data-tab="palais">Pièces & Tâches</button>
       <button class="nav-tab" data-tab="planning">Agenda Commun</button>
       <button class="nav-tab" data-tab="mindmap">Carte Mentale 3D</button>
-      <button class="nav-tab" data-tab="chat">Chat</button>
+      <button class="nav-tab" data-tab="budget">Budget</button>
+      <button class="nav-tab" data-tab="chat">Chat & Activité</button>
       <button class="nav-tab" data-tab="style">Profil & Esthétique</button>
       <button class="nav-tab" data-tab="data">Sauvegarde & Sync</button>
     </nav>
 
     <!-- ONGLET PIÈCES & TÂCHES -->
     <section id="tab-palais" class="grid-2">
-      <div class="card col" style="grid-column: 1 / -1;">
+      <div id="tree-card" class="card col" style="grid-column: 1 / -1;">
         <div class="row" style="justify-content:space-between;">
           <strong>🌳 Vue d'ensemble du Palais (embranchements)</strong>
           <div class="row">
@@ -987,7 +1039,13 @@
           <div class="row">
             <input id="task-date" type="date" />
             <input id="task-time" type="time" />
-            <input id="task-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:160px;" />
+            <select id="task-duration" title="Durée estimée">
+              <option value="30">30 min</option>
+              <option value="60" selected>1 h</option>
+              <option value="120">2 h</option>
+              <option value="180">3 h</option>
+            </select>
+            <input id="task-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:140px;" />
           </div>
           <textarea id="task-note" rows="2" placeholder="Note ou contexte..."></textarea>
           <button type="submit" class="primary">Enregistrer la tâche</button>
@@ -998,6 +1056,10 @@
         <div class="row" style="justify-content:space-between;">
           <strong>Tâches de la pièce active</strong>
           <div class="row">
+            <select id="task-view-mode">
+              <option value="list" selected>Vue Liste</option>
+              <option value="kanban">Vue Kanban</option>
+            </select>
             <select id="filter-status">
               <option value="all">Toutes</option>
               <option value="open">À faire</option>
@@ -1011,43 +1073,50 @@
       </div>
     </section>
 
-    <!-- ONGLET AGENDA COMMUN -->
+    <!-- ONGLET AGENDA COMMUN & GOOGLE CALENDAR -->
     <section id="tab-planning" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
-        <strong>📅 Agenda commun & planification</strong>
+        <strong>📅 Agenda commun & Google Calendar</strong>
         <div class="row">
           <select id="agenda-view-mode">
             <option value="month" selected>Vue Mois</option>
             <option value="week">Vue Semaine</option>
           </select>
-          <label class="row" style="gap:6px;font-size:0.84rem;">
-            <input id="agenda-include-shared" type="checkbox" checked />
-            Inclure Palais Commun
-          </label>
+          <select id="agenda-scope-filter">
+            <option value="all" selected>Tout (Privé + Commun + Google)</option>
+            <option value="shared">Commun uniquement</option>
+            <option value="private">Privé uniquement</option>
+          </select>
+          <button type="button" id="btn-refresh-gcal" style="font-size:0.82rem;">🔄 Sync Google iCal</button>
           <button type="button" id="btn-enable-notif" style="font-size:0.82rem;">🔔 Rappels</button>
           <button type="button" id="btn-export-ics" style="font-size:0.82rem;opacity:0.8;">Export .ics</button>
         </div>
       </div>
 
-      <!-- Ajout rapide d'un événement dans l'agenda sans pièce préalable -->
       <form id="quick-event-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
-        <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:180px;" />
+        <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:170px;" />
         <input id="qe-date" type="date" required />
         <input id="qe-time" type="time" />
-        <select id="qe-space">
-          <option value="space-shared" selected>Palais Commun</option>
-          <option value="active">Espace actif</option>
+        <select id="qe-duration">
+          <option value="30">30 min</option>
+          <option value="60" selected>1 h</option>
+          <option value="120">2 h</option>
+          <option value="180">3 h</option>
         </select>
-        <button type="submit" class="primary">+ Ajouter à l'agenda</button>
+        <select id="qe-visibility">
+          <option value="shared" selected>Commun (Palais Commun)</option>
+          <option value="private">Privé (Non partagé)</option>
+        </select>
+        <button type="submit" class="primary">+ Ajouter</button>
       </form>
 
-      <!-- Navigation calendrier -->
       <div class="row" style="justify-content:space-between;">
         <div class="row">
           <button type="button" id="btn-cal-prev">◀</button>
-          <strong id="cal-period-label" style="min-width:160px;text-align:center;"></strong>
+          <strong id="cal-period-label" style="min-width:165px;text-align:center;"></strong>
           <button type="button" id="btn-cal-next">▶</button>
           <button type="button" id="btn-cal-today" style="font-size:0.82rem;">Aujourd'hui</button>
+          <span class="pill" style="font-size:0.74rem;">💚 Badge Libre = journée dégagée à deux</span>
         </div>
         <div class="row">
           <span id="cal-selected-day-label" style="font-size:0.84rem;color:var(--accent);"></span>
@@ -1069,26 +1138,44 @@
             Pièce active uniquement
           </label>
           <button type="button" id="btn-new-mindmap">+ Nouvelle carte</button>
+          <button type="button" id="btn-dup-mindmap">Cloner carte</button>
         </div>
         <div class="row">
-          <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:170px;" />
+          <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:155px;" />
+          <input id="mm-node-icon" type="text" value="💡" maxlength="4" style="width:48px;text-align:center;" title="Icône du nœud" />
+          <input id="mm-node-color" type="color" value="#38bdf8" style="width:42px;height:36px;padding:2px;" title="Couleur du nœud" />
           <button type="button" id="btn-add-mm-node" class="primary">+ Nœud 3D</button>
-          <button type="button" id="btn-link-mm-node">Relier au nœud actif</button>
-          <button type="button" id="btn-del-mm-node" class="danger">Supprimer nœud</button>
         </div>
       </div>
 
+      <!-- Barre des cartes (glisser-déposer pour imbriquer dans un nœud 3D) -->
+      <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
+        <div class="mm-maps-bar" id="mm-maps-pills"></div>
+        <div class="row" style="gap:6px;">
+          <button type="button" id="btn-link-mm-node">Relier 2 nœuds</button>
+          <button type="button" id="btn-bridge-mm-map">Pont vers autre carte</button>
+          <button type="button" id="btn-node-to-task">→ Tâche ancrée</button>
+          <button type="button" id="btn-node-to-budget">→ Ligne budget</button>
+          <button type="button" id="btn-del-mm-node" class="danger">Suppr. nœud</button>
+        </div>
+      </div>
+
+      <!-- Recherche par mot + Navigation 3D -->
       <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
         <div class="row" style="flex:1;min-width:220px;">
-          <input id="mm-search-input" type="search" placeholder="🔍 Rechercher un mot dans la carte 3D..." style="flex:1;min-width:180px;" />
+          <input id="mm-search-input" type="search" placeholder="🔍 Rechercher un mot dans la carte 3D..." style="flex:1;min-width:170px;" />
           <span id="mm-search-count" style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap;">0 résultat</span>
           <button type="button" id="btn-mm-search-next" style="padding:6px 10px;font-size:0.82rem;">Suivant</button>
           <button type="button" id="btn-mm-search-clear" style="padding:6px 10px;font-size:0.82rem;">Effacer</button>
         </div>
         <div class="row" style="gap:6px;">
+          <select id="mm-drag-mode" title="Action au glisser sur le fond">
+            <option value="pan" selected>Glisser fond : Déplacer (Pan)</option>
+            <option value="orbit">Glisser fond : Tourner (3D)</option>
+          </select>
           <button type="button" id="btn-mm-zoom-in" style="padding:6px 10px;font-size:0.82rem;">Zoom +</button>
           <button type="button" id="btn-mm-zoom-out" style="padding:6px 10px;font-size:0.82rem;">Zoom -</button>
-          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer 3D</button>
+          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer</button>
         </div>
       </div>
 
@@ -1096,26 +1183,94 @@
         <svg id="mindmap-svg"></svg>
       </div>
       <small style="color:var(--text-muted);">
-        3D : glisse sur le fond pour tourner la caméra • molette pour zoomer • glisse un nœud pour le déplacer • clique « Relier au nœud actif » puis un second nœud pour créer un lien.
+        3D : glisse sur le fond pour te déplacer ou tourner • molette pour zoomer • glisse un nœud pour le bouger • glisse un pill de carte en haut sur un nœud 3D pour l'imbriquer.
       </small>
     </section>
 
-    <!-- ONGLET CHAT -->
-    <section id="tab-chat" class="card col hidden">
-      <strong>Chat de l'espace actif</strong>
-      <div id="chat-box" class="chat-box"></div>
-      <form id="chat-form" class="row">
-        <select id="chat-room-tag" style="max-width:170px;">
-          <option value="">Sans pièce</option>
+    <!-- ONGLET BUDGET -->
+    <section id="tab-budget" class="card col hidden">
+      <div class="row" style="justify-content:space-between;">
+        <strong>💶 Budget & charges mensuelles</strong>
+        <div class="row">
+          <input id="budget-month" type="month" />
+          <select id="budget-cat-filter">
+            <option value="all" selected>Toutes catégories</option>
+            <option value="Logement / Travaux">Logement / Travaux</option>
+            <option value="Courses">Courses</option>
+            <option value="Abonnements / Fixes">Abonnements / Fixes</option>
+            <option value="Pro">Pro</option>
+            <option value="Loisirs / Perso">Loisirs / Perso</option>
+          </select>
+          <button type="button" id="btn-export-budget-csv" style="font-size:0.82rem;">Export CSV</button>
+          <button type="button" id="btn-export-budget-json" style="font-size:0.82rem;">Export JSON</button>
+        </div>
+      </div>
+
+      <div id="budget-kpis" class="budget-kpis"></div>
+
+      <form id="budget-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
+        <select id="bf-type">
+          <option value="expense" selected>Dépense (-)</option>
+          <option value="income">Entrée (+)</option>
         </select>
-        <input id="chat-input" type="text" required placeholder="Écrire un message..." style="flex:1;" />
-        <button type="submit" class="primary">Envoyer</button>
+        <input id="bf-amount" type="number" step="0.01" min="0.01" required placeholder="Montant €" style="width:120px;" />
+        <input id="bf-label" type="text" required placeholder="Libellé (ex. Matériaux, Abonnement...)" style="flex:1;min-width:170px;" />
+        <select id="bf-category">
+          <option value="Logement / Travaux">Logement / Travaux</option>
+          <option value="Courses">Courses</option>
+          <option value="Abonnements / Fixes">Abonnements / Fixes</option>
+          <option value="Pro">Pro</option>
+          <option value="Loisirs / Perso">Loisirs / Perso</option>
+        </select>
+        <select id="bf-room">
+          <option value="">Pièce / Projet (optionnel)</option>
+        </select>
+        <input id="bf-date" type="date" required />
+        <label class="row" style="gap:4px;font-size:0.8rem;">
+          <input id="bf-recurring" type="checkbox" />
+          Charge fixe mensuelle
+        </label>
+        <button type="submit" class="primary">Ajouter</button>
       </form>
+
+      <div class="grid-2">
+        <div class="col">
+          <strong style="font-size:0.9rem;">🔁 Charges fixes / abonnements du mois</strong>
+          <div id="budget-fixed-list" class="col"></div>
+        </div>
+        <div class="col">
+          <strong style="font-size:0.9rem;">🧾 Mouvements filtrés</strong>
+          <div id="budget-tx-list" class="col"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- ONGLET PROFIL & ESTHÉTIQUE -->
-    <section id="tab-style" class="card col hidden" style="max-width:620px;">
-      <strong>Profil & personnalisation esthétique V2</strong>
+    <!-- ONGLET CHAT & JOURNAL D'ACTIVITÉ -->
+    <section id="tab-chat" class="grid-2 hidden">
+      <div class="card col">
+        <strong>Chat de l'espace actif</strong>
+        <div id="chat-box" class="chat-box"></div>
+        <form id="chat-form" class="row">
+          <select id="chat-room-tag" style="max-width:170px;">
+            <option value="">Sans pièce</option>
+          </select>
+          <input id="chat-input" type="text" required placeholder="Écrire un message..." style="flex:1;" />
+          <button type="submit" class="primary">Envoyer</button>
+        </form>
+      </div>
+
+      <div class="card col">
+        <div class="row" style="justify-content:space-between;">
+          <strong>📜 Journal d'activité du Palais Commun</strong>
+          <button type="button" id="btn-clear-activity" style="padding:4px 8px;font-size:0.78rem;">Effacer</button>
+        </div>
+        <div id="activity-log" class="chat-box"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET PROFIL, GOOGLE CALENDAR, RECAP & ESTHÉTIQUE -->
+    <section id="tab-style" class="card col hidden" style="max-width:660px;">
+      <strong>Profil, Google Calendar & personnalisation esthétique V3</strong>
       <label class="col" style="gap:4px;">
         Mon pseudo affiché
         <div class="row">
@@ -1123,6 +1278,15 @@
           <button type="button" id="btn-save-profile" class="primary">Renommer</button>
         </div>
       </label>
+
+      <label class="col" style="gap:4px;">
+        Lien secret iCal Google Calendar (optionnel — lecture privée)
+        <div class="row">
+          <input id="gcal-ics-url" type="url" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics" style="flex:1;" />
+          <button type="button" id="btn-save-gcal">Enregistrer & charger</button>
+        </div>
+      </label>
+
       <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
 
       <div class="grid-2">
@@ -1167,6 +1331,14 @@
           </select>
         </label>
         <label class="col" style="gap:4px;">
+          Tuile Budget dans le Recap
+          <select id="style-recap-budget">
+            <option value="exact" selected>Montant exact</option>
+            <option value="status">Statut discret (Vert / Vigilance)</option>
+            <option value="hidden">Masquée</option>
+          </select>
+        </label>
+        <label class="col" style="gap:4px;">
           Densité d'affichage
           <select id="style-density">
             <option value="comfortable">Confortable</option>
@@ -1178,7 +1350,7 @@
     </section>
 
     <!-- ONGLET SAUVEGARDE & SYNC -->
-    <section id="tab-data" class="card col hidden" style="max-width:640px;">
+    <section id="tab-data" class="card col hidden" style="max-width:660px;">
       <strong>Sauvegarde automatique (IndexedDB + JSON) & synchro</strong>
       <div class="row">
         <label class="row" style="gap:6px;">
@@ -1190,14 +1362,14 @@
         Dernière sauvegarde auto : aucune enregistrée.
       </div>
       <div class="row">
-        <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON</button>
+        <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON (avec réglages)</button>
         <button type="button" id="btn-import-trigger">Importer un JSON</button>
         <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
       </div>
     </section>
   </div>
 
-  <!-- Modale d'édition rapide (ouverte depuis l'arbre ou la recherche) -->
+  <!-- Modale d'édition rapide -->
   <div id="quick-edit-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="row" style="justify-content:space-between;">
@@ -1222,11 +1394,20 @@
       <div class="row">
         <input id="qm-date" type="date" />
         <input id="qm-time" type="time" />
-        <input id="qm-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:150px;" />
+        <select id="qm-duration">
+          <option value="30">30 min</option>
+          <option value="60">1 h</option>
+          <option value="120">2 h</option>
+          <option value="180">3 h</option>
+        </select>
+        <input id="qm-subtasks" type="text" placeholder="Sous-tâches séparées par ;" style="flex:1;min-width:140px;" />
       </div>
       <textarea id="qm-note" rows="2" placeholder="Note ou contexte..."></textarea>
       <div class="row" style="justify-content:space-between;">
-        <button type="button" id="btn-qm-delete" class="danger">Supprimer</button>
+        <div class="row">
+          <button type="button" id="btn-qm-delete" class="danger">Supprimer</button>
+          <button type="button" id="btn-qm-to-budget">→ Budget</button>
+        </div>
         <div class="row">
           <button type="button" id="btn-qm-cancel">Annuler</button>
           <button type="button" id="btn-qm-save" class="primary">Enregistrer</button>
@@ -1252,10 +1433,11 @@
     const STORAGE_KEYS = {
       space: "pm_active_space_v1",
       room: "pm_active_room_v1",
-      cache: "pm_cache_v1",
+      cache: "pm_cache_v3",
       queue: "pm_sync_queue_v1",
-      style: "pm_style_v2",
-      autoBackup: "pm_autobackup_v1"
+      style: "pm_style_v3",
+      autoBackup: "pm_autobackup_v1",
+      gcalUrl: "pm_gcal_url_v1"
     };
 
     const state = {
@@ -1263,16 +1445,20 @@
       member: null,
       activeSpaceId: localStorage.getItem(STORAGE_KEYS.space) || "space-shared",
       activeRoomId: localStorage.getItem(STORAGE_KEYS.room) || null,
-      editingTaskId: null,
       modalTaskId: null,
       recapCollapsed: false,
+      zenMode: false,
+      privacyLocked: false,
       calCursor: new Date(),
       calSelectedDate: null,
+      gcalEvents: [],
       spaces: [],
       rooms: [],
       tasks: [],
       mindmaps: [],
       messages: [],
+      budgetItems: [],
+      activityLog: [],
       activeMindmapId: null,
       selectedNodeId: null,
       linkSourceNodeId: null,
@@ -1284,13 +1470,20 @@
         font: "sans",
         card: "solid",
         radius: "round",
-        density: "comfortable"
+        density: "comfortable",
+        recapBudget: "exact"
       })),
       autoBackup: JSON.parse(localStorage.getItem(STORAGE_KEYS.autoBackup) || JSON.stringify({
         enabled: true,
         lastSavedAt: null
       })),
-      realtimeChannel: null
+      realtimeChannel: null,
+      pomodoro: {
+        remainingSec: 25 * 60,
+        running: false,
+        taskTitle: "",
+        intervalId: null
+      }
     };
 
     function showToast(msg) {
@@ -1340,19 +1533,95 @@
       };
     }
 
-    // Extraction / écriture de l'attribution membre dans la note sans modifier la DB
-    function getTaskAssignee(task) {
-      const m = String(task.note || "").match(/\[Pris par:\s*([^\]]+)\]/i);
-      return m ? m[1].trim() : "";
+    /* Encodage léger de métadonnées dans note sans modifier le schéma Supabase */
+    function parseTaskMeta(task) {
+      const rawNote = String(task.note || "");
+      const assigneeMatch = rawNote.match(/\[Pris par:\s*([^\]]+)\]/i);
+      const durMatch = rawNote.match(/\[Durée:\s*(\d+)\]/i);
+      const privMatch = rawNote.match(/\[Privé:\s*(1|true)\]/i);
+      const cleanNote = rawNote
+        .replace(/\s*\[Pris par:\s*[^\]]+\]/gi, "")
+        .replace(/\s*\[Durée:\s*\d+\]/gi, "")
+        .replace(/\s*\[Privé:\s*(1|true)\]/gi, "")
+        .trim();
+
+      return {
+        assignee: assigneeMatch ? assigneeMatch[1].trim() : "",
+        durationMin: durMatch ? Number(durMatch[1]) : 60,
+        isPrivateEvent: !!privMatch,
+        cleanNote
+      };
     }
 
-    function setTaskAssignee(task, name) {
-      const cleaned = String(task.note || "").replace(/\s*\[Pris par:\s*[^\]]+\]/gi, "").trim();
-      task.note = name ? (cleaned ? `${cleaned} [Pris par: ${name}]` : `[Pris par: ${name}]`) : cleaned;
+    function writeTaskMeta(task, { assignee, durationMin, isPrivateEvent, cleanNote }) {
+      const parts = [];
+      if (cleanNote && cleanNote.trim()) parts.push(cleanNote.trim());
+      if (assignee) parts.push(`[Pris par: ${assignee}]`);
+      if (durationMin && Number(durationMin) !== 60) parts.push(`[Durée: ${Number(durationMin)}]`);
+      if (isPrivateEvent) parts.push(`[Privé: 1]`);
+      task.note = parts.join(" ");
     }
 
-    function getCleanNote(task) {
-      return String(task.note || "").replace(/\s*\[Pris par:\s*[^\]]+\]/gi, "").trim();
+    function logActivity(text, spaceId = "space-shared") {
+      const actor = (state.member && state.member.display_name) || "Membre";
+      state.activityLog.unshift({
+        id: crypto.randomUUID(),
+        space_id: spaceId,
+        actor,
+        text,
+        ts: new Date().toISOString()
+      });
+      state.activityLog = state.activityLog.slice(0, 80);
+      saveCache();
+    }
+
+    function playGentleBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 660;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => {
+          osc.stop();
+          ctx.close();
+        }, 320);
+      } catch (_) {}
+    }
+
+    function startPomodoro(taskTitle, minutes = 25) {
+      if (state.pomodoro.intervalId) clearInterval(state.pomodoro.intervalId);
+      state.pomodoro.remainingSec = Math.max(60, Number(minutes) * 60);
+      state.pomodoro.running = true;
+      state.pomodoro.taskTitle = taskTitle || "Focus";
+      document.getElementById("pomodoro-pill").classList.remove("hidden");
+      showToast(`⏱️ Session Focus lancée (${minutes} min) : ${state.pomodoro.taskTitle}`);
+
+      const updatePill = () => {
+        const m = String(Math.floor(state.pomodoro.remainingSec / 60)).padStart(2, "0");
+        const s = String(state.pomodoro.remainingSec % 60).padStart(2, "0");
+        document.getElementById("pomodoro-time").textContent = `${m}:${s}`;
+      };
+      updatePill();
+
+      state.pomodoro.intervalId = setInterval(() => {
+        if (!state.pomodoro.running) return;
+        state.pomodoro.remainingSec -= 1;
+        updatePill();
+        if (state.pomodoro.remainingSec <= 0) {
+          clearInterval(state.pomodoro.intervalId);
+          state.pomodoro.running = false;
+          playGentleBeep();
+          showToast(`✅ Session Focus terminée : ${state.pomodoro.taskTitle}`);
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("Palais Mental — Focus terminé", { body: state.pomodoro.taskTitle });
+          }
+        }
+      }, 1000);
     }
 
     function saveIndexedDBBackup(snapshot) {
@@ -1384,6 +1653,7 @@
       document.getElementById("style-card").value = s.card || "solid";
       document.getElementById("style-radius").value = s.radius || "round";
       document.getElementById("style-density").value = s.density || "comfortable";
+      document.getElementById("style-recap-budget").value = s.recapBudget || "exact";
     }
 
     function updateNetworkUI() {
@@ -1401,7 +1671,9 @@
         rooms: state.rooms,
         tasks: state.tasks,
         mindmaps: state.mindmaps,
-        messages: state.messages
+        messages: state.messages,
+        budgetItems: state.budgetItems,
+        activityLog: state.activityLog
       }));
     }
 
@@ -1414,6 +1686,8 @@
         state.tasks = (c.tasks || []).map(sanitizeTaskPayload);
         state.mindmaps = c.mindmaps || [];
         state.messages = c.messages || [];
+        state.budgetItems = c.budgetItems || [];
+        state.activityLog = c.activityLog || [];
       } catch (_) {}
     }
 
@@ -1425,12 +1699,16 @@
     function buildBackupObject() {
       return {
         exportedAt: new Date().toISOString(),
-        version: 2,
+        version: 3,
+        style: state.style,
+        gcalUrl: localStorage.getItem(STORAGE_KEYS.gcalUrl) || "",
         spaces: state.spaces,
         rooms: state.rooms,
         tasks: state.tasks,
         mindmaps: state.mindmaps,
-        messages: state.messages
+        messages: state.messages,
+        budgetItems: state.budgetItems,
+        activityLog: state.activityLog
       };
     }
 
@@ -1515,8 +1793,8 @@
     }
 
     async function fetchAllData() {
+      loadCache();
       if (!navigator.onLine) {
-        loadCache();
         renderAll();
         return;
       }
@@ -1539,6 +1817,60 @@
       state.lastFetchAt = Date.now();
       saveCache();
       renderAll();
+    }
+
+    /* Lecture iCal Google Calendar (via proxy lecture seule si CORS bloque l'accès direct) */
+    function parseIcsText(icsText) {
+      const events = [];
+      const blocks = String(icsText || "").split("BEGIN:VEVENT").slice(1);
+      for (const blk of blocks) {
+        const summaryMatch = blk.match(/SUMMARY[^:]*:([^\r\n]+)/i);
+        const dtStartMatch = blk.match(/DTSTART[^:]*:([^\r\n]+)/i);
+        if (!summaryMatch || !dtStartMatch) continue;
+        const rawDt = dtStartMatch[1].trim().replace(/Z$/i, "");
+        const dateStr = `${rawDt.slice(0, 4)}-${rawDt.slice(4, 6)}-${rawDt.slice(6, 8)}`;
+        const timeStr = rawDt.length >= 13 ? `${rawDt.slice(9, 11)}:${rawDt.slice(11, 13)}` : "";
+        const title = summaryMatch[1].replace(/\\,/g, ",").replace(/\\n/g, " ").trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+          events.push({
+            id: "gcal-" + btoa(unescape(encodeURIComponent(dateStr + title))).slice(0, 14),
+            title,
+            due_date: dateStr,
+            due_time: timeStr,
+            durationMin: 60,
+            isGoogle: true
+          });
+        }
+      }
+      return events;
+    }
+
+    async function fetchGoogleCalendarEvents() {
+      const url = (localStorage.getItem(STORAGE_KEYS.gcalUrl) || "").trim();
+      if (!url) {
+        state.gcalEvents = [];
+        renderAgenda();
+        return;
+      }
+      try {
+        let res = await fetch(url);
+        if (!res.ok) throw new Error("Direct fetch failed");
+        const txt = await res.text();
+        state.gcalEvents = parseIcsText(txt);
+        renderAgenda();
+      } catch (_) {
+        try {
+          const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+          const pRes = await fetch(proxyUrl);
+          if (pRes.ok) {
+            state.gcalEvents = parseIcsText(await pRes.text());
+            renderAgenda();
+            showToast("Google Calendar synchronisé");
+          }
+        } catch (err) {
+          console.warn("iCal sync:", err);
+        }
+      }
     }
 
     function setupRealtime() {
@@ -1564,37 +1896,70 @@
 
     function switchTab(target) {
       document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
-      ["palais", "planning", "mindmap", "chat", "style", "data"].forEach((id) => {
+      ["palais", "planning", "mindmap", "budget", "chat", "style", "data"].forEach((id) => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
       });
       if (target === "mindmap") renderMindmaps();
       if (target === "planning") renderAgenda();
+      if (target === "budget") renderBudget();
+      if (target === "chat") renderActivityLog();
     }
 
-    /* ENCART RECAP / WRAPPED DU JOUR */
+    function applyComfortModes() {
+      document.getElementById("tree-card").classList.toggle("hidden", state.zenMode);
+      document.getElementById("btn-zen-mode").classList.toggle("active", state.zenMode);
+      document.getElementById("btn-privacy-lock").textContent = state.privacyLocked ? "👁️ Démasquer" : "🙈 Masquer";
+    }
+
+    /* RECAP / WRAPPED DU JOUR + SYNTHÈSE FIN DE JOURNÉE */
     function renderRecapBanner() {
       const banner = document.getElementById("recap-banner");
-      if (state.recapCollapsed) {
+      if (state.recapCollapsed || state.zenMode) {
         banner.classList.add("hidden");
         return;
       }
       banner.classList.remove("hidden");
 
       const today = todayISO();
+      const hour = new Date().getHours();
+      const isEvening = hour >= 17;
       const pseudo = (state.member && state.member.display_name) || "Explorateur";
       const openTasks = state.tasks.filter((t) => !t.done);
       const dueTodayOrLate = openTasks.filter((t) => t.due_date && t.due_date <= today);
       const highPrio = openTasks.filter((t) => t.priority === "high");
       const sharedOpen = openTasks.filter((t) => t.space_id === "space-shared");
-      const doneTotal = state.tasks.filter((t) => t.done).length;
+
+      const monthStr = today.slice(0, 7);
+      const monthTx = state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr));
+      const inc = monthTx.filter((b) => b.type === "income").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const exp = monthTx.filter((b) => b.type === "expense").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const balance = inc - exp;
 
       const dateFr = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-      document.getElementById("recap-headline").textContent = `✨ Recap du jour de ${pseudo}`;
-      document.getElementById("recap-subtitle").textContent = `${dateFr.charAt(0).toUpperCase() + dateFr.slice(1)} — ton point d'étape en un coup d'œil`;
+      document.getElementById("recap-headline").textContent = isEvening
+        ? `🌙 Synthèse de fin de journée — ${pseudo}`
+        : `✨ Recap du jour de ${pseudo}`;
+      document.getElementById("recap-subtitle").textContent = isEvening
+        ? `${dateFr} • Ce qui reste à boucler ou peut passer sereinement à demain`
+        : `${dateFr.charAt(0).toUpperCase() + dateFr.slice(1)} — ton point d'étape en un coup d'œil`;
+
+      const budgetMode = state.style.recapBudget || "exact";
+      let budgetCardHtml = "";
+      if (budgetMode !== "hidden") {
+        const displayVal = budgetMode === "status"
+          ? (balance >= 0 ? "Dans le vert" : "Vigilance")
+          : `${balance >= 0 ? "+" : ""}${balance.toFixed(0)} €`;
+        budgetCardHtml = `
+          <div class="recap-stat-card">
+            <small style="color:var(--text-muted);">💶 Solde du mois</small>
+            <div class="recap-big-num">${escapeHtml(displayVal)}</div>
+            <small>${inc.toFixed(0)} € entrées • ${exp.toFixed(0)} € sorties</small>
+          </div>`;
+      }
 
       document.getElementById("recap-slides").innerHTML = `
         <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">🎯 À traiter aujourd'hui / urgent</small>
+          <small style="color:var(--text-muted);">🎯 ${isEvening ? "Reste du jour / urgent" : "À traiter aujourd'hui"}</small>
           <div class="recap-big-num">${dueTodayOrLate.length + highPrio.length}</div>
           <small>${dueTodayOrLate.length} datée(s) • ${highPrio.length} priorité haute</small>
         </div>
@@ -1603,11 +1968,7 @@
           <div class="recap-big-num">${sharedOpen.length}</div>
           <small>tâche(s) partagée(s) en cours</small>
         </div>
-        <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">🏆 Progression globale</small>
-          <div class="recap-big-num">${doneTotal}</div>
-          <small>tâche(s) déjà accomplie(s)</small>
-        </div>
+        ${budgetCardHtml}
       `;
 
       const priorityQueue = [
@@ -1627,7 +1988,7 @@
           <span class="recap-chip">
             <input type="checkbox" data-recap-check="${t.id}" />
             <span style="cursor:pointer;" data-recap-open="${t.id}">${escapeHtml(t.title)}</span>
-            <small style="color:var(--accent);">(${escapeHtml(getSpaceLabel(t.space_id))})</small>
+            ${isEvening ? `<button type="button" data-recap-tomorrow="${t.id}" style="padding:1px 6px;font-size:0.7rem;">→ Demain</button>` : ""}
           </span>`
         )
         .join("");
@@ -1642,6 +2003,19 @@
       focusEl.querySelectorAll("[data-recap-open]").forEach((el) => {
         el.addEventListener("click", () => openQuickEditModal(el.dataset.recapOpen));
       });
+
+      focusEl.querySelectorAll("[data-recap-tomorrow]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const task = state.tasks.find((x) => x.id === btn.dataset.recapTomorrow);
+          if (!task) return;
+          task.due_date = addDaysISO(todayISO(), 1);
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+          showToast("Reportée à demain");
+        });
+      });
     }
 
     function renderSpaces() {
@@ -1649,6 +2023,7 @@
       document.querySelectorAll(".space-btn").forEach((btn) => {
         const sp = btn.dataset.space;
         const hiddenForRole =
+          state.privacyLocked ||
           (sp === "space-mine-b" && role === "user_a") ||
           (sp === "space-mine-a" && role === "user_b");
         btn.classList.toggle("hidden", hiddenForRole);
@@ -1656,6 +2031,7 @@
       });
 
       if (
+        state.privacyLocked ||
         (state.activeSpaceId === "space-mine-b" && role === "user_a") ||
         (state.activeSpaceId === "space-mine-a" && role === "user_b")
       ) {
@@ -1671,6 +2047,9 @@
       const wasDone = !!task.done;
       task.done = isDone;
       task.updated_at = new Date().toISOString();
+      if (task.space_id === "space-shared") {
+        logActivity(`${isDone ? "Tâche terminée" : "Tâche réouverte"} : « ${task.title} »`, "space-shared");
+      }
 
       let spawnedNext = null;
       const rep = task.repeat_mode || "none";
@@ -1706,10 +2085,10 @@
       }
     }
 
-    /* MODALE D'ÉDITION RAPIDE */
     function openQuickEditModal(taskId) {
       const task = state.tasks.find((x) => x.id === taskId);
       if (!task) return;
+      const meta = parseTaskMeta(task);
       state.modalTaskId = task.id;
       document.getElementById("qm-title").value = task.title || "";
       document.getElementById("qm-locus").value = task.locus || "";
@@ -1717,8 +2096,9 @@
       document.getElementById("qm-repeat").value = task.repeat_mode || "none";
       document.getElementById("qm-date").value = task.due_date || "";
       document.getElementById("qm-time").value = task.due_time || "";
+      document.getElementById("qm-duration").value = String(meta.durationMin || 60);
       document.getElementById("qm-subtasks").value = (Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => s.text).join("; ");
-      document.getElementById("qm-note").value = getCleanNote(task);
+      document.getElementById("qm-note").value = meta.cleanNote;
       document.getElementById("quick-edit-modal").classList.remove("hidden");
     }
 
@@ -1808,6 +2188,7 @@
     function renderRooms() {
       const container = document.getElementById("rooms-list");
       const chatRoomSel = document.getElementById("chat-room-tag");
+      const budgetRoomSel = document.getElementById("bf-room");
       const spaceRooms = state.rooms.filter((r) => r.space_id === state.activeSpaceId);
 
       if (!spaceRooms.some((r) => r.id === state.activeRoomId)) {
@@ -1817,6 +2198,10 @@
 
       chatRoomSel.innerHTML =
         '<option value="">Sans pièce</option>' +
+        spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
+
+      budgetRoomSel.innerHTML =
+        '<option value="">Pièce / Projet (optionnel)</option>' +
         spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
 
       if (!spaceRooms.length) {
@@ -1877,9 +2262,53 @@
       });
     }
 
+    function renderTaskCardHtml(t) {
+      const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
+      const repeatVal = t.repeat_mode || "none";
+      const today = todayISO();
+      const overdue = !t.done && t.due_date && t.due_date < today;
+      const canMoveShared = state.activeSpaceId !== "space-shared";
+      const meta = parseTaskMeta(t);
+
+      return `
+        <div class="task-item ${t.done ? "done" : ""} ${overdue ? "overdue" : ""}">
+          <div class="task-top">
+            <label class="row" style="gap:8px;cursor:pointer;">
+              <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} />
+              <span class="task-title">${escapeHtml(t.title)}</span>
+            </label>
+            <div class="row" style="gap:4px;">
+              <button type="button" data-pomo-task="${t.id}" title="Lancer 25 min Focus" style="padding:4px 7px;font-size:0.76rem;">▶ 25m</button>
+              <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>
+              ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">→ Commun</button>` : ""}
+              <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
+            </div>
+          </div>
+          <div class="meta">
+            ${t.locus ? `<span>📍 ${escapeHtml(t.locus)}</span>` : ""}
+            <span>⚡ ${escapeHtml(t.priority || "normal")}</span>
+            ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")} (${meta.durationMin}m)</span>` : ""}
+            ${overdue ? `<span style="color:#fca5a5;">⚠️ En retard</span>` : ""}
+            ${repeatVal && repeatVal !== "none" ? `<span>🔁 ${escapeHtml(repeatVal)}</span>` : ""}
+            ${meta.assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(meta.assignee)}</span>` : ""}
+          </div>
+          ${meta.cleanNote ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(meta.cleanNote)}</div>` : ""}
+          ${subs
+            .map(
+              (s, idx) => `
+              <label class="subtask-row">
+                <input type="checkbox" data-toggle-sub="${t.id}:${idx}" ${s.done ? "checked" : ""} />
+                <span style="${s.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(s.text)}</span>
+              </label>`
+            )
+            .join("")}
+        </div>`;
+    }
+
     function renderTasks() {
       const list = document.getElementById("tasks-list");
       const filter = document.getElementById("filter-status").value;
+      const viewMode = document.getElementById("task-view-mode").value;
       const today = todayISO();
       const prioRank = { high: 0, normal: 1, low: 2 };
 
@@ -1904,54 +2333,41 @@
         return;
       }
 
-      list.innerHTML = items
-        .map((t) => {
-          const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
-          const repeatVal = t.repeat_mode || "none";
-          const overdue = !t.done && t.due_date && t.due_date < today;
-          const canMoveShared = state.activeSpaceId !== "space-shared";
-          const assignee = getTaskAssignee(t);
-          const cleanNote = getCleanNote(t);
+      if (viewMode === "kanban") {
+        const todo = items.filter((t) => !t.done && t.priority !== "high");
+        const doing = items.filter((t) => !t.done && t.priority === "high");
+        const done = items.filter((t) => t.done);
 
-          return `
-            <div class="task-item ${t.done ? "done" : ""} ${overdue ? "overdue" : ""}">
-              <div class="task-top">
-                <label class="row" style="gap:8px;cursor:pointer;">
-                  <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} />
-                  <span class="task-title">${escapeHtml(t.title)}</span>
-                </label>
-                <div class="row" style="gap:6px;">
-                  <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>
-                  ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">→ Commun</button>` : ""}
-                  <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
-                </div>
-              </div>
-              <div class="meta">
-                ${t.locus ? `<span>📍 ${escapeHtml(t.locus)}</span>` : ""}
-                <span>⚡ ${escapeHtml(t.priority || "normal")}</span>
-                ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>` : ""}
-                ${overdue ? `<span style="color:#fca5a5;">⚠️ En retard</span>` : ""}
-                ${repeatVal && repeatVal !== "none" ? `<span>🔁 ${escapeHtml(repeatVal)}</span>` : ""}
-                ${assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(assignee)}</span>` : ""}
-              </div>
-              ${cleanNote ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(cleanNote)}</div>` : ""}
-              ${subs
-                .map(
-                  (s, idx) => `
-                  <label class="subtask-row">
-                    <input type="checkbox" data-toggle-sub="${t.id}:${idx}" ${s.done ? "checked" : ""} />
-                    <span style="${s.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(s.text)}</span>
-                  </label>`
-                )
-                .join("")}
-            </div>`;
-        })
-        .join("");
+        list.innerHTML = `
+          <div class="kanban-board">
+            <div class="kanban-col">
+              <div class="kanban-col-head"><span>📋 À faire</span><span>${todo.length}</span></div>
+              ${todo.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-head"><span>🔥 Priorité / En cours</span><span>${doing.length}</span></div>
+              ${doing.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-head"><span>✅ Terminé</span><span>${done.length}</span></div>
+              ${done.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}
+            </div>
+          </div>`;
+      } else {
+        list.innerHTML = items.map(renderTaskCardHtml).join("");
+      }
 
       list.querySelectorAll("[data-toggle-task]").forEach((cb) => {
         cb.addEventListener("change", async () => {
           const task = state.tasks.find((x) => x.id === cb.dataset.toggleTask);
           if (task) await toggleTaskDone(task, cb.checked);
+        });
+      });
+
+      list.querySelectorAll("[data-pomo-task]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const task = state.tasks.find((x) => x.id === btn.dataset.pomoTask);
+          if (task) startPomodoro(task.title, 25);
         });
       });
 
@@ -1992,6 +2408,7 @@
           task.space_id = "space-shared";
           task.room_id = sharedRoom.id;
           task.updated_at = new Date().toISOString();
+          logActivity(`Tâche partagée dans le Palais Commun : « ${task.title} »`, "space-shared");
           saveCache();
           renderAll();
           await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
@@ -2011,14 +2428,67 @@
       });
     }
 
-    /* AGENDA COMMUN INTERACTIF */
-    function renderCalendarGrid(datedTasks) {
+    /* AGENDA COMMUN + GOOGLE CALENDAR + TEMPS LIBRE À DEUX */
+    function getProjectedAgendaItems() {
+      const scopeFilter = document.getElementById("agenda-scope-filter").value;
+      const myId = state.user ? state.user.id : null;
+      const items = [];
+
+      state.tasks.forEach((t) => {
+        if (!t.due_date) return;
+        const meta = parseTaskMeta(t);
+        const isShared = t.space_id === "space-shared";
+        const isMine = t.created_by === myId || t.space_id === "space-mine-a" || t.space_id === "space-mine-b";
+
+        if (meta.isPrivateEvent && !isMine && !isShared) return;
+        if (scopeFilter === "shared" && !isShared) return;
+        if (scopeFilter === "private" && isShared) return;
+
+        items.push({
+          ...t,
+          durationMin: meta.durationMin,
+          assignee: meta.assignee,
+          isPrivateEvent: meta.isPrivateEvent,
+          isGoogle: false
+        });
+
+        // Projection visuelle des tâches récurrentes à venir sur 30 jours
+        const rep = t.repeat_mode || "none";
+        if (rep !== "none" && !t.done) {
+          let cur = t.due_date;
+          for (let step = 0; step < 5; step++) {
+            cur = nextRecurringDate(cur, rep);
+            if (!cur || cur > addDaysISO(todayISO(), 35)) break;
+            items.push({
+              ...t,
+              id: `${t.id}-rec-${step}`,
+              sourceTaskId: t.id,
+              due_date: cur,
+              durationMin: meta.durationMin,
+              assignee: meta.assignee,
+              isPrivateEvent: meta.isPrivateEvent,
+              isGoogle: false,
+              isRecurringPreview: true
+            });
+          }
+        }
+      });
+
+      if (scopeFilter !== "shared") {
+        state.gcalEvents.forEach((ev) => {
+          items.push({ ...ev, space_id: "google", isPrivateEvent: true });
+        });
+      }
+
+      return items.sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || "")));
+    }
+
+    function renderCalendarGrid(allDated) {
       const grid = document.getElementById("calendar-grid");
       const mode = document.getElementById("agenda-view-mode").value;
       const periodLabel = document.getElementById("cal-period-label");
       const today = todayISO();
       const cursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth(), state.calCursor.getDate());
-
       const daysNames = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
       let cells = [];
 
@@ -2029,7 +2499,6 @@
         const sunday = new Date(monday);
         sunday.setDate(monday.getDate() + 6);
         periodLabel.textContent = `Semaine du ${monday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} au ${sunday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
-
         for (let i = 0; i < 7; i++) {
           const d = new Date(monday);
           d.setDate(monday.getDate() + i);
@@ -2042,7 +2511,6 @@
         const firstDay = new Date(year, month, 1);
         const startOffset = (firstDay.getDay() + 6) % 7;
         const startDate = new Date(year, month, 1 - startOffset);
-
         for (let i = 0; i < 35; i++) {
           const d = new Date(startDate);
           d.setDate(startDate.getDate() + i);
@@ -2054,19 +2522,25 @@
       const cellsHtml = cells
         .map(({ date, otherMonth }) => {
           const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-          const dayItems = datedTasks.filter((t) => t.due_date === iso);
+          const dayItems = allDated.filter((t) => t.due_date === iso);
+          const busyMin = dayItems.filter((x) => !x.done).reduce((sum, x) => sum + (Number(x.durationMin) || 60), 0);
+          const freeTogether = !otherMonth && busyMin <= 120;
           const isToday = iso === today;
           const isSelected = iso === state.calSelectedDate;
+
           return `
             <button type="button" class="cal-cell ${otherMonth ? "other-month" : ""} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" data-cal-day="${iso}">
-              <span class="cal-day-num">${date.getDate()}</span>
+              <div class="cal-day-top">
+                <span class="cal-day-num">${date.getDate()}</span>
+                ${freeTogether ? `<span class="free-badge" title="Journée peu chargée : temps libre potentiel à deux">Libre</span>` : ""}
+              </div>
               <div class="cal-dots">
                 ${dayItems
                   .slice(0, 3)
-                  .map(
-                    (t) =>
-                      `<span class="cal-tag ${t.space_id === "space-shared" ? "shared" : ""}">${escapeHtml(t.title)}</span>`
-                  )
+                  .map((t) => {
+                    const cls = t.isGoogle ? "gcal" : t.space_id === "space-shared" ? "shared" : "";
+                    return `<span class="cal-tag ${cls}">${t.isGoogle ? "G " : ""}${escapeHtml(t.title)}</span>`;
+                  })
                   .join("")}
                 ${dayItems.length > 3 ? `<small style="color:var(--text-muted);font-size:0.68rem;">+${dayItems.length - 3}</small>` : ""}
               </div>
@@ -2088,17 +2562,10 @@
 
     function renderAgenda() {
       const box = document.getElementById("agenda-list");
-      const includeShared = document.getElementById("agenda-include-shared").checked;
       const today = todayISO();
       const weekLimit = addDaysISO(today, 7);
       const myPseudo = (state.member && state.member.display_name) || "Moi";
-
-      const dated = state.tasks
-        .filter((t) => {
-          const matchSpace = t.space_id === state.activeSpaceId || (includeShared && t.space_id === "space-shared");
-          return matchSpace && t.due_date;
-        })
-        .sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || "")));
+      const dated = getProjectedAgendaItems();
 
       renderCalendarGrid(dated);
 
@@ -2112,10 +2579,7 @@
         clearBtn.classList.add("hidden");
       }
 
-      const visibleDated = state.calSelectedDate
-        ? dated.filter((t) => t.due_date === state.calSelectedDate)
-        : dated;
-
+      const visibleDated = state.calSelectedDate ? dated.filter((t) => t.due_date === state.calSelectedDate) : dated;
       if (!visibleDated.length) {
         box.innerHTML = '<small style="color:var(--text-muted);">Aucun événement sur cette période.</small>';
         return;
@@ -2124,7 +2588,7 @@
       const groups = state.calSelectedDate
         ? [{ title: `📅 Journée du ${state.calSelectedDate}`, items: visibleDated }]
         : [
-            { title: "⚠️ En retard", items: visibleDated.filter((t) => !t.done && t.due_date < today) },
+            { title: "⚠️ En retard", items: visibleDated.filter((t) => !t.done && !t.isGoogle && t.due_date < today) },
             { title: "📌 Aujourd'hui", items: visibleDated.filter((t) => t.due_date === today) },
             { title: "🗓️ Cette semaine", items: visibleDated.filter((t) => t.due_date > today && t.due_date <= weekLimit) },
             { title: "🔭 Plus tard", items: visibleDated.filter((t) => t.due_date > weekLimit) }
@@ -2137,28 +2601,30 @@
             <h4>${g.title}</h4>
             ${g.items
               .map((t) => {
-                const room = state.rooms.find((r) => r.id === t.room_id);
-                const assignee = getTaskAssignee(t);
-                const isMine = assignee && assignee.toLowerCase() === myPseudo.toLowerCase();
+                const realId = t.sourceTaskId || t.id;
+                const isMine = t.assignee && t.assignee.toLowerCase() === myPseudo.toLowerCase();
                 return `
                   <div class="task-item ${t.done ? "done" : ""}">
                     <div class="task-top">
                       <label class="row" style="gap:8px;cursor:pointer;">
-                        <input type="checkbox" data-agenda-toggle="${t.id}" ${t.done ? "checked" : ""} />
+                        ${!t.isGoogle && !t.isRecurringPreview ? `<input type="checkbox" data-agenda-toggle="${realId}" ${t.done ? "checked" : ""} />` : "<span>•</span>"}
                         <strong>${escapeHtml(t.title)}</strong>
                       </label>
                       <div class="row" style="gap:6px;">
-                        <button type="button" data-agenda-claim="${t.id}" style="padding:4px 8px;font-size:0.78rem;">
-                          ${isMine ? "✓ Pris par moi" : "🙋 Je prends"}
-                        </button>
-                        <button type="button" data-agenda-plus1="${t.id}" style="padding:4px 8px;font-size:0.78rem;">+1 jour</button>
-                        <button type="button" data-agenda-edit="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>
+                        ${
+                          !t.isGoogle && !t.isRecurringPreview
+                            ? `<button type="button" data-agenda-claim="${realId}" style="padding:4px 8px;font-size:0.78rem;">${isMine ? "✓ Pris par moi" : "🙋 Je prends"}</button>
+                               <button type="button" data-agenda-plus1="${realId}" style="padding:4px 8px;font-size:0.78rem;">+1 jour</button>
+                               <button type="button" data-agenda-edit="${realId}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>`
+                            : ""
+                        }
                       </div>
                     </div>
                     <div class="meta">
-                      <span>🏛️ ${escapeHtml(getSpaceLabel(t.space_id))}${room ? " • " + escapeHtml(room.name) : ""}</span>
-                      <span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>
-                      ${assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(assignee)}</span>` : ""}
+                      <span>${t.isGoogle ? "📆 Google Calendar" : "🏛️ " + escapeHtml(getSpaceLabel(t.space_id))}</span>
+                      <span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")} (${t.durationMin || 60} min)</span>
+                      ${t.isRecurringPreview ? `<span>🔁 Récurrence</span>` : ""}
+                      ${t.assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(t.assignee)}</span>` : ""}
                     </div>
                   </div>`;
               })
@@ -2178,14 +2644,14 @@
         btn.addEventListener("click", async () => {
           const task = state.tasks.find((x) => x.id === btn.dataset.agendaClaim);
           if (!task) return;
-          const current = getTaskAssignee(task);
-          const next = current && current.toLowerCase() === myPseudo.toLowerCase() ? "" : myPseudo;
-          setTaskAssignee(task, next);
+          const meta = parseTaskMeta(task);
+          const nextAssignee = meta.assignee && meta.assignee.toLowerCase() === myPseudo.toLowerCase() ? "" : myPseudo;
+          writeTaskMeta(task, { ...meta, assignee: nextAssignee });
           task.updated_at = new Date().toISOString();
           saveCache();
           renderAll();
           await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
-          showToast(next ? `Attribué à ${next}` : "Attribution retirée");
+          showToast(nextAssignee ? `Attribué à ${nextAssignee}` : "Attribution retirée");
         });
       });
 
@@ -2207,11 +2673,13 @@
       });
     }
 
-    /* CARTE MENTALE 3D + RECHERCHE PAR MOT */
+    /* CARTE MENTALE 3D (PAN + ORBIT + RECHERCHE + PONTS + IMBRICATION D&D + NŒUDS ENRICHIS) */
     const mmCam = {
       yaw: 0.35,
       pitch: 0.18,
       zoom: 1,
+      panX: 0,
+      panY: 0,
       searchQuery: "",
       searchMatches: [],
       searchIndex: -1
@@ -2225,6 +2693,8 @@
       const fallbackZ = typeof node.z === "number" ? node.z : Math.sin(angle * 1.7) * 140;
       return {
         ...node,
+        icon: node.icon || "💡",
+        color: node.color || "#38bdf8",
         x3: typeof node.x3 === "number" ? node.x3 : fallbackX,
         y3: typeof node.y3 === "number" ? node.y3 : fallbackY,
         z3: typeof node.z3 === "number" ? node.z3 : fallbackZ
@@ -2247,8 +2717,8 @@
       const scale = fov / depth;
 
       return {
-        sx: width / 2 + x1 * scale,
-        sy: height / 2 + y2 * scale,
+        sx: width / 2 + mmCam.panX + x1 * scale,
+        sy: height / 2 + mmCam.panY + y2 * scale,
         z2,
         scale: Math.max(0.55, Math.min(1.45, scale))
       };
@@ -2264,7 +2734,6 @@
         if (!mmCam.searchMatches.length) mmCam.searchIndex = -1;
         else if (mmCam.searchIndex < 0 || mmCam.searchIndex >= mmCam.searchMatches.length) mmCam.searchIndex = 0;
       }
-
       const countEl = document.getElementById("mm-search-count");
       if (!q) countEl.textContent = "0 résultat";
       else if (!mmCam.searchMatches.length) countEl.textContent = "Aucun résultat";
@@ -2284,12 +2753,15 @@
       const y2 = node.y3 * cosP - z1 * sinP;
       const z2 = node.y3 * sinP + z1 * cosP;
 
-      mmCam.yaw -= Math.atan2(x1, 560 + z2) * 0.5;
-      mmCam.pitch += Math.atan2(y2, 560 + z2) * 0.5;
+      mmCam.yaw -= Math.atan2(x1, 560 + z2) * 0.45;
+      mmCam.pitch += Math.atan2(y2, 560 + z2) * 0.45;
+      mmCam.panX = -x1 * 0.25;
+      mmCam.panY = -y2 * 0.25;
     }
 
     function renderMindmaps() {
       const sel = document.getElementById("mindmap-select");
+      const pillsBar = document.getElementById("mm-maps-pills");
       const stage = document.getElementById("mindmap-stage");
       const svg = document.getElementById("mindmap-svg");
       const onlyRoom = document.getElementById("mm-only-room").checked;
@@ -2308,6 +2780,29 @@
         ? spaceMaps.map((m) => `<option value="${m.id}" ${m.id === state.activeMindmapId ? "selected" : ""}>${escapeHtml(m.title)}</option>`).join("")
         : '<option value="">Aucune carte</option>';
 
+      pillsBar.innerHTML = spaceMaps.length
+        ? spaceMaps
+            .map(
+              (m) => `
+              <button type="button" class="mm-map-pill ${m.id === state.activeMindmapId ? "active" : ""}" draggable="true" data-mm-pill="${m.id}" title="Cliquer pour ouvrir • Glisser sur un nœud 3D pour imbriquer">
+                🗺️ ${escapeHtml(m.title)}
+              </button>`
+            )
+            .join("")
+        : '<small style="color:var(--text-muted);">Crée une carte mentale 3D pour commencer.</small>';
+
+      pillsBar.querySelectorAll("[data-mm-pill]").forEach((pill) => {
+        const mapId = pill.dataset.mmPill;
+        pill.addEventListener("click", () => {
+          state.activeMindmapId = mapId;
+          state.selectedNodeId = null;
+          renderMindmaps();
+        });
+        pill.addEventListener("dragstart", (ev) => {
+          ev.dataTransfer.setData("text/plain", mapId);
+        });
+      });
+
       stage.querySelectorAll(".mm-node").forEach((n) => n.remove());
       svg.innerHTML = "";
 
@@ -2322,7 +2817,7 @@
       const edges = Array.isArray(current.edges) ? current.edges : [];
       const rect = stage.getBoundingClientRect();
       const w = rect.width || 600;
-      const h = rect.height || 440;
+      const h = rect.height || 450;
 
       updateSearchMatches(nodes);
       const matchedIds = new Set(mmCam.searchMatches.map((n) => n.id));
@@ -2340,7 +2835,8 @@
         line.setAttribute("y1", a.sy);
         line.setAttribute("x2", b.sx);
         line.setAttribute("y2", b.sy);
-        line.setAttribute("stroke", state.style.accent || "#38bdf8");
+        line.setAttribute("stroke", e.portalMapId ? "#10b981" : (state.style.accent || "#38bdf8"));
+        line.setAttribute("stroke-dasharray", e.portalMapId ? "5 4" : "");
         line.setAttribute("stroke-width", (1.6 * ((a.scale + b.scale) / 2)).toFixed(2));
         line.setAttribute("opacity", hasSearch && (!matchedIds.has(e.from) || !matchedIds.has(e.to)) ? "0.16" : "0.75");
         svg.appendChild(line);
@@ -2352,6 +2848,8 @@
         const p = projectedMap.get(node.id);
         const isMatch = matchedIds.has(node.id);
         const isDimmed = hasSearch && !isMatch;
+        const linkedTask = state.tasks.find((t) => t.title.toLowerCase() === String(node.label || "").toLowerCase());
+        const linkedBudget = state.budgetItems.find((b) => b.label.toLowerCase() === String(node.label || "").toLowerCase());
 
         const el = document.createElement("div");
         el.className =
@@ -2361,12 +2859,53 @@
           (isDimmed ? " dimmed" : "");
         el.style.left = p.sx + "px";
         el.style.top = p.sy + "px";
+        el.style.borderColor = node.color || "var(--accent)";
         el.style.transform = `translate(-50%, -50%) scale(${p.scale.toFixed(3)})`;
         el.style.zIndex = String(Math.round(10 + (p.z2 + 300) / 10) + (isMatch ? 30 : 0));
-        el.textContent = node.label;
+
+        const badges = [];
+        if (node.portalMapId) badges.push(`↗ Carte`);
+        if (linkedTask) badges.push(`📌 Tâche liée`);
+        if (linkedBudget) badges.push(`💶 Budget`);
+
+        el.innerHTML = `
+          <div><span>${escapeHtml(node.icon || "💡")}</span> <span>${escapeHtml(node.label)}</span></div>
+          ${badges.length ? `<div class="mm-node-badges">${badges.map((b) => `<span>${b}</span>`).join("")}</div>` : ""}`;
+
+        /* Imbrication d'une carte par glisser-déposer sur ce nœud */
+        el.addEventListener("dragover", (ev) => {
+          ev.preventDefault();
+          el.classList.add("drop-target");
+        });
+        el.addEventListener("dragleave", () => el.classList.remove("drop-target"));
+        el.addEventListener("drop", async (ev) => {
+          ev.preventDefault();
+          el.classList.remove("drop-target");
+          const droppedMapId = ev.dataTransfer.getData("text/plain");
+          const targetMap = state.mindmaps.find((m) => m.id === droppedMapId);
+          if (!targetMap || targetMap.id === current.id) return;
+
+          node.portalMapId = targetMap.id;
+          node.icon = "📂";
+          node.label = `${targetMap.title}`;
+          current.updated_at = new Date().toISOString();
+          saveCache();
+          renderMindmaps();
+          await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+          showToast(`Carte « ${targetMap.title} » imbriquée dans ce nœud`);
+        });
 
         el.addEventListener("pointerdown", (ev) => {
           ev.stopPropagation();
+
+          if (node.portalMapId && ev.detail === 2) {
+            state.activeMindmapId = node.portalMapId;
+            state.selectedNodeId = null;
+            renderMindmaps();
+            showToast("Ouverture de la carte imbriquée");
+            return;
+          }
+
           if (state.linkSourceNodeId && state.linkSourceNodeId !== node.id) {
             current.edges = [...edges, { from: state.linkSourceNodeId, to: node.id }];
             current.updated_at = new Date().toISOString();
@@ -2409,6 +2948,94 @@
       });
     }
 
+    /* BUDGET */
+    function renderBudget() {
+      const monthInput = document.getElementById("budget-month");
+      if (!monthInput.value) monthInput.value = todayISO().slice(0, 7);
+      const selectedMonth = monthInput.value;
+      const catFilter = document.getElementById("budget-cat-filter").value;
+
+      const spaceItems = state.budgetItems.filter((b) => b.space_id === state.activeSpaceId);
+      const monthItems = spaceItems.filter((b) => (b.date || "").startsWith(selectedMonth));
+
+      const totalIncome = monthItems.filter((b) => b.type === "income").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const totalExpense = monthItems.filter((b) => b.type === "expense").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const fixedCharges = monthItems.filter((b) => b.type === "expense" && b.recurring).reduce((s, b) => s + Number(b.amount || 0), 0);
+      const solde = totalIncome - totalExpense;
+      const realMargin = totalIncome - fixedCharges - (totalExpense - fixedCharges);
+
+      document.getElementById("budget-kpis").innerHTML = `
+        <div class="recap-stat-card">
+          <small style="color:var(--text-muted);">Entrées (${escapeHtml(selectedMonth)})</small>
+          <div class="recap-big-num amt-in">+${totalIncome.toFixed(2)} €</div>
+        </div>
+        <div class="recap-stat-card">
+          <small style="color:var(--text-muted);">Dépenses totales</small>
+          <div class="recap-big-num amt-out">-${totalExpense.toFixed(2)} €</div>
+        </div>
+        <div class="recap-stat-card">
+          <small style="color:var(--text-muted);">Charges fixes / abonnements</small>
+          <div class="recap-big-num">${fixedCharges.toFixed(2)} €</div>
+        </div>
+        <div class="recap-stat-card">
+          <small style="color:var(--text-muted);">Solde / Marge</small>
+          <div class="recap-big-num" style="color:${solde >= 0 ? "var(--ok)" : "#f87171"};">${realMargin.toFixed(2)} €</div>
+        </div>
+      `;
+
+      const fixedList = document.getElementById("budget-fixed-list");
+      const fixedItems = monthItems.filter((b) => b.recurring);
+      fixedList.innerHTML = fixedItems.length
+        ? fixedItems
+            .map(
+              (b) => `
+              <div class="budget-row">
+                <div>
+                  <strong>${escapeHtml(b.label)}</strong>
+                  <div class="meta"><span>${escapeHtml(b.category)}</span>${b.room ? `<span>• ${escapeHtml(b.room)}</span>` : ""}</div>
+                </div>
+                <strong class="amt-out">-${Number(b.amount).toFixed(2)} €</strong>
+              </div>`
+            )
+            .join("")
+        : '<small style="color:var(--text-muted);">Aucune charge récurrente cochée sur ce mois.</small>';
+
+      const filteredTx = monthItems.filter((b) => catFilter === "all" || b.category === catFilter);
+      const txList = document.getElementById("budget-tx-list");
+      txList.innerHTML = filteredTx.length
+        ? filteredTx
+            .map(
+              (b) => `
+              <div class="budget-row">
+                <div>
+                  <strong>${escapeHtml(b.label)}</strong>
+                  <div class="meta">
+                    <span>${escapeHtml(b.date)}</span>
+                    <span>• ${escapeHtml(b.category)}</span>
+                    ${b.room ? `<span>• 🏛️ ${escapeHtml(b.room)}</span>` : ""}
+                  </div>
+                </div>
+                <div class="row" style="gap:6px;">
+                  <span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span>
+                  <button type="button" class="danger" data-del-budget="${b.id}" style="padding:3px 7px;font-size:0.76rem;">×</button>
+                </div>
+              </div>`
+            )
+            .join("")
+        : '<small style="color:var(--text-muted);">Aucun mouvement enregistré pour ce filtre.</small>';
+
+      txList.querySelectorAll("[data-del-budget]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.budgetItems = state.budgetItems.filter((x) => x.id !== btn.dataset.delBudget);
+          saveCache();
+          renderBudget();
+          renderRecapBanner();
+          runAutoBackupIfNeeded(true);
+          showToast("Ligne supprimée");
+        });
+      });
+    }
+
     function renderChat() {
       const box = document.getElementById("chat-box");
       const msgs = state.messages.filter((m) => m.space_id === state.activeSpaceId);
@@ -2430,7 +3057,27 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    function renderActivityLog() {
+      const box = document.getElementById("activity-log");
+      if (!state.activityLog.length) {
+        box.innerHTML = '<small style="color:var(--text-muted);">Aucune activité récente enregistrée.</small>';
+        return;
+      }
+      box.innerHTML = state.activityLog
+        .map(
+          (a) => `
+          <div class="budget-row">
+            <div>
+              <strong>${escapeHtml(a.actor)}</strong> : ${escapeHtml(a.text)}
+              <div class="meta"><span>${new Date(a.ts).toLocaleString("fr-FR")}</span></div>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
     function renderAll() {
+      applyComfortModes();
       renderSpaces();
       renderRecapBanner();
       renderPalaceTree();
@@ -2438,12 +3085,13 @@
       renderTasks();
       renderAgenda();
       renderMindmaps();
+      renderBudget();
       renderChat();
+      renderActivityLog();
       renderBackupInfo();
       updateNetworkUI();
     }
 
-    /* RECHERCHE GLOBALE */
     function runGlobalSearch(query) {
       const box = document.getElementById("global-search-results");
       const q = query.trim().toLowerCase();
@@ -2456,42 +3104,24 @@
       const hits = [];
       state.rooms.forEach((r) => {
         if (String(r.name || "").toLowerCase().includes(q)) {
-          hits.push({
-            type: "room",
-            id: r.id,
-            spaceId: r.space_id,
-            title: `${r.icon || "🏛️"} Pièce : ${r.name}`,
-            sub: getSpaceLabel(r.space_id)
-          });
+          hits.push({ type: "room", id: r.id, spaceId: r.space_id, title: `${r.icon || "🏛️"} Pièce : ${r.name}`, sub: getSpaceLabel(r.space_id) });
         }
       });
-
       state.tasks.forEach((t) => {
         const hay = `${t.title} ${t.locus || ""} ${t.note || ""}`.toLowerCase();
         if (hay.includes(q)) {
-          hits.push({
-            type: "task",
-            id: t.id,
-            spaceId: t.space_id,
-            roomId: t.room_id,
-            title: `${t.done ? "✅" : "📌"} ${t.title}`,
-            sub: `${getSpaceLabel(t.space_id)}${t.locus ? " • 📍 " + t.locus : ""}`
-          });
+          hits.push({ type: "task", id: t.id, spaceId: t.space_id, roomId: t.room_id, title: `${t.done ? "✅" : "📌"} ${t.title}`, sub: `${getSpaceLabel(t.space_id)}${t.locus ? " • 📍 " + t.locus : ""}` });
         }
       });
-
+      state.budgetItems.forEach((b) => {
+        if (`${b.label} ${b.category}`.toLowerCase().includes(q)) {
+          hits.push({ type: "budget", spaceId: b.space_id, title: `💶 ${b.label} (${Number(b.amount).toFixed(2)} €)`, sub: `${b.category} • ${b.date}` });
+        }
+      });
       state.mindmaps.forEach((m) => {
         (Array.isArray(m.nodes) ? m.nodes : []).forEach((n) => {
           if (String(n.label || "").toLowerCase().includes(q)) {
-            hits.push({
-              type: "node3d",
-              mapId: m.id,
-              nodeId: n.id,
-              spaceId: m.space_id,
-              label: n.label,
-              title: `🧠 Nœud 3D : ${n.label}`,
-              sub: `${m.title} (${getSpaceLabel(m.space_id)})`
-            });
+            hits.push({ type: "node3d", mapId: m.id, nodeId: n.id, spaceId: m.space_id, label: n.label, title: `🧠 Nœud 3D : ${n.label}`, sub: `${m.title} (${getSpaceLabel(m.space_id)})` });
           }
         });
       });
@@ -2535,6 +3165,9 @@
             switchTab("palais");
             renderAll();
             openQuickEditModal(h.id);
+          } else if (h.type === "budget") {
+            switchTab("budget");
+            renderAll();
           } else if (h.type === "node3d") {
             state.activeMindmapId = h.mapId;
             mmCam.searchQuery = h.label;
@@ -2572,6 +3205,7 @@
         errBox.textContent = "";
         await flushQueue();
         await fetchAllData();
+        fetchGoogleCalendarEvents();
         setupRealtime();
         runAutoBackupIfNeeded(false);
       } catch (err) {
@@ -2612,7 +3246,20 @@
     document.getElementById("btn-sync-now").addEventListener("click", async () => {
       await flushQueue();
       await fetchAllData();
+      await fetchGoogleCalendarEvents();
       showToast("Synchronisation terminée");
+    });
+
+    document.getElementById("btn-zen-mode").addEventListener("click", () => {
+      state.zenMode = !state.zenMode;
+      renderAll();
+      showToast(state.zenMode ? "Mode Zen activé" : "Mode Zen désactivé");
+    });
+
+    document.getElementById("btn-privacy-lock").addEventListener("click", () => {
+      state.privacyLocked = !state.privacyLocked;
+      renderAll();
+      showToast(state.privacyLocked ? "Espaces privés masqués" : "Espaces privés visibles");
     });
 
     document.getElementById("global-search-input").addEventListener("input", (e) => runGlobalSearch(e.target.value));
@@ -2629,11 +3276,12 @@
 
     document.getElementById("btn-replay-recap").addEventListener("click", () => {
       state.recapCollapsed = false;
+      state.zenMode = false;
       const banner = document.getElementById("recap-banner");
       banner.style.animation = "none";
       banner.offsetHeight;
       banner.style.animation = "";
-      renderRecapBanner();
+      renderAll();
     });
 
     document.getElementById("btn-toggle-tree").addEventListener("click", (e) => {
@@ -2672,6 +3320,16 @@
       showToast("Pseudo enregistré");
     });
 
+    document.getElementById("gcal-ics-url").value = localStorage.getItem(STORAGE_KEYS.gcalUrl) || "";
+    document.getElementById("btn-save-gcal").addEventListener("click", async () => {
+      const val = document.getElementById("gcal-ics-url").value.trim();
+      localStorage.setItem(STORAGE_KEYS.gcalUrl, val);
+      await fetchGoogleCalendarEvents();
+      showToast("Lien Google Calendar enregistré");
+    });
+
+    document.getElementById("btn-refresh-gcal").addEventListener("click", fetchGoogleCalendarEvents);
+
     document.querySelectorAll(".space-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeSpaceId = btn.dataset.space;
@@ -2701,6 +3359,7 @@
       state.activeRoomId = room.id;
       localStorage.setItem(STORAGE_KEYS.room, room.id);
       document.getElementById("room-name").value = "";
+      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle pièce créée : ${icon} ${name}`, "space-shared");
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_rooms", payload: room });
@@ -2717,6 +3376,7 @@
         ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: false }))
         : [];
       const repeatVal = document.getElementById("task-repeat").value;
+      const durationMin = Number(document.getElementById("task-duration").value || 60);
 
       const task = sanitizeTaskPayload({
         id: crypto.randomUUID(),
@@ -2728,15 +3388,22 @@
         repeat_mode: repeatVal,
         due_date: document.getElementById("task-date").value || null,
         due_time: document.getElementById("task-time").value || null,
-        note: document.getElementById("task-note").value.trim(),
+        note: "",
         subtasks,
         done: false,
         created_by: state.user.id,
         updated_at: new Date().toISOString()
       });
+      writeTaskMeta(task, {
+        assignee: "",
+        durationMin,
+        isPrivateEvent: false,
+        cleanNote: document.getElementById("task-note").value.trim()
+      });
 
       state.tasks.unshift(task);
       document.getElementById("task-form").reset();
+      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle tâche ajoutée : « ${title} »`, "space-shared");
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
@@ -2756,12 +3423,12 @@
       const newTitle = document.getElementById("qm-title").value.trim();
       if (!newTitle) return showToast("Le titre est obligatoire");
 
+      const prevMeta = parseTaskMeta(task);
       const prevMap = new Map((Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => [s.text, !!s.done]));
       const rawSubs = document.getElementById("qm-subtasks").value.trim();
       const newSubs = rawSubs
         ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: prevMap.get(text) || false }))
         : [];
-      const assignee = getTaskAssignee(task);
 
       task.title = newTitle;
       task.locus = document.getElementById("qm-locus").value.trim();
@@ -2769,9 +3436,13 @@
       task.repeat_mode = document.getElementById("qm-repeat").value;
       task.due_date = document.getElementById("qm-date").value || null;
       task.due_time = document.getElementById("qm-time").value || null;
-      task.note = document.getElementById("qm-note").value.trim();
-      if (assignee) setTaskAssignee(task, assignee);
       task.subtasks = newSubs;
+      writeTaskMeta(task, {
+        assignee: prevMeta.assignee,
+        durationMin: Number(document.getElementById("qm-duration").value || 60),
+        isPrivateEvent: prevMeta.isPrivateEvent,
+        cleanNote: document.getElementById("qm-note").value.trim()
+      });
       task.updated_at = new Date().toISOString();
 
       closeQuickEditModal();
@@ -2779,6 +3450,28 @@
       renderAll();
       await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
       showToast("Tâche mise à jour");
+    });
+
+    document.getElementById("btn-qm-to-budget").addEventListener("click", () => {
+      const task = state.tasks.find((x) => x.id === state.modalTaskId);
+      if (!task) return;
+      const room = state.rooms.find((r) => r.id === task.room_id);
+      state.budgetItems.unshift({
+        id: crypto.randomUUID(),
+        space_id: task.space_id,
+        type: "expense",
+        amount: 0,
+        label: task.title,
+        category: "Logement / Travaux",
+        room: room ? room.name : "",
+        date: task.due_date || todayISO(),
+        recurring: false
+      });
+      closeQuickEditModal();
+      saveCache();
+      switchTab("budget");
+      renderAll();
+      showToast("Tâche envoyée dans Budget (ajuste le montant)");
     });
 
     document.getElementById("btn-qm-delete").addEventListener("click", async () => {
@@ -2793,7 +3486,8 @@
     });
 
     document.getElementById("filter-status").addEventListener("change", renderTasks);
-    document.getElementById("agenda-include-shared").addEventListener("change", renderAgenda);
+    document.getElementById("task-view-mode").addEventListener("change", renderTasks);
+    document.getElementById("agenda-scope-filter").addEventListener("change", renderAgenda);
     document.getElementById("agenda-view-mode").addEventListener("change", renderAgenda);
     document.getElementById("mm-only-room").addEventListener("change", renderMindmaps);
 
@@ -2827,7 +3521,9 @@
       const title = document.getElementById("qe-title").value.trim();
       const date = document.getElementById("qe-date").value;
       const time = document.getElementById("qe-time").value || null;
-      const targetSpace = document.getElementById("qe-space").value === "active" ? state.activeSpaceId : "space-shared";
+      const durationMin = Number(document.getElementById("qe-duration").value || 60);
+      const isPrivateEvent = document.getElementById("qe-visibility").value === "private";
+      const targetSpace = isPrivateEvent ? state.activeSpaceId : "space-shared";
       if (!title || !date) return;
 
       let room = state.rooms.find((r) => r.space_id === targetSpace && r.name.toLowerCase() === "agenda") ||
@@ -2861,13 +3557,15 @@
         created_by: state.user.id,
         updated_at: new Date().toISOString()
       });
+      writeTaskMeta(task, { assignee: "", durationMin, isPrivateEvent, cleanNote: "" });
 
       state.tasks.unshift(task);
       document.getElementById("qe-title").value = "";
+      if (!isPrivateEvent) logActivity(`Événement ajouté à l'agenda commun : « ${title} » (${date})`, "space-shared");
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      showToast("Événement ajouté à l'agenda");
+      showToast("Événement ajouté");
     });
 
     document.getElementById("btn-enable-notif").addEventListener("click", async () => {
@@ -2876,9 +3574,7 @@
       if (perm === "granted") {
         const dueToday = state.tasks.filter((t) => !t.done && t.due_date === todayISO());
         new Notification("Palais Mental", {
-          body: dueToday.length
-            ? `${dueToday.length} tâche(s) prévue(s) aujourd'hui.`
-            : "Rappels activés pour tes événements du jour."
+          body: dueToday.length ? `${dueToday.length} tâche(s) prévue(s) aujourd'hui.` : "Rappels activés pour tes événements du jour."
         });
       } else {
         showToast("Permission de notification refusée");
@@ -2886,10 +3582,7 @@
     });
 
     document.getElementById("btn-export-ics").addEventListener("click", () => {
-      const includeShared = document.getElementById("agenda-include-shared").checked;
-      const dated = state.tasks.filter(
-        (t) => (t.space_id === state.activeSpaceId || (includeShared && t.space_id === "space-shared")) && t.due_date
-      );
+      const dated = state.tasks.filter((t) => t.due_date && !parseTaskMeta(t).isPrivateEvent);
       if (!dated.length) return showToast("Aucune tâche datée à exporter");
       const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palais Mental//FR"];
       dated.forEach((t) => {
@@ -2914,13 +3607,22 @@
     /* Événements Carte Mentale 3D */
     document.getElementById("mindmap-stage").addEventListener("pointerdown", (ev) => {
       if (ev.target.closest(".mm-node")) return;
+      const mode = document.getElementById("mm-drag-mode").value;
+      const forceOrbit = ev.shiftKey || mode === "orbit";
       let lx = ev.clientX;
       let ly = ev.clientY;
       const onMove = (mv) => {
-        mmCam.yaw += (mv.clientX - lx) * 0.008;
-        mmCam.pitch = Math.max(-1.1, Math.min(1.1, mmCam.pitch + (mv.clientY - ly) * 0.008));
+        const dx = mv.clientX - lx;
+        const dy = mv.clientY - ly;
         lx = mv.clientX;
         ly = mv.clientY;
+        if (forceOrbit) {
+          mmCam.yaw += dx * 0.008;
+          mmCam.pitch = Math.max(-1.1, Math.min(1.1, mmCam.pitch + dy * 0.008));
+        } else {
+          mmCam.panX += dx;
+          mmCam.panY += dy;
+        }
         renderMindmaps();
       };
       const onUp = () => {
@@ -2955,6 +3657,8 @@
       mmCam.yaw = 0.35;
       mmCam.pitch = 0.18;
       mmCam.zoom = 1;
+      mmCam.panX = 0;
+      mmCam.panY = 0;
       renderMindmaps();
     });
 
@@ -2989,14 +3693,14 @@
     });
 
     document.getElementById("btn-new-mindmap").addEventListener("click", async () => {
-      const title = prompt("Nom de la carte mentale 3D :");
+      const title = prompt("Nom de la nouvelle carte mentale 3D :");
       if (!title || !title.trim()) return;
       const map = {
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
         room_id: state.activeRoomId || null,
         title: title.trim(),
-        nodes: [{ id: crypto.randomUUID(), label: title.trim(), x: 50, y: 50, x3: 0, y3: 0, z3: 0 }],
+        nodes: [{ id: crypto.randomUUID(), label: title.trim(), icon: "🧠", color: "#38bdf8", x: 50, y: 50, x3: 0, y3: 0, z3: 0 }],
         edges: [],
         updated_at: new Date().toISOString()
       };
@@ -3007,11 +3711,43 @@
       await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: map });
     });
 
+    document.getElementById("btn-dup-mindmap").addEventListener("click", async () => {
+      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!current) return showToast("Aucune carte active à cloner");
+      const idMap = new Map();
+      const clonedNodes = (current.nodes || []).map((n) => {
+        const nid = crypto.randomUUID();
+        idMap.set(n.id, nid);
+        return { ...n, id: nid };
+      });
+      const clonedEdges = (current.edges || [])
+        .map((e) => ({ ...e, from: idMap.get(e.from), to: idMap.get(e.to) }))
+        .filter((e) => e.from && e.to);
+
+      const copy = {
+        id: crypto.randomUUID(),
+        space_id: current.space_id,
+        room_id: current.room_id,
+        title: `${current.title} (copie)`,
+        nodes: clonedNodes,
+        edges: clonedEdges,
+        updated_at: new Date().toISOString()
+      };
+      state.mindmaps.push(copy);
+      state.activeMindmapId = copy.id;
+      saveCache();
+      renderMindmaps();
+      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: copy });
+      showToast("Carte mentale clonée");
+    });
+
     document.getElementById("btn-add-mm-node").addEventListener("click", async () => {
       const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
       const input = document.getElementById("mm-node-label");
       const label = input.value.trim();
       if (!current || !label) return;
+      const icon = document.getElementById("mm-node-icon").value.trim() || "💡";
+      const color = document.getElementById("mm-node-color").value || "#38bdf8";
       const x3 = (Math.random() - 0.5) * 280;
       const y3 = (Math.random() - 0.5) * 180;
       const z3 = (Math.random() - 0.5) * 240;
@@ -3020,6 +3756,8 @@
         {
           id: crypto.randomUUID(),
           label,
+          icon,
+          color,
           x3,
           y3,
           z3,
@@ -3040,6 +3778,84 @@
       showToast("Clique sur le second nœud à relier");
     });
 
+    document.getElementById("btn-bridge-mm-map").addEventListener("click", async () => {
+      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      const otherMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId && m.id !== (current && current.id));
+      if (!current) return;
+      if (!otherMaps.length) return showToast("Crée une autre carte dans cet espace pour créer un pont");
+      const target = otherMaps[0];
+      current.nodes = [
+        ...(current.nodes || []),
+        {
+          id: crypto.randomUUID(),
+          label: `↗ ${target.title}`,
+          icon: "🔗",
+          color: "#10b981",
+          portalMapId: target.id,
+          x3: 90,
+          y3: -40,
+          z3: 60,
+          x: 65,
+          y: 40
+        }
+      ];
+      current.updated_at = new Date().toISOString();
+      saveCache();
+      renderMindmaps();
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+      showToast(`Passerelle vers « ${target.title} » ajoutée (double-clic pour ouvrir)`);
+    });
+
+    document.getElementById("btn-node-to-task").addEventListener("click", async () => {
+      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      const node = current && (current.nodes || []).find((n) => n.id === state.selectedNodeId);
+      if (!node) return showToast("Sélectionne d'abord un nœud");
+      if (!state.activeRoomId) return showToast("Sélectionne ou crée une pièce d'abord");
+
+      const task = sanitizeTaskPayload({
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        room_id: state.activeRoomId,
+        title: node.label,
+        locus: `Carte ${current.title}`,
+        priority: "normal",
+        repeat_mode: "none",
+        due_date: todayISO(),
+        due_time: null,
+        note: "",
+        subtasks: [],
+        done: false,
+        created_by: state.user.id,
+        updated_at: new Date().toISOString()
+      });
+      state.tasks.unshift(task);
+      saveCache();
+      renderAll();
+      await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
+      showToast("Nœud converti en tâche ancrée");
+    });
+
+    document.getElementById("btn-node-to-budget").addEventListener("click", () => {
+      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      const node = current && (current.nodes || []).find((n) => n.id === state.selectedNodeId);
+      if (!node) return showToast("Sélectionne d'abord un nœud");
+      state.budgetItems.unshift({
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        type: "expense",
+        amount: 0,
+        label: node.label,
+        category: "Logement / Travaux",
+        room: "",
+        date: todayISO(),
+        recurring: false
+      });
+      saveCache();
+      switchTab("budget");
+      renderAll();
+      showToast("Nœud envoyé vers Budget");
+    });
+
     document.getElementById("btn-del-mm-node").addEventListener("click", async () => {
       const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
       if (!current || !state.selectedNodeId) return;
@@ -3050,6 +3866,79 @@
       saveCache();
       renderMindmaps();
       await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+    });
+
+    /* Événements Budget */
+    document.getElementById("bf-date").value = todayISO();
+    document.getElementById("budget-month").value = todayISO().slice(0, 7);
+    document.getElementById("budget-month").addEventListener("change", renderBudget);
+    document.getElementById("budget-cat-filter").addEventListener("change", renderBudget);
+
+    document.getElementById("budget-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("bf-type").value;
+      const amount = Number(document.getElementById("bf-amount").value || 0);
+      const label = document.getElementById("bf-label").value.trim();
+      const category = document.getElementById("bf-category").value;
+      const room = document.getElementById("bf-room").value;
+      const date = document.getElementById("bf-date").value || todayISO();
+      const recurring = document.getElementById("bf-recurring").checked;
+      if (!label || amount <= 0) return;
+
+      state.budgetItems.unshift({
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        type,
+        amount,
+        label,
+        category,
+        room,
+        date,
+        recurring
+      });
+      document.getElementById("bf-amount").value = "";
+      document.getElementById("bf-label").value = "";
+      document.getElementById("bf-recurring").checked = false;
+
+      if (state.activeSpaceId === "space-shared") {
+        logActivity(`${type === "income" ? "Entrée" : "Dépense"} de ${amount.toFixed(2)} € : ${label} (${category})`, "space-shared");
+      }
+      saveCache();
+      renderBudget();
+      renderRecapBanner();
+      runAutoBackupIfNeeded(true);
+      showToast("Ligne ajoutée au budget");
+    });
+
+    document.getElementById("btn-export-budget-csv").addEventListener("click", () => {
+      const rows = [["Date", "Type", "Catégorie", "Pièce", "Libellé", "Montant", "Récurrent"]];
+      state.budgetItems
+        .filter((b) => b.space_id === state.activeSpaceId)
+        .forEach((b) => {
+          rows.push([
+            b.date,
+            b.type,
+            b.category,
+            b.room || "",
+            `"${String(b.label || "").replace(/"/g, '""')}"`,
+            b.type === "income" ? Number(b.amount) : -Number(b.amount),
+            b.recurring ? "oui" : "non"
+          ]);
+        });
+      const blob = new Blob([rows.map((r) => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `budget-${state.activeSpaceId}-${todayISO()}.csv`;
+      a.click();
+    });
+
+    document.getElementById("btn-export-budget-json").addEventListener("click", () => {
+      const data = state.budgetItems.filter((b) => b.space_id === state.activeSpaceId);
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `budget-${state.activeSpaceId}-${todayISO()}.json`;
+      a.click();
     });
 
     document.getElementById("chat-form").addEventListener("submit", async (e) => {
@@ -3073,6 +3962,12 @@
       await enqueueOp({ action: "insert", table: "palace_messages", payload: msg });
     });
 
+    document.getElementById("btn-clear-activity").addEventListener("click", () => {
+      state.activityLog = [];
+      saveCache();
+      renderActivityLog();
+    });
+
     document.getElementById("btn-save-style").addEventListener("click", () => {
       state.style = {
         accent: document.getElementById("style-accent").value,
@@ -3080,12 +3975,13 @@
         font: document.getElementById("style-font").value,
         card: document.getElementById("style-card").value,
         radius: document.getElementById("style-radius").value,
-        density: document.getElementById("style-density").value
+        density: document.getElementById("style-density").value,
+        recapBudget: document.getElementById("style-recap-budget").value
       };
       localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
       applyStyle();
-      renderMindmaps();
-      showToast("Esthétique V2 enregistrée");
+      renderAll();
+      showToast("Esthétique V3 enregistrée");
     });
 
     document.getElementById("auto-backup-enabled").addEventListener("change", (e) => {
@@ -3097,7 +3993,7 @@
       const blob = new Blob([JSON.stringify(buildBackupObject(), null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "palais-mental-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = "palais-mental-v3-" + new Date().toISOString().slice(0, 10) + ".json";
       a.click();
     });
 
@@ -3110,19 +4006,29 @@
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
+        if (parsed.style) {
+          state.style = { ...state.style, ...parsed.style };
+          localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
+          applyStyle();
+        }
+        if (parsed.gcalUrl) {
+          localStorage.setItem(STORAGE_KEYS.gcalUrl, parsed.gcalUrl);
+          document.getElementById("gcal-ics-url").value = parsed.gcalUrl;
+        }
         if (Array.isArray(parsed.rooms)) state.rooms = parsed.rooms;
         if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks.map(sanitizeTaskPayload);
         if (Array.isArray(parsed.mindmaps)) state.mindmaps = parsed.mindmaps;
         if (Array.isArray(parsed.messages)) state.messages = parsed.messages;
+        if (Array.isArray(parsed.budgetItems)) state.budgetItems = parsed.budgetItems;
+        if (Array.isArray(parsed.activityLog)) state.activityLog = parsed.activityLog;
         saveCache();
         renderAll();
-        showToast("Sauvegarde importée localement");
+        showToast("Sauvegarde V3 importée");
       } catch (_) {
         showToast("Fichier JSON invalide");
       }
     });
 
-    /* Raccourcis clavier : N pour nouvelle tâche, Échap pour fermer modale */
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeQuickEditModal();
