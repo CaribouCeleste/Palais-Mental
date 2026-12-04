@@ -100,6 +100,7 @@
 
     body {
       margin: 0;
+      padding-bottom: env(safe-area-inset-bottom);
       font-family: var(--font-main);
       background: radial-gradient(circle at top right, var(--accent-soft), transparent 48%), var(--bg-base);
       color: var(--text);
@@ -125,8 +126,14 @@
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.72);
       padding: 10px 12px;
-      min-height: 42px;
+      min-height: 44px;
       max-width: 100%;
+    }
+
+    @supports (-webkit-touch-callout: none) {
+      button, input, select, textarea {
+        font-size: 16px;
+      }
     }
 
     button {
@@ -198,7 +205,7 @@
     .app-shell {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 14px 14px 96px;
+      padding: 14px 14px calc(112px + env(safe-area-inset-bottom));
       display: grid;
       gap: 14px;
       width: 100%;
@@ -412,10 +419,9 @@
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
     .col { display: grid; gap: 10px; min-width: 0; }
 
-    /* MODE MOBILE : LISIBILITÉ & NAVIGATION BASSE */
     body[data-ui-mode="mobile"] .app-shell {
       max-width: 600px;
-      padding: 10px 10px 104px;
+      padding: 10px 10px calc(112px + env(safe-area-inset-bottom));
       gap: 10px;
     }
 
@@ -423,30 +429,33 @@
       grid-template-columns: 1fr;
     }
 
-    body[data-ui-mode="mobile"] .nav-tabs {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 500;
-      background: color-mix(in srgb, var(--bg-surface) 96%, black);
-      border-top: 1px solid var(--border);
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-      margin: 0;
-      backdrop-filter: blur(12px);
-    }
-
-    body[data-ui-mode="mobile"] .nav-tab {
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
-
+    body[data-ui-mode="mobile"] .nav-tabs,
     @media (max-width: 720px) {
-      .app-shell { padding: 10px 10px 92px; gap: 10px; }
+      .nav-tabs {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 500;
+        background: color-mix(in srgb, var(--bg-surface) 96%, black);
+        border-top: 1px solid var(--border);
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+        margin: 0;
+        gap: 6px;
+      }
+
+      .nav-tab {
+        padding: 10px 12px;
+        font-size: 0.84rem;
+      }
+
+      .app-shell { padding: 10px 10px calc(112px + env(safe-area-inset-bottom)); gap: 10px; }
       .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 12px; }
+      .task-top, .budget-row { flex-direction: column; align-items: stretch; }
       header.topbar { padding: 10px 12px; }
       .global-search-wrap { max-width: 100%; width: 100%; flex-basis: 100%; }
-      .mindmap-stage { height: 360px; }
+      .mindmap-stage { height: 340px; }
       .cal-cell { min-height: 62px; padding: 4px; }
       .cal-tag { font-size: 0.62rem; }
       .recap-slides { grid-template-columns: 1fr; }
@@ -967,7 +976,7 @@
 
     .toast {
       position: fixed;
-      bottom: 72px;
+      bottom: calc(76px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-card);
@@ -1250,7 +1259,7 @@
         <div class="row">
           <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:145px;" />
           <input id="mm-node-icon" type="text" value="💡" maxlength="4" style="width:50px;text-align:center;" title="Icône du nœud" />
-          <input id="mm-node-color" type="color" value="#38bdf8" style="width:44px;height:42px;padding:2px;" title="Couleur du nœud" />
+          <input id="mm-node-color" type="color" value="#38bdf8" style="width:44px;height:44px;padding:2px;" title="Couleur du nœud" />
           <button type="button" id="btn-add-mm-node" class="primary">+ Nœud 3D</button>
         </div>
       </div>
@@ -1545,7 +1554,7 @@
         </label>
         <label class="col" style="gap:4px;">
           Couleur d'accentuation
-          <input id="style-accent" type="color" value="#38bdf8" style="height:42px;width:100px;padding:3px;" />
+          <input id="style-accent" type="color" value="#38bdf8" style="height:44px;width:100px;padding:3px;" />
         </label>
         <label class="col" style="gap:4px;">
           Ambiance / Thème
@@ -1603,7 +1612,7 @@
     </section>
 
     <section id="tab-data" class="card col hidden" style="max-width:740px;">
-      <strong>🔒 Protection des données, sauvegarde & installation Android</strong>
+      <strong>🔒 Protection des données, sauvegarde & installation mobile</strong>
       <div class="row">
         <label class="row" style="gap:6px;">
           <input id="auto-backup-enabled" type="checkbox" checked />
@@ -1616,7 +1625,7 @@
       <div class="row">
         <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON</button>
         <button type="button" id="btn-import-trigger">Importer un JSON</button>
-        <button type="button" id="btn-install-pwa">📲 Installer sur Android / Écran d'accueil</button>
+        <button type="button" id="btn-install-pwa">📲 Installer l'application</button>
         <button type="button" id="btn-wipe-local" class="danger">🗑️ Effacer toutes mes données locales</button>
         <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
       </div>
@@ -2219,7 +2228,7 @@
       if (!tkRes.error && tkRes.data) state.tasks = tkRes.data.map(sanitizeTaskPayload);
       if (!mmRes.error && mmRes.data) state.mindmaps = mmRes.data;
       if (!msgRes.error && msgRes.data) {
-        state.messages = msgRes.data.map((m) => ({ ...m, author_id: m.author_id || m.sender_id }));
+        state.messages = msgRes.data.map((m) => ({ ...m, author_id: m.author_id || m.sender_id, sender_id: m.sender_id || m.author_id }));
       }
 
       state.lastFetchAt = Date.now();
@@ -2499,8 +2508,8 @@
       document.getElementById("qm-date").value = task.due_date || "";
       document.getElementById("qm-time").value = task.due_time || "";
       document.getElementById("qm-duration").value = String(meta.durationMin || 60);
-      document.getElementById("qm-subtasks").value = (Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => s.text).join("; ");
-      document.getElementById("qm-note").value = meta.cleanNote;
+      document.getElementById("qm-subtasks").value = Array.isArray(task.subtasks) ? task.subtasks.map((s) => s.text).join(" ; ") : "";
+      document.getElementById("qm-note").value = meta.cleanNote || "";
       document.getElementById("quick-edit-modal").classList.remove("hidden");
     }
 
@@ -2514,266 +2523,229 @@
       const showDone = document.getElementById("tree-show-done").checked;
       const spaceRooms = state.rooms.filter((r) => r.space_id === state.activeSpaceId);
 
-      if (!spaceRooms.length) {
-        container.innerHTML = `
-          <div class="tree-root">🏛️ ${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div>
-          <small style="color:var(--text-muted);">Ajoute une pièce pour voir l'arbre.</small>`;
-        return;
-      }
+      const branchesHtml = spaceRooms.map((room) => {
+        const roomTasks = state.tasks.filter((t) => {
+          if (t.space_id !== state.activeSpaceId || t.room_id !== room.id) return false;
+          if (!showDone && t.done) return false;
+          return true;
+        });
 
-      const branchesHtml = spaceRooms
-        .map((room) => {
-          let rTasks = state.tasks.filter((t) => t.space_id === state.activeSpaceId && t.room_id === room.id);
-          if (!showDone) rTasks = rTasks.filter((t) => !t.done);
-
-          const tasksHtml = rTasks.length
-            ? `<div class="tree-tasks-col">
-                ${rTasks
-                  .map((t) => {
-                    const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
-                    return `
-                      <div class="tree-task-branch">
-                        <div class="tree-task-node ${t.done ? "done" : ""} ${t.priority === "high" ? "high" : ""}" data-tree-edit="${t.id}">
-                          <span data-tree-check="${t.id}" style="padding:0 3px;">${t.done ? "✅" : "○"}</span>
-                          <span>${escapeHtml(t.title)}</span>
-                        </div>
-                        ${subs.length ? `<div class="tree-subtasks">${subs.map((s) => `<div>${s.done ? "✓" : "•"} ${escapeHtml(s.text)}</div>`).join("")}</div>` : ""}
-                      </div>`;
-                  })
-                  .join("")}
-              </div>`
-            : `<small style="color:var(--text-muted);align-self:center;">Aucune tâche ouverte</small>`;
-
+        const tasksHtml = roomTasks.map((t) => {
+          const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
+          const subsHtml = subs.length
+            ? `<div class="tree-subtasks">${subs.map((s) => `<span>${s.done ? "☑" : "☐"} ${escapeHtml(s.text)}</span>`).join("")}</div>`
+            : "";
           return `
-            <div class="tree-room-row">
-              <button type="button" class="tree-room-node ${room.id === state.activeRoomId ? "active" : ""}" data-tree-room="${room.id}">
-                <span>${escapeHtml(room.icon || "🏛️")}</span>
-                <span>${escapeHtml(room.name)}</span>
-              </button>
-              ${tasksHtml}
+            <div class="tree-task-branch">
+              <div class="tree-task-node ${t.priority || "normal"} ${t.done ? "done" : ""}" data-tree-task="${t.id}">
+                <span>${t.done ? "✅" : "◻️"}</span>
+                <span>${escapeHtml(t.title)}</span>
+              </div>
+              ${subsHtml}
             </div>`;
-        })
-        .join("");
+        }).join("");
 
-      container.innerHTML = `<div class="tree-root">🏛️ ${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div><div class="tree-branches">${branchesHtml}</div>`;
+        return `
+          <div class="tree-room-row">
+            <div class="tree-room-node ${room.id === state.activeRoomId ? "active" : ""}" data-tree-room="${room.id}">
+              <span>${escapeHtml(room.icon || "🏛️")}</span>
+              <span>${escapeHtml(room.name)}</span>
+              <small style="color:var(--text-muted);">(${roomTasks.length})</small>
+            </div>
+            <div class="tree-tasks-col">
+              ${tasksHtml || `<span style="font-size:0.76rem;color:var(--text-muted);padding:4px 0;">Aucune tâche</span>`}
+            </div>
+          </div>`;
+      }).join("");
 
-      container.querySelectorAll("[data-tree-room]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeRoomId = btn.dataset.treeRoom;
+      container.innerHTML = `
+        <div class="tree-root">${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div>
+        <div class="tree-branches">
+          ${branchesHtml || `<span style="font-size:0.84rem;color:var(--text-muted);">Crée une première pièce ci-dessous.</span>`}
+        </div>`;
+
+      container.querySelectorAll("[data-tree-room]").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.activeRoomId = el.dataset.treeRoom;
           localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
-          renderAll();
+          renderRooms();
+          renderTasks();
+          renderPalaceTree();
         });
       });
 
-      container.querySelectorAll("[data-tree-check]").forEach((chk) => {
-        chk.addEventListener("click", async (ev) => {
-          ev.stopPropagation();
-          const task = state.tasks.find((x) => x.id === chk.dataset.treeCheck);
-          if (task) await toggleTaskDone(task, !task.done);
-        });
-      });
-
-      container.querySelectorAll("[data-tree-edit]").forEach((node) => {
-        node.addEventListener("click", () => openQuickEditModal(node.dataset.treeEdit));
+      container.querySelectorAll("[data-tree-task]").forEach((el) => {
+        el.addEventListener("click", () => openQuickEditModal(el.dataset.treeTask));
       });
     }
 
     function renderRooms() {
-      const container = document.getElementById("rooms-list");
-      const chatRoomSel = document.getElementById("chat-room-tag");
-      const budgetRoomSel = document.getElementById("bf-room");
       const spaceRooms = state.rooms.filter((r) => r.space_id === state.activeSpaceId);
-
       if (!spaceRooms.some((r) => r.id === state.activeRoomId)) {
         state.activeRoomId = spaceRooms[0] ? spaceRooms[0].id : null;
         if (state.activeRoomId) localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
       }
 
-      chatRoomSel.innerHTML = '<option value="">Sans pièce</option>' + spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
-      budgetRoomSel.innerHTML = '<option value="">Pièce (optionnel)</option>' + spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
+      const listEl = document.getElementById("rooms-list");
+      const chatSelect = document.getElementById("chat-room-tag");
+      const budgetRoomSelect = document.getElementById("bf-room");
+
+      chatSelect.innerHTML = `<option value="">Sans pièce</option>` + spaceRooms
+        .map((r) => `<option value="${r.id}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`)
+        .join("");
+
+      budgetRoomSelect.innerHTML = `<option value="">Pièce / Projet (optionnel)</option>` + spaceRooms
+        .map((r) => `<option value="${r.id}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`)
+        .join("");
 
       if (!spaceRooms.length) {
-        container.innerHTML = '<small style="color:var(--text-muted);">Aucune pièce dans cet espace.</small>';
+        listEl.innerHTML = `<span style="color:var(--text-muted);font-size:0.86rem;">Aucune pièce dans cet espace. Ajoute-en une ci-dessous.</span>`;
         return;
       }
 
-      container.innerHTML = spaceRooms
-        .map(
-          (r) => `
-          <span class="room-chip ${r.id === state.activeRoomId ? "active" : ""}">
-            <button type="button" class="room-chip-select" data-room-id="${r.id}">
-              <span>${escapeHtml(r.icon || "🏛️")}</span>
-              <span>${escapeHtml(r.name)}</span>
-            </button>
-            <button type="button" class="room-chip-del" data-del-room="${r.id}" title="Supprimer la pièce">×</button>
-          </span>`
-        )
+      listEl.innerHTML = spaceRooms
+        .map((r) => {
+          const count = state.tasks.filter((t) => t.space_id === state.activeSpaceId && t.room_id === r.id && !t.done).length;
+          return `
+            <span class="room-chip ${r.id === state.activeRoomId ? "active" : ""}">
+              <button type="button" class="room-chip-select" data-room-id="${r.id}">
+                <span>${escapeHtml(r.icon || "🏛️")}</span>
+                <span>${escapeHtml(r.name)}</span>
+                <small style="color:var(--text-muted);">(${count})</small>
+              </button>
+              <button type="button" class="room-chip-del" data-del-room="${r.id}" title="Supprimer la pièce">✕</button>
+            </span>`;
+        })
         .join("");
 
-      container.querySelectorAll("[data-room-id]").forEach((btn) => {
+      listEl.querySelectorAll("[data-room-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.activeRoomId = btn.dataset.roomId;
           localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
-          renderAll();
+          renderRooms();
+          renderTasks();
+          renderPalaceTree();
         });
       });
 
-      container.querySelectorAll("[data-del-room]").forEach((btn) => {
-        btn.addEventListener("click", async (ev) => {
-          ev.stopPropagation();
+      listEl.querySelectorAll("[data-del-room]").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.stopPropagation();
           const roomId = btn.dataset.delRoom;
-          const room = state.rooms.find((x) => x.id === roomId);
-          if (!room) return;
-          const linkedTasks = state.tasks.filter((t) => t.room_id === roomId);
-          const msg = linkedTasks.length ? `Supprimer « ${room.name} » et ses ${linkedTasks.length} tâche(s) ?` : `Supprimer « ${room.name} » ?`;
-          if (!confirm(msg)) return;
-
-          state.tasks = state.tasks.filter((t) => t.room_id !== roomId);
-          state.rooms = state.rooms.filter((x) => x.id !== roomId);
-          if (state.activeRoomId === roomId) {
-            const nextRoom = state.rooms.find((x) => x.space_id === state.activeSpaceId);
-            state.activeRoomId = nextRoom ? nextRoom.id : null;
-            if (state.activeRoomId) localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
-            else localStorage.removeItem(STORAGE_KEYS.room);
-          }
+          const roomObj = state.rooms.find((r) => r.id === roomId);
+          if (!roomObj) return;
+          if (!confirm(`Supprimer la pièce « ${roomObj.name} » ? Les tâches liées resteront dans l'espace.`)) return;
+          state.rooms = state.rooms.filter((r) => r.id !== roomId);
+          state.tasks.forEach((t) => { if (t.room_id === roomId) t.room_id = null; });
+          if (state.activeRoomId === roomId) state.activeRoomId = null;
           saveCache();
-          renderAll();
-          for (const t of linkedTasks) await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id: t.id } });
+          renderRooms();
+          renderTasks();
+          renderPalaceTree();
           await enqueueOp({ action: "delete", table: "palace_rooms", payload: { id: roomId } });
           showToast("Pièce supprimée");
         });
       });
     }
 
-    function renderTaskCardHtml(t) {
-      const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
-      const repeatVal = t.repeat_mode || "none";
+    function renderTaskCard(t) {
       const today = todayISO();
-      const overdue = !t.done && t.due_date && t.due_date < today;
-      const canMoveShared = state.activeSpaceId !== "space-shared";
+      const isOverdue = !t.done && t.due_date && t.due_date < today;
+      const room = state.rooms.find((r) => r.id === t.room_id);
+      const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
       const meta = parseTaskMeta(t);
+      const myName = (state.member && state.member.display_name) || "Membre";
+
+      const subsHtml = subs.map((s, idx) => `
+        <label class="subtask-row">
+          <input type="checkbox" ${s.done ? "checked" : ""} data-sub-task="${t.id}" data-sub-idx="${idx}" />
+          <span style="${s.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${escapeHtml(s.text)}</span>
+        </label>`).join("");
+
+      const prioLabel = t.priority === "high" ? "🔴 Haute" : t.priority === "low" ? "🟢 Basse" : "🟡 Normale";
+      const repLabel = t.repeat_mode && t.repeat_mode !== "none" ? `🔁 ${t.repeat_mode}` : "";
 
       return `
-        <div class="task-item ${t.done ? "done" : ""} ${overdue ? "overdue" : ""}">
+        <div class="task-item ${t.done ? "done" : ""} ${isOverdue ? "overdue" : ""}">
           <div class="task-top">
-            <label class="row" style="gap:8px;cursor:pointer;flex:1;">
-              <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} />
+            <label class="row" style="gap:8px;cursor:pointer;flex:1;min-width:0;">
+              <input type="checkbox" ${t.done ? "checked" : ""} data-toggle-task="${t.id}" />
               <span class="task-title">${escapeHtml(t.title)}</span>
             </label>
-            <div class="row" style="gap:4px;">
-              <button type="button" data-pomo-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">▶ Focus</button>
-              <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">Modifier</button>
-              ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">→ Commun</button>` : ""}
-              <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">Suppr.</button>
+            <div class="row" style="gap:5px;">
+              ${!t.done ? `<button type="button" data-focus-task="${t.id}" style="padding:5px 9px;font-size:0.76rem;min-height:32px;" title="Lancer Focus">🎯 Focus</button>` : ""}
+              ${state.activeSpaceId === "space-shared" && !t.done ? `<button type="button" data-claim-task="${t.id}" style="padding:5px 9px;font-size:0.76rem;min-height:32px;">${meta.assignee === myName ? "Libérer" : "Je m'en charge"}</button>` : ""}
+              <button type="button" data-edit-task="${t.id}" style="padding:5px 9px;font-size:0.76rem;min-height:32px;">Éditer</button>
+              <button type="button" class="danger" data-del-task="${t.id}" style="padding:5px 9px;font-size:0.76rem;min-height:32px;">✕</button>
             </div>
           </div>
           <div class="meta">
+            ${room ? `<span>${escapeHtml(room.icon || "🏛️")} ${escapeHtml(room.name)}</span>` : ""}
             ${t.locus ? `<span>📍 ${escapeHtml(t.locus)}</span>` : ""}
-            <span>⚡ ${escapeHtml(t.priority || "normal")}</span>
-            ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")} (${meta.durationMin}m)</span>` : ""}
-            ${overdue ? `<span style="color:#fca5a5;">⚠️ En retard</span>` : ""}
-            ${repeatVal && repeatVal !== "none" ? `<span>🔁 ${escapeHtml(repeatVal)}</span>` : ""}
+            <span>${prioLabel}</span>
+            ${repLabel ? `<span>${repLabel}</span>` : ""}
+            ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)}${t.due_time ? " " + escapeHtml(t.due_time) : ""}</span>` : ""}
             ${meta.assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(meta.assignee)}</span>` : ""}
           </div>
-          ${meta.cleanNote ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(meta.cleanNote)}</div>` : ""}
-          ${subs.map((s, idx) => `<label class="subtask-row"><input type="checkbox" data-toggle-sub="${t.id}:${idx}" ${s.done ? "checked" : ""} /><span style="${s.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(s.text)}</span></label>`).join("")}
+          ${meta.cleanNote ? `<div style="font-size:0.84rem;color:var(--text-muted);">${escapeHtml(meta.cleanNote)}</div>` : ""}
+          ${subsHtml ? `<div class="col" style="gap:3px;">${subsHtml}</div>` : ""}
         </div>`;
     }
 
-    function renderTasks() {
-      const list = document.getElementById("tasks-list");
-      const filter = document.getElementById("filter-status").value;
-      const viewMode = document.getElementById("task-view-mode").value;
-      const today = todayISO();
-      const prioRank = { high: 0, normal: 1, low: 2 };
-
-      let items = state.tasks.filter((t) => t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId));
-      if (filter === "open") items = items.filter((t) => !t.done);
-      if (filter === "done") items = items.filter((t) => t.done);
-      if (filter === "today") items = items.filter((t) => !t.done && t.due_date && t.due_date <= today);
-
-      items.sort((a, b) => {
-        if (a.done !== b.done) return a.done ? 1 : -1;
-        const pa = prioRank[a.priority] ?? 1;
-        const pb = prioRank[b.priority] ?? 1;
-        if (pa !== pb) return pa - pb;
-        return (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31");
-      });
-
-      if (!items.length) {
-        list.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche ici.</small>';
-        return;
-      }
-
-      if (viewMode === "kanban") {
-        const todo = items.filter((t) => !t.done && t.priority !== "high");
-        const doing = items.filter((t) => !t.done && t.priority === "high");
-        const done = items.filter((t) => t.done);
-
-        list.innerHTML = `
-          <div class="kanban-board">
-            <div class="kanban-col"><div class="kanban-col-head"><span>📋 À faire</span><span>${todo.length}</span></div>${todo.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
-            <div class="kanban-col"><div class="kanban-col-head"><span>🔥 Priorité haute</span><span>${doing.length}</span></div>${doing.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
-            <div class="kanban-col"><div class="kanban-col-head"><span>✅ Terminé</span><span>${done.length}</span></div>${done.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
-          </div>`;
-      } else {
-        list.innerHTML = items.map(renderTaskCardHtml).join("");
-      }
-
-      list.querySelectorAll("[data-toggle-task]").forEach((cb) => {
+    function bindTaskItemEvents(container) {
+      container.querySelectorAll("[data-toggle-task]").forEach((cb) => {
         cb.addEventListener("change", async () => {
-          const task = state.tasks.find((x) => x.id === cb.dataset.toggleTask);
-          if (task) await toggleTaskDone(task, cb.checked);
+          const t = state.tasks.find((x) => x.id === cb.dataset.toggleTask);
+          if (t) await toggleTaskDone(t, cb.checked);
         });
       });
 
-      list.querySelectorAll("[data-pomo-task]").forEach((btn) => {
+      container.querySelectorAll("[data-focus-task]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const task = state.tasks.find((x) => x.id === btn.dataset.pomoTask);
-          const mins = Number(document.getElementById("focus-duration-select").value || 25);
-          if (task) startFocusTimer(task.title, mins);
+          const t = state.tasks.find((x) => x.id === btn.dataset.focusTask);
+          if (t) {
+            switchTab("palais");
+            startFocusTimer(t.title);
+            showToast("Focus lancé : " + t.title);
+          }
         });
       });
 
-      list.querySelectorAll("[data-edit-task]").forEach((btn) => {
+      container.querySelectorAll("[data-claim-task]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const t = state.tasks.find((x) => x.id === btn.dataset.claimTask);
+          if (!t) return;
+          const meta = parseTaskMeta(t);
+          const myName = (state.member && state.member.display_name) || "Membre";
+          meta.assignee = meta.assignee === myName ? "" : myName;
+          writeTaskMeta(t, meta);
+          t.updated_at = new Date().toISOString();
+          logActivity(meta.assignee ? `${myName} a pris en charge « ${t.title} »` : `${myName} a libéré « ${t.title} »`, "space-shared");
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: t });
+        });
+      });
+
+      container.querySelectorAll("[data-sub-task]").forEach((cb) => {
+        cb.addEventListener("change", async () => {
+          const t = state.tasks.find((x) => x.id === cb.dataset.subTask);
+          const idx = Number(cb.dataset.subIdx);
+          if (!t || !Array.isArray(t.subtasks) || !t.subtasks[idx]) return;
+          t.subtasks[idx].done = cb.checked;
+          t.updated_at = new Date().toISOString();
+          saveCache();
+          renderTasks();
+          renderPalaceTree();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: t });
+        });
+      });
+
+      container.querySelectorAll("[data-edit-task]").forEach((btn) => {
         btn.addEventListener("click", () => openQuickEditModal(btn.dataset.editTask));
       });
 
-      list.querySelectorAll("[data-toggle-sub]").forEach((cb) => {
-        cb.addEventListener("change", async () => {
-          const [taskId, idxStr] = cb.dataset.toggleSub.split(":");
-          const task = state.tasks.find((x) => x.id === taskId);
-          if (!task || !Array.isArray(task.subtasks)) return;
-          task.subtasks[Number(idxStr)].done = cb.checked;
-          task.updated_at = new Date().toISOString();
-          saveCache();
-          renderAll();
-          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
-        });
-      });
-
-      list.querySelectorAll("[data-share-task]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const task = state.tasks.find((x) => x.id === btn.dataset.shareTask);
-          if (!task) return;
-          let sharedRoom = state.rooms.find((r) => r.space_id === "space-shared");
-          if (!sharedRoom) {
-            sharedRoom = { id: crypto.randomUUID(), space_id: "space-shared", name: "Général", icon: "🤝", created_by: state.user.id, created_at: new Date().toISOString() };
-            state.rooms.push(sharedRoom);
-            await enqueueOp({ action: "insert", table: "palace_rooms", payload: sharedRoom });
-          }
-          task.space_id = "space-shared";
-          task.room_id = sharedRoom.id;
-          task.updated_at = new Date().toISOString();
-          logActivity(`Tâche partagée : « ${task.title} »`, "space-shared");
-          saveCache();
-          renderAll();
-          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
-          showToast("Tâche envoyée dans le Palais Commun");
-        });
-      });
-
-      list.querySelectorAll("[data-del-task]").forEach((btn) => {
+      container.querySelectorAll("[data-del-task]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const id = btn.dataset.delTask;
           state.tasks = state.tasks.filter((x) => x.id !== id);
@@ -2785,330 +2757,275 @@
       });
     }
 
-    function getProjectedAgendaItems() {
-      const scopeFilter = document.getElementById("agenda-scope-filter").value;
-      const myId = state.user ? state.user.id : null;
-      const items = [];
+    function renderTasks() {
+      const viewMode = document.getElementById("task-view-mode").value;
+      const filter = document.getElementById("filter-status").value;
+      const today = todayISO();
 
-      state.tasks.forEach((t) => {
-        if (!t.due_date) return;
-        const meta = parseTaskMeta(t);
-        const isShared = t.space_id === "space-shared";
-        const isMine = t.created_by === myId || t.space_id === "space-mine-a" || t.space_id === "space-mine-b";
-
-        if (meta.isPrivateEvent && !isMine && !isShared) return;
-        if (scopeFilter === "shared" && !isShared) return;
-        if (scopeFilter === "private" && isShared) return;
-
-        items.push({ ...t, durationMin: meta.durationMin, assignee: meta.assignee, isPrivateEvent: meta.isPrivateEvent, isGoogle: false });
-
-        const rep = t.repeat_mode || "none";
-        if (rep !== "none" && !t.done) {
-          let cur = t.due_date;
-          for (let step = 0; step < 5; step++) {
-            cur = nextRecurringDate(cur, rep);
-            if (!cur || cur > addDaysISO(todayISO(), 35)) break;
-            items.push({ ...t, id: `${t.id}-rec-${step}`, sourceTaskId: t.id, due_date: cur, durationMin: meta.durationMin, assignee: meta.assignee, isPrivateEvent: meta.isPrivateEvent, isGoogle: false, isRecurringPreview: true });
-          }
-        }
+      const filtered = state.tasks.filter((t) => {
+        if (t.space_id !== state.activeSpaceId) return false;
+        if (state.activeRoomId && t.room_id !== state.activeRoomId) return false;
+        if (filter === "open") return !t.done;
+        if (filter === "done") return !!t.done;
+        if (filter === "today") return !t.done && t.due_date && t.due_date <= today;
+        return true;
       });
 
-      if (scopeFilter !== "shared") {
-        state.gcalEvents.forEach((ev) => items.push({ ...ev, space_id: "google", isPrivateEvent: true }));
-      }
-
-      return items.sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || "")));
-    }
-
-    function renderCalendarGrid(allDated) {
-      const grid = document.getElementById("calendar-grid");
-      const mode = document.getElementById("agenda-view-mode").value;
-      const periodLabel = document.getElementById("cal-period-label");
-      const today = todayISO();
-      const cursor = new Date(state.calCursor.getFullYear(), state.calCursor.getMonth(), state.calCursor.getDate());
-      const daysNames = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
-      let cells = [];
-
-      if (mode === "week") {
-        const dayOfWeek = (cursor.getDay() + 6) % 7;
-        const monday = new Date(cursor);
-        monday.setDate(cursor.getDate() - dayOfWeek);
-        const sunday = new Date(monday);
-        sunday.setDate(monday.getDate() + 6);
-        periodLabel.textContent = `${monday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })} – ${sunday.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })}`;
-        for (let i = 0; i < 7; i++) {
-          const d = new Date(monday);
-          d.setDate(monday.getDate() + i);
-          cells.push({ date: d, otherMonth: false });
-        }
-      } else {
-        const year = cursor.getFullYear();
-        const month = cursor.getMonth();
-        periodLabel.textContent = cursor.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
-        const firstDay = new Date(year, month, 1);
-        const startOffset = (firstDay.getDay() + 6) % 7;
-        const startDate = new Date(year, month, 1 - startOffset);
-        for (let i = 0; i < 35; i++) {
-          const d = new Date(startDate);
-          d.setDate(startDate.getDate() + i);
-          cells.push({ date: d, otherMonth: d.getMonth() !== month });
-        }
-      }
-
-      const headersHtml = daysNames.map((n) => `<div class="cal-head">${n}</div>`).join("");
-      const cellsHtml = cells
-        .map(({ date, otherMonth }) => {
-          const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-          const dayItems = allDated.filter((t) => t.due_date === iso);
-          const busyMin = dayItems.filter((x) => !x.done).reduce((sum, x) => sum + (Number(x.durationMin) || 60), 0);
-          const freeTogether = !otherMonth && busyMin <= 120;
-          const isToday = iso === today;
-          const isSelected = iso === state.calSelectedDate;
-
-          return `
-            <button type="button" class="cal-cell ${otherMonth ? "other-month" : ""} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" data-cal-day="${iso}">
-              <div class="cal-day-top">
-                <span class="cal-day-num">${date.getDate()}</span>
-                ${freeTogether ? `<span class="free-badge">Libre</span>` : ""}
-              </div>
-              <div class="cal-dots">
-                ${dayItems.slice(0, 3).map((t) => `<span class="cal-tag ${t.isGoogle ? "gcal" : t.space_id === "space-shared" ? "shared" : ""}">${t.isGoogle ? "G " : ""}${escapeHtml(t.title)}</span>`).join("")}
-                ${dayItems.length > 3 ? `<small style="color:var(--text-muted);font-size:0.65rem;">+${dayItems.length - 3}</small>` : ""}
-              </div>
-            </button>`;
-        })
-        .join("");
-
-      grid.innerHTML = headersHtml + cellsHtml;
-
-      grid.querySelectorAll("[data-cal-day]").forEach((cell) => {
-        cell.addEventListener("click", () => {
-          const clicked = cell.dataset.calDay;
-          state.calSelectedDate = state.calSelectedDate === clicked ? null : clicked;
-          document.getElementById("qe-date").value = clicked;
-          renderAgenda();
-        });
-      });
-    }
-
-    function renderAgenda() {
-      const box = document.getElementById("agenda-list");
-      const today = todayISO();
-      const weekLimit = addDaysISO(today, 7);
-      const myPseudo = (state.member && state.member.display_name) || "Moi";
-      const dated = getProjectedAgendaItems();
-
-      renderCalendarGrid(dated);
-
-      const selLabel = document.getElementById("cal-selected-day-label");
-      const clearBtn = document.getElementById("btn-cal-clear-day");
-      if (state.calSelectedDate) {
-        selLabel.textContent = "Filtre : " + state.calSelectedDate;
-        clearBtn.classList.remove("hidden");
-      } else {
-        selLabel.textContent = "";
-        clearBtn.classList.add("hidden");
-      }
-
-      const visibleDated = state.calSelectedDate ? dated.filter((t) => t.due_date === state.calSelectedDate) : dated;
-      if (!visibleDated.length) {
-        box.innerHTML = '<small style="color:var(--text-muted);">Aucun événement sur cette période.</small>';
+      const listEl = document.getElementById("tasks-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<span style="color:var(--text-muted);font-size:0.86rem;">Aucune tâche correspondante.</span>`;
         return;
       }
 
-      const groups = state.calSelectedDate
-        ? [{ title: `📅 Journée du ${state.calSelectedDate}`, items: visibleDated }]
-        : [
-            { title: "⚠️ En retard", items: visibleDated.filter((t) => !t.done && !t.isGoogle && t.due_date < today) },
-            { title: "📌 Aujourd'hui", items: visibleDated.filter((t) => t.due_date === today) },
-            { title: "🗓️ Cette semaine", items: visibleDated.filter((t) => t.due_date > today && t.due_date <= weekLimit) },
-            { title: "🔭 Plus tard", items: visibleDated.filter((t) => t.due_date > weekLimit) }
-          ].filter((g) => g.items.length);
+      if (viewMode === "kanban") {
+        const todo = filtered.filter((t) => !t.done && t.priority !== "high");
+        const urgent = filtered.filter((t) => !t.done && t.priority === "high");
+        const done = filtered.filter((t) => !!t.done);
 
-      box.innerHTML = groups
-        .map(
-          (g) => `
-          <div class="agenda-group">
-            <h4>${g.title}</h4>
-            ${g.items
-              .map((t) => {
-                const realId = t.sourceTaskId || t.id;
-                const isMine = t.assignee && t.assignee.toLowerCase() === myPseudo.toLowerCase();
-                return `
-                  <div class="task-item ${t.done ? "done" : ""}">
-                    <div class="task-top">
-                      <label class="row" style="gap:8px;cursor:pointer;flex:1;">
-                        ${!t.isGoogle && !t.isRecurringPreview ? `<input type="checkbox" data-agenda-toggle="${realId}" ${t.done ? "checked" : ""} />` : "<span>•</span>"}
-                        <strong>${escapeHtml(t.title)}</strong>
-                      </label>
-                      <div class="row" style="gap:6px;">
-                        ${!t.isGoogle && !t.isRecurringPreview ? `<button type="button" data-agenda-claim="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">${isMine ? "✓ Moi" : "🙋 Prendre"}</button><button type="button" data-agenda-plus1="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">+1j</button><button type="button" data-agenda-edit="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:34px;">Modifier</button>` : ""}
-                      </div>
-                    </div>
-                    <div class="meta">
-                      <span>${t.isGoogle ? "📆 Google" : "🏛️ " + escapeHtml(getSpaceLabel(t.space_id))}</span>
-                      <span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")} (${t.durationMin || 60}m)</span>
-                      ${t.isRecurringPreview ? `<span>🔁 Récurrence</span>` : ""}
-                      ${t.assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(t.assignee)}</span>` : ""}
-                    </div>
-                  </div>`;
-              })
-              .join("")}
-          </div>`
-        )
-        .join("");
+        listEl.innerHTML = `
+          <div class="kanban-board">
+            <div class="kanban-col">
+              <div class="kanban-col-head"><span>À faire</span><span>${todo.length}</span></div>
+              ${todo.map(renderTaskCard).join("") || `<small style="color:var(--text-muted);">Vide</small>`}
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-head"><span>Priorité haute</span><span>${urgent.length}</span></div>
+              ${urgent.map(renderTaskCard).join("") || `<small style="color:var(--text-muted);">Vide</small>`}
+            </div>
+            <div class="kanban-col">
+              <div class="kanban-col-head"><span>Terminées</span><span>${done.length}</span></div>
+              ${done.map(renderTaskCard).join("") || `<small style="color:var(--text-muted);">Vide</small>`}
+            </div>
+          </div>`;
+      } else {
+        listEl.innerHTML = filtered.map(renderTaskCard).join("");
+      }
 
-      box.querySelectorAll("[data-agenda-toggle]").forEach((cb) => {
-        cb.addEventListener("change", async () => {
-          const task = state.tasks.find((x) => x.id === cb.dataset.agendaToggle);
-          if (task) await toggleTaskDone(task, cb.checked);
+      bindTaskItemEvents(listEl);
+    }
+
+    function getAgendaItems() {
+      const scope = document.getElementById("agenda-scope-filter").value;
+      const role = state.member && state.member.role_tag;
+      const items = [];
+
+      for (const t of state.tasks) {
+        if (!t.due_date) continue;
+        const meta = parseTaskMeta(t);
+        const isShared = t.space_id === "space-shared" && !meta.isPrivateEvent;
+        if (state.privacyLocked && !isShared) continue;
+        if (t.space_id === "space-mine-b" && role === "user_a") continue;
+        if (t.space_id === "space-mine-a" && role === "user_b") continue;
+        if (scope === "shared" && !isShared) continue;
+        if (scope === "private" && isShared) continue;
+        items.push({
+          id: t.id,
+          title: t.title,
+          due_date: t.due_date,
+          due_time: t.due_time || "",
+          durationMin: meta.durationMin || 60,
+          done: !!t.done,
+          isShared,
+          isGoogle: false,
+          spaceLabel: getSpaceLabel(t.space_id)
+        });
+      }
+
+      if (scope !== "private") {
+        for (const g of state.gcalEvents) {
+          items.push({ ...g, done: false, isShared: false, spaceLabel: "Google Calendar" });
+        }
+      }
+
+      return items.sort((a, b) => (a.due_date + (a.due_time || "99:99")).localeCompare(b.due_date + (b.due_time || "99:99")));
+    }
+
+    function renderAgenda() {
+      const viewMode = document.getElementById("agenda-view-mode").value;
+      const gridEl = document.getElementById("calendar-grid");
+      const listEl = document.getElementById("agenda-list");
+      const allItems = getAgendaItems();
+      const today = todayISO();
+
+      const year = state.calCursor.getFullYear();
+      const month = state.calCursor.getMonth();
+      const dayNames = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+
+      let cells = [];
+      if (viewMode === "week") {
+        const cur = new Date(state.calCursor);
+        const dow = (cur.getDay() + 6) % 7;
+        cur.setDate(cur.getDate() - dow);
+        const startStr = cur.toISOString().slice(0, 10);
+        const endStr = addDaysISO(startStr, 6);
+        document.getElementById("cal-period-label").textContent = `${startStr.slice(5)} → ${endStr.slice(5)}`;
+        for (let i = 0; i < 7; i++) {
+          const dStr = addDaysISO(startStr, i);
+          cells.push({ dateStr: dStr, dayNum: Number(dStr.slice(8, 10)), otherMonth: false });
+        }
+      } else {
+        document.getElementById("cal-period-label").textContent = new Date(year, month, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const prevMonthDays = new Date(year, month, 0).getDate();
+
+        for (let i = startOffset - 1; i >= 0; i--) {
+          const d = prevMonthDays - i;
+          const dt = new Date(year, month - 1, d);
+          cells.push({ dateStr: dt.toISOString().slice(0, 10), dayNum: d, otherMonth: true });
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(year, month, d);
+          cells.push({ dateStr: dt.toISOString().slice(0, 10), dayNum: d, otherMonth: false });
+        }
+        const rem = (7 - (cells.length % 7)) % 7;
+        for (let d = 1; d <= rem; d++) {
+          const dt = new Date(year, month + 1, d);
+          cells.push({ dateStr: dt.toISOString().slice(0, 10), dayNum: d, otherMonth: true });
+        }
+      }
+
+      gridEl.innerHTML =
+        dayNames.map((n) => `<div class="cal-head">${n}</div>`).join("") +
+        cells.map((c) => {
+          const dayItems = allItems.filter((x) => x.due_date === c.dateStr);
+          const isFreeDay = !c.otherMonth && dayItems.length === 0;
+          const tagsHtml = dayItems.slice(0, 2).map((ev) => `
+            <span class="cal-tag ${ev.isGoogle ? "gcal" : ev.isShared ? "shared" : ""}">${ev.due_time ? escapeHtml(ev.due_time) + " " : ""}${escapeHtml(ev.title)}</span>
+          `).join("");
+          const extra = dayItems.length > 2 ? `<span style="font-size:0.62rem;color:var(--text-muted);">+${dayItems.length - 2}</span>` : "";
+
+          return `
+            <button type="button" class="cal-cell ${c.otherMonth ? "other-month" : ""} ${c.dateStr === today ? "today" : ""} ${c.dateStr === state.calSelectedDate ? "selected" : ""}" data-cal-day="${c.dateStr}">
+              <div class="cal-day-top">
+                <span class="cal-day-num">${c.dayNum}</span>
+                ${isFreeDay ? `<span class="free-badge">Libre</span>` : ""}
+              </div>
+              <div class="cal-dots">${tagsHtml}${extra}</div>
+            </button>`;
+        }).join("");
+
+      gridEl.querySelectorAll("[data-cal-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const d = btn.dataset.calDay;
+          state.calSelectedDate = state.calSelectedDate === d ? null : d;
+          document.getElementById("qe-date").value = d;
+          renderAgenda();
         });
       });
 
-      box.querySelectorAll("[data-agenda-claim]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const task = state.tasks.find((x) => x.id === btn.dataset.agendaClaim);
-          if (!task) return;
-          const meta = parseTaskMeta(task);
-          const nextAssignee = meta.assignee && meta.assignee.toLowerCase() === myPseudo.toLowerCase() ? "" : myPseudo;
-          writeTaskMeta(task, { ...meta, assignee: nextAssignee });
-          task.updated_at = new Date().toISOString();
-          saveCache();
-          renderAll();
-          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
-          showToast(nextAssignee ? `Attribué à ${nextAssignee}` : "Attribution retirée");
-        });
-      });
+      const selLabel = document.getElementById("cal-selected-day-label");
+      const clearDayBtn = document.getElementById("btn-cal-clear-day");
+      const shownItems = state.calSelectedDate ? allItems.filter((x) => x.due_date === state.calSelectedDate) : allItems;
 
-      box.querySelectorAll("[data-agenda-plus1]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const task = state.tasks.find((x) => x.id === btn.dataset.agendaPlus1);
-          if (!task) return;
-          task.due_date = addDaysISO(task.due_date, 1);
-          task.updated_at = new Date().toISOString();
-          saveCache();
-          renderAll();
-          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
-          showToast("Reportée au " + task.due_date);
-        });
-      });
+      if (state.calSelectedDate) {
+        selLabel.textContent = "Jour sélectionné : " + state.calSelectedDate;
+        clearDayBtn.classList.remove("hidden");
+      } else {
+        selLabel.textContent = "";
+        clearDayBtn.classList.add("hidden");
+      }
 
-      box.querySelectorAll("[data-agenda-edit]").forEach((btn) => {
+      if (!shownItems.length) {
+        listEl.innerHTML = `<span style="color:var(--text-muted);font-size:0.86rem;">💚 Journée libre / aucun événement planifié.</span>`;
+        return;
+      }
+
+      const grouped = {};
+      for (const it of shownItems) {
+        if (!grouped[it.due_date]) grouped[it.due_date] = [];
+        grouped[it.due_date].push(it);
+      }
+
+      listEl.innerHTML = Object.keys(grouped).sort().map((dateKey) => `
+        <div class="agenda-group">
+          <h4>${escapeHtml(dateKey)} ${dateKey === today ? "(Aujourd'hui)" : ""}</h4>
+          ${grouped[dateKey].map((ev) => `
+            <div class="budget-row">
+              <div>
+                <strong>${ev.due_time ? escapeHtml(ev.due_time) + " • " : ""}${escapeHtml(ev.title)}</strong>
+                <div class="meta">
+                  <span>${escapeHtml(ev.spaceLabel)}</span>
+                  <span>⏱️ ${ev.durationMin || 60} min</span>
+                  ${ev.isShared ? `<span>🤝 Commun</span>` : ""}
+                  ${ev.done ? `<span>✅ Terminé</span>` : ""}
+                </div>
+              </div>
+              ${!ev.isGoogle ? `<button type="button" data-agenda-edit="${ev.id}" style="padding:6px 10px;font-size:0.8rem;min-height:34px;">Modifier</button>` : `<span class="pill">Externe</span>`}
+            </div>`).join("")}
+        </div>`).join("");
+
+      listEl.querySelectorAll("[data-agenda-edit]").forEach((btn) => {
         btn.addEventListener("click", () => openQuickEditModal(btn.dataset.agendaEdit));
       });
     }
 
-    const mmCam = { yaw: 0.35, pitch: 0.2, zoom: 1, panX: 0, panY: 0, searchQuery: "", searchMatches: [], searchIndex: -1 };
+    const mmCamera = { rotX: -12, rotY: 16, zoom: 1, panX: 0, panY: 0 };
+    let mmSearchMatches = [];
+    let mmSearchIdx = 0;
 
-    function normalizeNode3D(node, idx = 0) {
-      const angle = idx * 1.15;
-      const radius = 140 + (idx % 3) * 45;
-      const fallbackX = typeof node.x === "number" ? (node.x - 50) * 3.4 : Math.cos(angle) * radius;
-      const fallbackY = typeof node.y === "number" ? (node.y - 50) * 2.4 : Math.sin(angle) * radius * 0.7;
-      const fallbackZ = typeof node.z === "number" ? node.z : Math.sin(angle * 1.7) * 140;
-      return {
-        ...node,
-        id: String(node.id),
-        icon: node.icon || "💡",
-        color: node.color || "#38bdf8",
-        x3: typeof node.x3 === "number" ? node.x3 : fallbackX,
-        y3: typeof node.y3 === "number" ? node.y3 : fallbackY,
-        z3: typeof node.z3 === "number" ? node.z3 : fallbackZ
-      };
+    function project3DNode(node, stageW, stageH) {
+      const cx = stageW / 2 + mmCamera.panX;
+      const cy = stageH / 2 + mmCamera.panY;
+      const x0 = Number(node.x ?? 0);
+      const y0 = Number(node.y ?? 0);
+      const z0 = Number(node.z ?? 0);
+
+      const cosY = Math.cos((mmCamera.rotY * Math.PI) / 180);
+      const sinY = Math.sin((mmCamera.rotY * Math.PI) / 180);
+      const x1 = x0 * cosY - z0 * sinY;
+      const z1 = x0 * sinY + z0 * cosY;
+
+      const cosX = Math.cos((mmCamera.rotX * Math.PI) / 180);
+      const sinX = Math.sin((mmCamera.rotX * Math.PI) / 180);
+      const y2 = y0 * cosX - z1 * sinX;
+      const z2 = y0 * sinX + z1 * cosX;
+
+      const fov = 720;
+      const scale = Math.max(0.45, Math.min(2.1, (fov / (fov + z2)) * mmCamera.zoom));
+      return { x: cx + x1 * scale, y: cy + y2 * scale, z: z2, scale };
     }
 
-    function project3D(pt, width, height) {
-      const cosY = Math.cos(mmCam.yaw);
-      const sinY = Math.sin(mmCam.yaw);
-      const cosP = Math.cos(mmCam.pitch);
-      const sinP = Math.sin(mmCam.pitch);
-
-      const x1 = pt.x3 * cosY - pt.z3 * sinY;
-      const z1 = pt.x3 * sinY + pt.z3 * cosY;
-      const y2 = pt.y3 * cosP - z1 * sinP;
-      const z2 = pt.y3 * sinP + z1 * cosP;
-
-      const fov = 560 * mmCam.zoom;
-      const depth = Math.max(140, 560 + z2);
-      const scale = fov / depth;
-
-      return {
-        sx: width / 2 + mmCam.panX + x1 * scale,
-        sy: height / 2 + mmCam.panY + y2 * scale,
-        z2,
-        scale: Math.max(0.55, Math.min(1.45, scale))
-      };
-    }
-
-    function screenDeltaToWorld3D(dx, dy, scale) {
-      const s = Math.max(0.35, scale || 1);
-      const wx = dx / s;
-      const wy = dy / s;
-      const cosY = Math.cos(-mmCam.yaw);
-      const sinY = Math.sin(-mmCam.yaw);
-      const cosP = Math.cos(-mmCam.pitch);
-      const sinP = Math.sin(-mmCam.pitch);
-      const y1 = wy * cosP;
-      const z1 = wy * sinP;
-      return { dx3: wx * cosY - z1 * sinY, dy3: y1, dz3: wx * sinY + z1 * cosY };
-    }
-
-    function updateSearchMatches(nodes) {
-      const q = mmCam.searchQuery.trim().toLowerCase();
-      if (!q) {
-        mmCam.searchMatches = [];
-        mmCam.searchIndex = -1;
-      } else {
-        mmCam.searchMatches = nodes.filter((n) => String(n.label || "").toLowerCase().includes(q));
-        if (!mmCam.searchMatches.length) mmCam.searchIndex = -1;
-        else if (mmCam.searchIndex < 0 || mmCam.searchIndex >= mmCam.searchMatches.length) mmCam.searchIndex = 0;
+    function ensureMindmapForCurrentSpace() {
+      const spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+      if (!spaceMaps.length) {
+        const defaultMap = {
+          id: crypto.randomUUID(),
+          space_id: state.activeSpaceId,
+          title: "Carte principale — " + getSpaceLabel(state.activeSpaceId),
+          nodes: [
+            { id: "n-root", label: "Idée centrale", icon: "🏛️", color: state.style.accent || "#38bdf8", x: 0, y: 0, z: 0, roomId: state.activeRoomId || "" }
+          ],
+          edges: [],
+          updated_at: new Date().toISOString()
+        };
+        state.mindmaps.push(defaultMap);
+        state.activeMindmapId = defaultMap.id;
+        saveCache();
+        enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: defaultMap });
+        return defaultMap;
       }
-      const countEl = document.getElementById("mm-search-count");
-      if (!q) countEl.textContent = "0 résultat";
-      else if (!mmCam.searchMatches.length) countEl.textContent = "Aucun résultat";
-      else countEl.textContent = `${mmCam.searchIndex + 1} / ${mmCam.searchMatches.length}`;
-    }
-
-    function createDefaultMindmapForSpace(spaceId, roomId = null) {
-      const activeRoom = state.rooms.find((r) => r.id === roomId);
-      return {
-        id: crypto.randomUUID(),
-        space_id: spaceId,
-        room_id: roomId || null,
-        title: activeRoom ? `Carte 3D — ${activeRoom.name}` : "Carte Principale 3D",
-        nodes: [normalizeNode3D({ id: crypto.randomUUID(), label: activeRoom ? activeRoom.name : "Idée centrale", icon: activeRoom?.icon || "🧠", color: "#38bdf8", x3: 0, y3: 0, z3: 0 }, 0)],
-        edges: [],
-        created_by: state.user ? state.user.id : "local",
-        updated_at: new Date().toISOString()
-      };
+      if (!spaceMaps.some((m) => m.id === state.activeMindmapId)) {
+        state.activeMindmapId = spaceMaps[0].id;
+      }
+      return spaceMaps.find((m) => m.id === state.activeMindmapId) || spaceMaps[0];
     }
 
     function renderMindmaps() {
-      const select = document.getElementById("mindmap-select");
-      const pillsEl = document.getElementById("mm-maps-pills");
-      const stage = document.getElementById("mindmap-stage");
-      const svg = document.getElementById("mindmap-svg");
+      const spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+      const activeMap = ensureMindmapForCurrentSpace();
       const onlyRoom = document.getElementById("mm-only-room").checked;
 
-      let maps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
-      if (onlyRoom && state.activeRoomId) {
-        const roomMaps = maps.filter((m) => m.room_id === state.activeRoomId);
-        if (roomMaps.length) maps = roomMaps;
-      }
+      const selectEl = document.getElementById("mindmap-select");
+      selectEl.innerHTML = spaceMaps
+        .map((m) => `<option value="${m.id}" ${m.id === activeMap.id ? "selected" : ""}>${escapeHtml(m.title)}</option>`)
+        .join("");
 
-      if (!maps.length) {
-        const newMap = createDefaultMindmapForSpace(state.activeSpaceId, state.activeRoomId);
-        state.mindmaps.push(newMap);
-        maps = [newMap];
-        saveCache();
-        if (state.user) enqueueOp({ action: "insert", table: "palace_mindmaps", payload: newMap });
-      }
-
-      if (!maps.some((m) => m.id === state.activeMindmapId)) state.activeMindmapId = maps[0].id;
-
-      select.innerHTML = maps.map((m) => `<option value="${m.id}" ${m.id === state.activeMindmapId ? "selected" : ""}>${escapeHtml(m.title)}</option>`).join("");
-      pillsEl.innerHTML = maps.map((m) => `<button type="button" class="mm-map-pill ${m.id === state.activeMindmapId ? "active" : ""}" data-mm-pill="${m.id}">${escapeHtml(m.title)}</button>`).join("");
-
+      const pillsEl = document.getElementById("mm-maps-pills");
+      pillsEl.innerHTML = spaceMaps
+        .map((m) => `<button type="button" class="mm-map-pill ${m.id === activeMap.id ? "active" : ""}" data-mm-pill="${m.id}">${escapeHtml(m.title)}</button>`)
+        .join("");
       pillsEl.querySelectorAll("[data-mm-pill]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.activeMindmapId = btn.dataset.mmPill;
@@ -3118,383 +3035,386 @@
         });
       });
 
-      const currentMap = maps.find((m) => m.id === state.activeMindmapId) || maps[0];
-      currentMap.nodes = (Array.isArray(currentMap.nodes) ? currentMap.nodes : []).map((n, i) => normalizeNode3D(n, i));
-      currentMap.edges = Array.isArray(currentMap.edges) ? currentMap.edges : [];
-
-      updateSearchMatches(currentMap.nodes);
-      if (mmCam.searchMatches.length && mmCam.searchIndex >= 0) {
-        state.selectedNodeId = mmCam.searchMatches[mmCam.searchIndex].id;
-      }
-
+      const stage = document.getElementById("mindmap-stage");
+      const svg = document.getElementById("mindmap-svg");
       const rect = stage.getBoundingClientRect();
-      const width = rect.width || stage.clientWidth || 680;
-      const height = rect.height || stage.clientHeight || 430;
+      const stageW = rect.width || 640;
+      const stageH = rect.height || 430;
+
+      const nodes = Array.isArray(activeMap.nodes) ? activeMap.nodes : [];
+      const edges = Array.isArray(activeMap.edges) ? activeMap.edges : [];
+      const visibleNodes = onlyRoom && state.activeRoomId ? nodes.filter((n) => !n.roomId || n.roomId === state.activeRoomId) : nodes;
+
+      const q = (document.getElementById("mm-search-input").value || "").trim().toLowerCase();
+      mmSearchMatches = q ? visibleNodes.filter((n) => String(n.label || "").toLowerCase().includes(q)) : [];
+      if (mmSearchIdx >= mmSearchMatches.length) mmSearchIdx = 0;
+      document.getElementById("mm-search-count").textContent = q
+        ? `${mmSearchMatches.length} résultat${mmSearchMatches.length > 1 ? "s" : ""}`
+        : `${visibleNodes.length} nœud${visibleNodes.length > 1 ? "s" : ""}`;
+      const activeMatchId = mmSearchMatches[mmSearchIdx] ? mmSearchMatches[mmSearchIdx].id : null;
 
       const projected = new Map();
-      currentMap.nodes.forEach((node) => projected.set(node.id, { node, ...project3D(node, width, height) }));
+      visibleNodes.forEach((n) => projected.set(n.id, project3DNode(n, stageW, stageH)));
 
-      const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#38bdf8";
-      let svgHtml = "";
+      svg.innerHTML = edges
+        .map((e) => {
+          const a = projected.get(e.from);
+          const b = projected.get(e.to);
+          if (!a || !b) return "";
+          const isBridge = !!e.bridgeMapId;
+          return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${isBridge ? "#f59e0b" : "var(--accent)"}" stroke-width="${isBridge ? 2.5 : 1.8}" stroke-dasharray="${isBridge ? "6 4" : "none"}" opacity="0.72" />`;
+        })
+        .join("");
 
-      currentMap.edges.forEach((e) => {
-        const a = projected.get(String(e.from));
-        const b = projected.get(String(e.to));
-        if (!a || !b) return;
-        const depthAvg = (a.z2 + b.z2) / 2;
-        const alpha = Math.max(0.2, Math.min(0.85, 0.52 - depthAvg / 900));
-        svgHtml += `<line x1="${a.sx.toFixed(1)}" y1="${a.sy.toFixed(1)}" x2="${b.sx.toFixed(1)}" y2="${b.sy.toFixed(1)}" stroke="${accent}" stroke-opacity="${alpha.toFixed(2)}" stroke-width="2" />`;
-      });
-
-      currentMap.nodes.forEach((node) => {
-        if (!node.linkedMapId) return;
-        const p = projected.get(node.id);
-        if (!p) return;
-        const dx = width / 2 - p.sx;
-        const dy = height / 2 - p.sy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const ex = p.sx + (dx / dist) * 44;
-        const ey = p.sy + (dy / dist) * 28;
-        svgHtml += `<line x1="${p.sx.toFixed(1)}" y1="${p.sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" />`;
-      });
-
-      svg.innerHTML = svgHtml;
       stage.querySelectorAll(".mm-node").forEach((el) => el.remove());
 
-      const hasSearch = !!mmCam.searchQuery.trim();
-      const matchSet = new Set(mmCam.searchMatches.map((n) => n.id));
-      const ordered = Array.from(projected.values()).sort((a, b) => b.z2 - a.z2);
+      const sortedNodes = [...visibleNodes].sort((a, b) => (projected.get(a.id)?.z || 0) - (projected.get(b.id)?.z || 0));
+      sortedNodes.forEach((n) => {
+        const p = projected.get(n.id);
+        const div = document.createElement("div");
+        const isMatch = q && String(n.label || "").toLowerCase().includes(q);
+        const isDimmed = q && !isMatch;
+        div.className = `mm-node ${n.id === state.selectedNodeId ? "selected" : ""} ${isMatch ? "match" : ""} ${isDimmed ? "dimmed" : ""}`;
+        div.style.left = p.x + "px";
+        div.style.top = p.y + "px";
+        div.style.transform = `translate(-50%, -50%) scale(${p.scale.toFixed(2)})`;
+        div.style.borderColor = isMatch ? "var(--ok)" : (n.color || "var(--accent)");
+        if (n.id === activeMatchId) div.style.outline = "2px solid var(--ok)";
 
-      ordered.forEach(({ node, sx, sy, z2, scale }) => {
-        const el = document.createElement("div");
-        const isSelected = node.id === state.selectedNodeId;
-        const isMatch = matchSet.has(node.id);
-        const isDimmed = hasSearch && !isMatch;
+        const roomObj = state.rooms.find((r) => r.id === n.roomId);
+        const bridgeEdge = edges.find((e) => e.from === n.id && e.bridgeMapId);
+        const bridgeMap = bridgeEdge ? state.mindmaps.find((m) => m.id === bridgeEdge.bridgeMapId) : null;
 
-        el.className = `mm-node ${isSelected ? "selected" : ""} ${isMatch ? "match" : ""} ${isDimmed ? "dimmed" : ""}`;
-        el.dataset.nodeId = node.id;
-        el.style.left = `${sx.toFixed(1)}px`;
-        el.style.top = `${sy.toFixed(1)}px`;
-        el.style.borderColor = node.color || accent;
-        el.style.zIndex = String(Math.max(2, Math.round(250 - z2)));
-        el.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        div.innerHTML = `
+          <div><strong>${escapeHtml(n.icon || "💡")} ${escapeHtml(n.label)}</strong></div>
+          <div class="mm-node-badges">
+            ${roomObj ? `<span>${escapeHtml(roomObj.name)}</span>` : ""}
+            ${bridgeMap ? `<span>🌉 ${escapeHtml(bridgeMap.title)}</span>` : ""}
+          </div>`;
 
-        const titleSpan = document.createElement("div");
-        titleSpan.textContent = `${node.icon || "💡"} ${node.label || ""}`;
-        el.appendChild(titleSpan);
+        let draggingNode = false;
+        let lastX = 0;
+        let lastY = 0;
 
-        if (node.linkedMapId || node.linkedTaskId) {
-          const badges = document.createElement("div");
-          badges.className = "mm-node-badges";
-          if (node.linkedMapId) {
-            const targetMap = state.mindmaps.find((m) => m.id === node.linkedMapId);
-            const b = document.createElement("span");
-            b.textContent = "🔗 " + (targetMap ? targetMap.title : "Autre carte");
-            badges.appendChild(b);
-          }
-          if (node.linkedTaskId) {
-            const b = document.createElement("span");
-            b.textContent = "📌 Tâche liée";
-            badges.appendChild(b);
-          }
-          el.appendChild(badges);
-        }
-
-        el.addEventListener("pointerdown", (ev) => {
+        div.addEventListener("pointerdown", (ev) => {
           ev.stopPropagation();
-          state.selectedNodeId = node.id;
+          state.selectedNodeId = n.id;
 
-          if (state.linkSourceNodeId && state.linkSourceNodeId !== node.id) {
-            const exists = currentMap.edges.some(
-              (e) => (e.from === state.linkSourceNodeId && e.to === node.id) || (e.from === node.id && e.to === state.linkSourceNodeId)
-            );
-            if (!exists) {
-              currentMap.edges.push({ from: state.linkSourceNodeId, to: node.id });
-              currentMap.updated_at = new Date().toISOString();
-              saveCache();
-              enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
-            }
-            state.linkSourceNodeId = null;
-            showToast("Nœuds reliés en 3D");
+          if (bridgeMap && ev.detail === 2) {
+            state.activeMindmapId = bridgeMap.id;
+            state.selectedNodeId = null;
             renderMindmaps();
+            showToast("Ouverture de la carte : " + bridgeMap.title);
             return;
           }
 
-          renderMindmaps();
-
-          const startX = ev.clientX;
-          const startY = ev.clientY;
-          const origX3 = node.x3;
-          const origY3 = node.y3;
-          const origZ3 = node.z3;
-          let moved = false;
-          const dragScale = scale;
-
-          const onMove = (moveEv) => {
-            const dx = moveEv.clientX - startX;
-            const dy = moveEv.clientY - startY;
-            if (Math.hypot(dx, dy) > 3) moved = true;
-            const worldDelta = screenDeltaToWorld3D(dx, dy, dragScale);
-            node.x3 = origX3 + worldDelta.dx3;
-            node.y3 = origY3 + worldDelta.dy3;
-            node.z3 = origZ3 + worldDelta.dz3;
+          if (state.linkSourceNodeId && state.linkSourceNodeId !== n.id) {
+            activeMap.edges = activeMap.edges || [];
+            activeMap.edges.push({ id: crypto.randomUUID(), from: state.linkSourceNodeId, to: n.id });
+            state.linkSourceNodeId = null;
+            activeMap.updated_at = new Date().toISOString();
+            saveCache();
             renderMindmaps();
-          };
+            enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: activeMap });
+            showToast("Nœuds reliés");
+            return;
+          }
 
-          const onUp = () => {
-            window.removeEventListener("pointermove", onMove);
-            window.removeEventListener("pointerup", onUp);
-            if (moved) {
-              currentMap.updated_at = new Date().toISOString();
-              saveCache();
-              enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
-            } else if (node.linkedMapId) {
-              const target = state.mindmaps.find((m) => m.id === node.linkedMapId);
-              if (target) {
-                state.activeSpaceId = target.space_id;
-                state.activeMindmapId = target.id;
-                state.selectedNodeId = null;
-                localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
-                showToast("Passage vers « " + target.title + " »");
-                renderAll();
-              }
-            }
-          };
-
-          window.addEventListener("pointermove", onMove);
-          window.addEventListener("pointerup", onUp);
+          draggingNode = true;
+          lastX = ev.clientX;
+          lastY = ev.clientY;
+          div.setPointerCapture(ev.pointerId);
+          renderMindmaps();
         });
 
-        stage.appendChild(el);
+        div.addEventListener("pointermove", (ev) => {
+          if (!draggingNode) return;
+          const dx = (ev.clientX - lastX) / Math.max(0.5, mmCamera.zoom);
+          const dy = (ev.clientY - lastY) / Math.max(0.5, mmCamera.zoom);
+          lastX = ev.clientX;
+          lastY = ev.clientY;
+          n.x = Math.round((Number(n.x || 0) + dx));
+          n.y = Math.round((Number(n.y || 0) + dy));
+          renderMindmaps();
+        });
+
+        div.addEventListener("pointerup", () => {
+          if (!draggingNode) return;
+          draggingNode = false;
+          activeMap.updated_at = new Date().toISOString();
+          saveCache();
+          enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: activeMap });
+        });
+
+        stage.appendChild(div);
       });
     }
 
-    function computeHydrationScience(todayLogs, goalMl) {
-      const totalMl = todayLogs.reduce((s, w) => s + Number(w.ml || 0), 0);
-      const waterLikeMl = todayLogs.filter((w) => w.drink === "Eau" || w.drink === "Tisane" || w.drink === "Eau pétillante").reduce((s, w) => s + Number(w.ml || 0), 0);
-      const caffeineMl = todayLogs.filter((w) => w.drink === "Café / Thé").reduce((s, w) => s + Number(w.ml || 0), 0);
-      const sodaMl = todayLogs.filter((w) => w.drink === "Soda").reduce((s, w) => s + Number(w.ml || 0), 0);
+    (function initMindmapCameraControls() {
+      const stage = document.getElementById("mindmap-stage");
+      let draggingBg = false;
+      let startX = 0;
+      let startY = 0;
 
-      if (!totalMl) {
-        return { score: "-- / 100", summary: "Aucune boisson enregistrée aujourd'hui." };
-      }
+      stage.addEventListener("pointerdown", (ev) => {
+        if (ev.target !== stage && ev.target.tagName !== "svg") return;
+        draggingBg = true;
+        startX = ev.clientX;
+        startY = ev.clientY;
+        stage.setPointerCapture(ev.pointerId);
+      });
 
-      const ratioGoal = Math.min(1, totalMl / Math.max(1000, goalMl));
-      const pureRatio = waterLikeMl / totalMl;
-      const sodaPenalty = Math.min(35, Math.round(sodaMl / 25));
-      const caffeinePenalty = caffeineMl > 500 ? Math.min(15, Math.round((caffeineMl - 500) / 30)) : 0;
+      stage.addEventListener("pointermove", (ev) => {
+        if (!draggingBg) return;
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        startX = ev.clientX;
+        startY = ev.clientY;
+        const mode = document.getElementById("mm-drag-mode").value;
+        if (mode === "pan" || ev.shiftKey) {
+          mmCamera.panX += dx;
+          mmCamera.panY += dy;
+        } else {
+          mmCamera.rotY += dx * 0.45;
+          mmCamera.rotX = Math.max(-75, Math.min(75, mmCamera.rotX - dy * 0.45));
+        }
+        renderMindmaps();
+      });
 
-      let score = Math.round(ratioGoal * 75 + pureRatio * 25 - sodaPenalty - caffeinePenalty);
-      score = Math.max(0, Math.min(100, score));
-
-      const notes = [`${totalMl} ml / ${goalMl} ml (${Math.round(ratioGoal * 100)} %).`];
-      if (pureRatio >= 0.75) notes.push("Bonne dominante d'eau / tisane.");
-      if (sodaMl > 0) notes.push(`Soda (${sodaMl} ml) : compense avec de l'eau.`);
-      if (caffeineMl > 400) notes.push(`Caféine (${caffeineMl} ml) : garde l'eau en base.`);
-
-      return { score: `${score} / 100`, summary: notes.join(" ") };
-    }
-
-    function computeSleepDurationHours(bedTime, wakeTime) {
-      if (!bedTime || !wakeTime) return 7.5;
-      const [bh, bm] = bedTime.split(":").map(Number);
-      const [wh, wm] = wakeTime.split(":").map(Number);
-      let startMin = bh * 60 + bm;
-      let endMin = wh * 60 + wm;
-      if (endMin <= startMin) endMin += 24 * 60;
-      return Math.max(0, Math.round(((endMin - startMin) / 60) * 10) / 10);
-    }
-
-    function renderSleepSection() {
-      const avgLabel = document.getElementById("sleep-avg-label");
-      const coachText = document.getElementById("sleep-coach-text");
-      const barsEl = document.getElementById("sleep-bars");
-
-      const sorted = [...state.sleepLogs].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-      const last7 = sorted.slice(-7);
-
-      if (!last7.length) {
-        avgLabel.textContent = "Aucune donnée";
-        coachText.textContent = "Enregistre une nuit pour voir la durée estimée et des repères d'hygiène du sommeil.";
-        barsEl.innerHTML = '<small style="color:var(--text-muted);grid-column:1/-1;text-align:center;">7 dernières nuits — aucune donnée</small>';
-        return;
-      }
-
-      const avgHours = Math.round((last7.reduce((s, x) => s + Number(x.hours || 7.5), 0) / last7.length) * 10) / 10;
-      const avgQual = Math.round((last7.reduce((s, x) => s + Number(x.quality || 4), 0) / last7.length) * 10) / 10;
-      avgLabel.textContent = `Moy. 7j : ${avgHours} h • Qualité ${avgQual}/5`;
-
-      const advices = [`Moyenne : ${avgHours} h (repère général : 7–9 h).`];
-      if (last7.filter((x) => x.factor === "Écrans tard").length >= 2) advices.push("Écrans tardifs notés plusieurs fois.");
-      if (last7.filter((x) => x.factor === "Caféine tardive").length >= 2) advices.push("Caféine tardive notée plusieurs fois.");
-      coachText.textContent = advices.join(" ");
-
-      barsEl.innerHTML = last7
-        .map((log) => {
-          const h = Math.max(8, Math.min(100, Math.round((Number(log.hours || 7) / 10) * 100)));
-          const shortDate = (log.date || "").slice(5);
-          return `
-            <div class="sleep-bar-col" title="${escapeHtml(log.date)} : ${log.hours}h">
-              <small style="font-size:0.65rem;color:var(--text-muted);">${log.hours}h</small>
-              <div class="sleep-bar-fill" style="height:${h}%;"></div>
-              <small style="font-size:0.65rem;color:var(--text-muted);">${escapeHtml(shortDate)}</small>
-            </div>`;
-        })
-        .join("");
-    }
-
-    function initCoachChatIfEmpty() {
-      if (!state.coachChat.length) {
-        state.coachChat.push({
-          id: crypto.randomUUID(),
-          role: "coach",
-          text: "Indique-moi ton équipement (haltères, élastiques, poids du corps), ton poids (kg), ta taille (cm) et ton objectif."
-        });
-      }
-    }
-
-    function generateCoachReplyFromMessage(userText) {
-      const lower = userText.toLowerCase();
-      const weightMatch = userText.match(/(\d{2,3}(?:[.,]\d)?)\s*kg/i);
-      const heightMatch = userText.match(/(?:1[.,]\d{2}|1\d{2})\s*(?:m|cm)?/i);
-
-      if (weightMatch) state.coachProfile.weightKg = parseFloat(weightMatch[1].replace(",", "."));
-      if (heightMatch) {
-        let hVal = parseFloat(heightMatch[0].replace(",", "."));
-        if (hVal < 2.5) hVal = Math.round(hVal * 100);
-        state.coachProfile.heightCm = Math.round(hVal);
-      }
-      if (/haltère|dumbbell|banc|kettlebell|élastique|barre|poids du corps|traction|chaise/i.test(lower)) {
-        state.coachProfile.equipment = userText;
-      }
-
-      let imcInfo = "";
-      if (state.coachProfile.weightKg && state.coachProfile.heightCm) {
-        const m = state.coachProfile.heightCm / 100;
-        const imc = (state.coachProfile.weightKg / (m * m)).toFixed(1);
-        imcInfo = `Profil : ${state.coachProfile.weightKg} kg, ${state.coachProfile.heightCm} cm (IMC ${imc}). `;
-      }
-
-      if (/haltère|dumbbell|banc/i.test(state.coachProfile.equipment + " " + lower)) {
-        return `${imcInfo}Séance haltères : Développé 4×8–12 (repos 90s), Rowing un bras 4×10/côté, Goblet squat 3×12, Gainage 3×45s.`;
-      }
-      if (/élastique|bande/i.test(state.coachProfile.equipment + " " + lower)) {
-        return `${imcInfo}Séance élastiques : Développé/Pompes 4×12, Tirage 4×12, Squat 3×15, Gainage latéral 3×30s.`;
-      }
-      return `${imcInfo}Séance poids du corps : Pompes 4×8–15, Squats 4×12–20, Dos/Superman 3×12, Gainage 3×45s.`;
-    }
-
-    function renderSportCoachChat() {
-      initCoachChatIfEmpty();
-      const box = document.getElementById("sport-chat-log");
-      box.innerHTML = state.coachChat
-        .map((m) => `<div class="msg ${m.role === "user" ? "mine" : ""}"><strong>${m.role === "user" ? "Toi" : "Coach"} :</strong> ${escapeHtml(m.text)}</div>`)
-        .join("");
-      box.scrollTop = box.scrollHeight;
-    }
+      stage.addEventListener("pointerup", () => { draggingBg = false; });
+      stage.addEventListener("wheel", (ev) => {
+        ev.preventDefault();
+        mmCamera.zoom = Math.max(0.5, Math.min(2.0, mmCamera.zoom + (ev.deltaY < 0 ? 0.1 : -0.1)));
+        renderMindmaps();
+      }, { passive: false });
+    })();
 
     function renderVitalite() {
       const today = todayISO();
       const goal = Number(state.style.waterGoal || 2200);
       const todayLogs = state.waterLogs.filter((w) => w.date === today);
       const totalMl = todayLogs.reduce((s, w) => s + Number(w.ml || 0), 0);
-      const pct = Math.min(100, Math.round((totalMl / Math.max(1, goal)) * 100));
+      const pct = Math.min(100, Math.round((totalMl / goal) * 100));
 
       document.getElementById("water-progress-label").textContent = `${totalMl} / ${goal} ml (${pct} %)`;
       document.getElementById("water-progress-fill").style.width = pct + "%";
       document.getElementById("top-water-val").textContent = String(totalMl);
 
-      const sci = computeHydrationScience(todayLogs, goal);
-      document.getElementById("water-science-score").textContent = sci.score;
-      document.getElementById("water-science-text").textContent = sci.summary;
+      let score = Math.min(100, Math.round((totalMl / goal) * 85));
+      const sugaryCount = todayLogs.filter((w) => String(w.drink).toLowerCase().includes("soda")).length;
+      if (sugaryCount > 0) score = Math.max(10, score - sugaryCount * 12);
+      if (totalMl >= goal && sugaryCount === 0) score = 100;
 
-      const waterList = document.getElementById("water-logs-list");
-      waterList.innerHTML = todayLogs.length
-        ? todayLogs
-            .slice()
-            .reverse()
-            .map((w) => `<div class="budget-row"><span>💧 <strong>${escapeHtml(w.drink)}</strong> — ${Number(w.ml)} ml</span><button type="button" data-del-water="${w.id}" style="padding:3px 8px;font-size:0.75rem;min-height:28px;">×</button></div>`)
-            .join("")
-        : '<small style="color:var(--text-muted);">Aucune prise enregistrée aujourd\'hui.</small>';
+      document.getElementById("water-science-score").textContent = `${score} / 100`;
+      const sciText = totalMl === 0
+        ? "Une hydratation régulière soutient la concentration et réduit la fatigue cognitive. Commence par un verre d'eau de 250 ml."
+        : totalMl < goal * 0.6
+          ? `Tu es à ${totalMl} ml sur ${goal} ml : vise de petites prises régulières (200–300 ml) plutôt que de boire d'un coup.`
+          : sugaryCount > 0
+            ? "Bon volume hydrique, mais limite les boissons sucrées (sodas) qui ajoutent des sucres rapides sans améliorer l'hydratation."
+            : "Excellente régularité hydrique : volume bien réparti et boissons sobres.";
+      document.getElementById("water-science-text").textContent = sciText;
 
-      waterList.querySelectorAll("[data-del-water]").forEach((btn) => {
+      document.getElementById("water-logs-list").innerHTML = todayLogs.length
+        ? todayLogs.map((w) => `
+            <div class="budget-row">
+              <span>💧 <strong>${escapeHtml(w.drink)}</strong> — ${w.ml} ml</span>
+              <button type="button" class="danger" data-del-water="${w.id}" style="padding:3px 8px;font-size:0.75rem;min-height:28px;">✕</button>
+            </div>`).join("")
+        : `<small style="color:var(--text-muted);">Aucune boisson enregistrée aujourd'hui.</small>`;
+
+      document.querySelectorAll("[data-del-water]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.waterLogs = state.waterLogs.filter((x) => x.id !== btn.dataset.delWater);
           saveCache();
-          runAutoBackupIfNeeded(true);
           renderVitalite();
           renderRecapBanner();
         });
       });
 
-      const ritList = document.getElementById("rituals-list");
-      ritList.innerHTML = state.rituals
+      document.getElementById("rituals-list").innerHTML = state.rituals
         .map((r) => {
-          const doneToday = r.doneDate === today;
+          const isDone = r.doneDate === today;
           return `
-            <label class="budget-row" style="cursor:pointer;">
-              <span class="row" style="gap:8px;flex:1;">
-                <input type="checkbox" data-ritual-id="${r.id}" ${doneToday ? "checked" : ""} />
-                <span style="${doneToday ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(r.label)}</span>
-              </span>
-              <span class="pill">🔥 ${Number(r.streak || 0)}j</span>
-            </label>`;
+            <div class="budget-row">
+              <label class="row" style="gap:8px;cursor:pointer;flex:1;">
+                <input type="checkbox" ${isDone ? "checked" : ""} data-ritual-id="${r.id}" />
+                <span style="${isDone ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(r.label)}</span>
+              </label>
+              <span class="pill">🔥 ${r.streak || 0}j</span>
+              <button type="button" class="danger" data-del-ritual="${r.id}" style="padding:3px 8px;font-size:0.75rem;min-height:28px;">✕</button>
+            </div>`;
         })
         .join("");
 
-      ritList.querySelectorAll("[data-ritual-id]").forEach((cb) => {
+      document.querySelectorAll("[data-ritual-id]").forEach((cb) => {
         cb.addEventListener("change", () => {
-          const rit = state.rituals.find((x) => x.id === cb.dataset.ritualId);
-          if (!rit) return;
-          if (cb.checked) {
-            if (rit.doneDate !== today) {
-              rit.streak = rit.doneDate === addDaysISO(today, -1) ? Number(rit.streak || 0) + 1 : 1;
-              rit.doneDate = today;
-            }
-          } else {
-            rit.doneDate = "";
-            rit.streak = Math.max(0, Number(rit.streak || 1) - 1);
+          const r = state.rituals.find((x) => x.id === cb.dataset.ritualId);
+          if (!r) return;
+          if (cb.checked && r.doneDate !== today) {
+            r.doneDate = today;
+            r.streak = (r.streak || 0) + 1;
+          } else if (!cb.checked && r.doneDate === today) {
+            r.doneDate = "";
+            r.streak = Math.max(0, (r.streak || 1) - 1);
           }
           saveCache();
-          runAutoBackupIfNeeded(true);
+          renderVitalite();
+        });
+      });
+
+      document.querySelectorAll("[data-del-ritual]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.rituals = state.rituals.filter((x) => x.id !== btn.dataset.delRitual);
+          saveCache();
           renderVitalite();
         });
       });
 
       renderSleepSection();
-      renderSportCoachChat();
+      renderSportCoachAndWorkouts();
+    }
+
+    function computeSleepHours(bedStr, wakeStr) {
+      if (!bedStr || !wakeStr) return 7.5;
+      const [bh, bm] = bedStr.split(":").map(Number);
+      const [wh, wm] = wakeStr.split(":").map(Number);
+      let startMin = bh * 60 + bm;
+      let endMin = wh * 60 + wm;
+      if (endMin <= startMin) endMin += 24 * 60;
+      return Math.max(2, Math.min(14, Math.round(((endMin - startMin) / 60) * 10) / 10));
+    }
+
+    function renderSleepSection() {
+      const last7 = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = addDaysISO(todayISO(), -i);
+        const found = state.sleepLogs.find((s) => s.date === d);
+        last7.push({ date: d, hours: found ? found.hours : 0, quality: found ? found.quality : 0, factor: found ? found.factor : "" });
+      }
+
+      const logged = last7.filter((x) => x.hours > 0);
+      const avg = logged.length ? (logged.reduce((s, x) => s + x.hours, 0) / logged.length).toFixed(1) : "--";
+      document.getElementById("sleep-avg-label").textContent = avg !== "--" ? `Moyenne 7j : ${avg} h` : "";
+
+      document.getElementById("sleep-bars").innerHTML = last7
+        .map((d) => {
+          const pct = Math.min(100, Math.round((d.hours / 10) * 100));
+          const color = d.hours >= 7 && d.hours <= 9 ? "var(--ok)" : d.hours > 0 ? "var(--warn)" : "var(--border)";
+          return `
+            <div class="sleep-bar-col" title="${d.date} : ${d.hours}h (${d.factor || "aucun"})">
+              <small style="font-size:0.68rem;">${d.hours > 0 ? d.hours + "h" : "-"}</small>
+              <div class="sleep-bar-fill" style="height:${Math.max(8, pct)}%;background:${color};"></div>
+              <small style="font-size:0.65rem;color:var(--text-muted);">${d.date.slice(5)}</small>
+            </div>`;
+        })
+        .join("");
+
+      const coachEl = document.getElementById("sleep-coach-text");
+      if (!logged.length) {
+        coachEl.textContent = "La fenêtre de sommeil adulte recommandée se situe autour de 7 à 9 heures avec des horaires réguliers. Enregistre une nuit pour voir ta tendance.";
+        return;
+      }
+      const numAvg = Number(avg);
+      const lateFactors = logged.filter((x) => x.factor && x.factor !== "Nuit calme");
+      if (numAvg < 7) {
+        coachEl.textContent = `Moyenne à ${avg} h : un déficit de sommeil répété augmente la fatigue diurne. Essaie d'avancer ton coucher de 20 à 30 min sur les prochains jours${lateFactors.length ? ` et surveille les facteurs (« ${lateFactors[lateFactors.length - 1].factor} »)` : ""}.`;
+      } else if (numAvg > 9) {
+        coachEl.textContent = `Moyenne à ${avg} h : durée longue. Vérifie la qualité ressentie et garde une heure de réveil stable pour ancrer ton rythme circadien.`;
+      } else {
+        coachEl.textContent = `Moyenne équilibrée (${avg} h) dans la zone de récupération de 7–9 h. La constance de l'heure de réveil reste le meilleur repère circadien.`;
+      }
+    }
+
+    function initCoachWelcomeIfNeeded() {
+      if (!state.coachChat.length) {
+        state.coachChat.push({
+          from: "coach",
+          text: "Salut ! Je suis ton coach sport local. Dis-moi de quel matériel tu disposes (haltères, élastiques, poids du corps, salle...), ton poids (kg), ta taille (cm) et ton objectif (prise de muscle, remise en forme, endurance) pour que je te propose une séance adaptée."
+        });
+      }
+    }
+
+    function replyFromCoach(userText) {
+      const p = state.coachProfile;
+      const lower = userText.toLowerCase();
+
+      const weightMatch = lower.match(/(\d{2,3}(?:[.,]\d)?)\s*kg/);
+      const heightMatch = lower.match(/(\d{3})\s*cm/);
+      if (weightMatch) p.weightKg = parseFloat(weightMatch[1].replace(",", "."));
+      if (heightMatch) p.heightCm = parseInt(heightMatch[1], 10);
+
+      if (lower.includes("halt") || lower.includes("banc") || lower.includes("barre") || lower.includes("poids du corps") || lower.includes("élast") || lower.includes("elast")) {
+        p.equipment = userText;
+      }
+      if (lower.includes("muscle") || lower.includes("force") || lower.includes("forme") || lower.includes("endurance") || lower.includes("perte") || lower.includes("cardio")) {
+        p.goal = userText;
+      }
+
+      const missing = [];
+      if (!p.equipment) missing.push("ton matériel disponible");
+      if (!p.weightKg) missing.push("ton poids en kg");
+      if (!p.heightCm) missing.push("ta taille en cm");
+      if (!p.goal) missing.push("ton objectif");
+
+      let reply = "";
+      if (missing.length) {
+        reply = `Bien noté. Pour affiner ta programmation, indique-moi aussi : ${missing.join(", ")}.`;
+      } else {
+        const hasWeights = /halt|barre|banc|charge|kg/i.test(p.equipment);
+        const imc = p.heightCm > 100 ? (p.weightKg / Math.pow(p.heightCm / 100, 2)).toFixed(1) : null;
+        reply = `Profil complet (${p.weightKg} kg, ${p.heightCm} cm${imc ? `, IMC ${imc}` : ""}) — Objectif : ${p.goal}.\n` +
+          (hasWeights
+            ? "Séance suggérée : 4 séries de 8–12 répétitions sur un mouvement de poussée (développé), 4 × 8–12 de tirage (rowing), 3 × 12 jambes (fentes/squats) et 3 × 30–45s gainage, avec 90s de repos."
+            : "Séance suggérée : 4 séries de pompes (ou inclinées), 4 séries de rowing / tractions / superman, 4 séries de squats/fentes et 3 × 40s gainage, avec 60–90s de repos.");
+      }
+
+      state.coachChat.push({ from: "user", text: userText });
+      state.coachChat.push({ from: "coach", text: reply });
+      saveCache();
+      renderSportCoachAndWorkouts();
+    }
+
+    function renderSportCoachAndWorkouts() {
+      initCoachWelcomeIfNeeded();
+      const chatLog = document.getElementById("sport-chat-log");
+      chatLog.innerHTML = state.coachChat
+        .map((m) => `
+          <div class="msg ${m.from === "user" ? "mine" : ""}">
+            <strong>${m.from === "user" ? "Toi" : "🏋️ Coach"}</strong>
+            <div>${escapeHtml(m.text)}</div>
+          </div>`)
+        .join("");
+      chatLog.scrollTop = chatLog.scrollHeight;
 
       const wList = document.getElementById("workouts-list");
-      const todayWorkouts = state.workouts.filter((w) => w.date === today);
-      wList.innerHTML = todayWorkouts.length
-        ? todayWorkouts
-            .map((w) => {
-              const vol = Number(w.sets || 0) * Number(w.reps || 0) * Number(w.weight || 0);
-              return `
-                <div class="budget-row">
-                  <div style="min-width:0;flex:1;">
-                    <strong>${escapeHtml(w.title)}</strong>
-                    <div style="font-size:0.8rem;color:var(--text-muted);">${w.sets}×${w.reps} @ ${w.weight} kg • Vol. ${vol.toFixed(0)} kg</div>
-                  </div>
-                  <div class="row">
-                    <button type="button" data-start-rest="${w.restSec || 90}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">⏱️ ${w.restSec || 90}s</button>
-                    <button type="button" class="danger" data-del-workout="${w.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">×</button>
-                  </div>
-                </div>`;
-            })
-            .join("")
-        : '<small style="color:var(--text-muted);">Aucune série aujourd\'hui.</small>';
+      wList.innerHTML = state.workouts.length
+        ? state.workouts.slice(0, 15).map((w) => `
+            <div class="budget-row">
+              <div>
+                <strong>${escapeHtml(w.title)}</strong>
+                <div class="meta">
+                  <span>${w.sets} × ${w.reps} reps</span>
+                  <span>@ ${w.weight} kg</span>
+                  <span>${escapeHtml(w.date || todayISO())}</span>
+                </div>
+              </div>
+              <div class="row" style="gap:5px;">
+                <button type="button" data-rest-btn="${w.restSec || 90}" style="padding:5px 9px;font-size:0.78rem;min-height:32px;">⏱️ Repos ${w.restSec || 90}s</button>
+                <button type="button" class="danger" data-del-workout="${w.id}" style="padding:5px 9px;font-size:0.78rem;min-height:32px;">✕</button>
+              </div>
+            </div>`).join("")
+        : `<small style="color:var(--text-muted);">Aucune série enregistrée pour l'instant.</small>`;
 
-      wList.querySelectorAll("[data-start-rest]").forEach((btn) => {
-        btn.addEventListener("click", () => startRestTimer(Number(btn.dataset.startRest)));
+      wList.querySelectorAll("[data-rest-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => startRestTimer(Number(btn.dataset.restBtn)));
       });
 
       wList.querySelectorAll("[data-del-workout]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.workouts = state.workouts.filter((x) => x.id !== btn.dataset.delWorkout);
           saveCache();
-          runAutoBackupIfNeeded(true);
-          renderVitalite();
+          renderSportCoachAndWorkouts();
         });
       });
     }
@@ -3506,48 +3426,54 @@
       const catFilter = document.getElementById("budget-cat-filter").value;
 
       const monthItems = state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr));
-      const income = monthItems.filter((b) => b.type === "income").reduce((s, b) => s + Number(b.amount || 0), 0);
-      const expense = monthItems.filter((b) => b.type === "expense").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const inc = monthItems.filter((b) => b.type === "income").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const exp = monthItems.filter((b) => b.type === "expense").reduce((s, b) => s + Number(b.amount || 0), 0);
       const fixedExp = monthItems.filter((b) => b.type === "expense" && b.recurring).reduce((s, b) => s + Number(b.amount || 0), 0);
-      const balance = income - expense;
+      const solde = inc - exp;
 
       document.getElementById("budget-kpis").innerHTML = `
-        <div class="recap-stat-card"><small style="color:var(--text-muted);">Entrées</small><div class="recap-big-num" style="color:var(--ok);">+${income.toFixed(2)} €</div></div>
-        <div class="recap-stat-card"><small style="color:var(--text-muted);">Dépenses</small><div class="recap-big-num" style="color:#f87171;">-${expense.toFixed(2)} €</div></div>
-        <div class="recap-stat-card"><small style="color:var(--text-muted);">Fixes</small><div class="recap-big-num" style="color:var(--warn);">${fixedExp.toFixed(2)} €</div></div>
-        <div class="recap-stat-card"><small style="color:var(--text-muted);">Solde net</small><div class="recap-big-num">${balance >= 0 ? "+" : ""}${balance.toFixed(2)} €</div></div>`;
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Entrées</small><div class="recap-big-num amt-in">+${inc.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Dépenses</small><div class="recap-big-num amt-out">-${exp.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Charges fixes</small><div class="recap-big-num">${fixedExp.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Solde net</small><div class="recap-big-num">${solde >= 0 ? "+" : ""}${solde.toFixed(2)} €</div></div>
+      `;
 
-      const fixedList = document.getElementById("budget-fixed-list");
-      const recurringItems = monthItems.filter((b) => b.recurring);
-      fixedList.innerHTML = recurringItems.length
-        ? recurringItems.map((b) => `<div class="budget-row"><div style="min-width:0;flex:1;"><strong>${escapeHtml(b.label)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}</div></div><span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span></div>`).join("")
-        : '<small style="color:var(--text-muted);">Aucune charge fixe sur ce mois.</small>';
+      const fixedItems = monthItems.filter((b) => b.recurring);
+      document.getElementById("budget-fixed-list").innerHTML = fixedItems.length
+        ? fixedItems.map((b) => `
+            <div class="budget-row">
+              <span><strong>${escapeHtml(b.label)}</strong> <small style="color:var(--text-muted);">(${escapeHtml(b.category)})</small></span>
+              <span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span>
+            </div>`).join("")
+        : `<small style="color:var(--text-muted);">Aucune charge fixe cochée ce mois-ci.</small>`;
 
-      const filtered = monthItems.filter((b) => catFilter === "all" || b.category === catFilter);
-      const txList = document.getElementById("budget-tx-list");
-      txList.innerHTML = filtered.length
-        ? filtered
-            .map(
-              (b) => `
+      const filteredTx = monthItems.filter((b) => catFilter === "all" || b.category === catFilter);
+      document.getElementById("budget-tx-list").innerHTML = filteredTx.length
+        ? filteredTx.map((b) => {
+            const rm = state.rooms.find((r) => r.id === b.roomId);
+            return `
               <div class="budget-row">
-                <div style="min-width:0;flex:1;">
+                <div>
                   <strong>${escapeHtml(b.label)}</strong>
-                  <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}${b.room ? ` • ${escapeHtml(b.room)}` : ""}${b.recurring ? ` • Fixe` : ""}</div>
+                  <div class="meta">
+                    <span>${escapeHtml(b.date)}</span>
+                    <span>${escapeHtml(b.category)}</span>
+                    ${rm ? `<span>${escapeHtml(rm.icon || "🏛️")} ${escapeHtml(rm.name)}</span>` : ""}
+                    ${b.recurring ? `<span>🔁 Fixe</span>` : ""}
+                  </div>
                 </div>
                 <div class="row">
                   <span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span>
-                  <button type="button" class="danger" data-del-budget="${b.id}" style="padding:3px 8px;font-size:0.75rem;min-height:28px;">×</button>
+                  <button type="button" class="danger" data-del-budget="${b.id}" style="padding:4px 8px;font-size:0.76rem;min-height:30px;">✕</button>
                 </div>
-              </div>`
-            )
-            .join("")
-        : '<small style="color:var(--text-muted);">Aucun mouvement sur ce filtre.</small>';
+              </div>`;
+          }).join("")
+        : `<small style="color:var(--text-muted);">Aucun mouvement sur cette période/catégorie.</small>`;
 
-      txList.querySelectorAll("[data-del-budget]").forEach((btn) => {
+      document.querySelectorAll("[data-del-budget]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.budgetItems = state.budgetItems.filter((x) => x.id !== btn.dataset.delBudget);
           saveCache();
-          runAutoBackupIfNeeded(true);
           renderBudget();
           renderRecapBanner();
         });
@@ -3556,405 +3482,251 @@
 
     function renderChat() {
       const box = document.getElementById("chat-box");
-      const msgs = state.messages.filter((m) => m.space_id === state.activeSpaceId);
-      if (!msgs.length) {
-        box.innerHTML = '<small style="color:var(--text-muted);">Aucun message dans cet espace.</small>';
+      const spaceMsgs = state.messages.filter((m) => m.space_id === state.activeSpaceId);
+      if (!spaceMsgs.length) {
+        box.innerHTML = `<span style="color:var(--text-muted);font-size:0.86rem;">Aucun message dans cet espace.</span>`;
         return;
       }
-      box.innerHTML = msgs
+      box.innerHTML = spaceMsgs
         .map((m) => {
-          const mine = state.user && m.author_id === state.user.id;
-          const time = m.created_at ? new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
-          return `<div class="msg ${mine ? "mine" : ""}"><div>${escapeHtml(m.body)}</div><small>${mine ? "Moi" : "Partenaire"} • ${escapeHtml(time)}</small></div>`;
+          const senderUid = m.author_id || m.sender_id;
+          const mine = state.user && senderUid === state.user.id;
+          const rm = state.rooms.find((r) => r.id === m.room_id);
+          const dateTxt = m.created_at ? new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+          return `
+            <div class="msg ${mine ? "mine" : ""}">
+              <div>${escapeHtml(m.body)}</div>
+              <small>${rm ? escapeHtml(rm.icon || "🏛️") + " " + escapeHtml(rm.name) + " • " : ""}${escapeHtml(dateTxt)}</small>
+            </div>`;
         })
         .join("");
       box.scrollTop = box.scrollHeight;
     }
 
     function renderActivityLog() {
-      const box = document.getElementById("activity-log");
+      const el = document.getElementById("activity-log");
       if (!state.activityLog.length) {
-        box.innerHTML = '<small style="color:var(--text-muted);">Aucune activité récente.</small>';
+        el.innerHTML = `<span style="color:var(--text-muted);font-size:0.84rem;">Aucune activité enregistrée pour l'instant.</span>`;
         return;
       }
-      box.innerHTML = state.activityLog
-        .map((item) => {
-          const t = new Date(item.ts).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-          return `<div class="msg"><div><strong>${escapeHtml(item.actor)}</strong> — ${escapeHtml(item.text)}</div><small>${escapeHtml(t)}</small></div>`;
+      el.innerHTML = state.activityLog
+        .map((a) => {
+          const dt = new Date(a.ts).toLocaleString("fr-FR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+          return `<div class="msg"><div><strong>${escapeHtml(a.actor)}</strong> — ${escapeHtml(a.text)}</div><small>${escapeHtml(dt)}</small></div>`;
         })
         .join("");
     }
 
+    function initGlobalSearch() {
+      const input = document.getElementById("global-search-input");
+      const resultsEl = document.getElementById("global-search-results");
+
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+          resultsEl.classList.add("hidden");
+          return;
+        }
+        const hits = [];
+        for (const t of state.tasks) {
+          if (`${t.title} ${t.locus || ""} ${t.note || ""}`.toLowerCase().includes(q)) {
+            hits.push({ kind: "Tâche", title: t.title, sub: getSpaceLabel(t.space_id), onClick: () => openQuickEditModal(t.id) });
+          }
+        }
+        for (const r of state.rooms) {
+          if (`${r.icon || ""} ${r.name}`.toLowerCase().includes(q)) {
+            hits.push({
+              kind: "Pièce",
+              title: `${r.icon || "🏛️"} ${r.name}`,
+              sub: getSpaceLabel(r.space_id),
+              onClick: () => {
+                state.activeSpaceId = r.space_id;
+                state.activeRoomId = r.id;
+                localStorage.setItem(STORAGE_KEYS.space, r.space_id);
+                localStorage.setItem(STORAGE_KEYS.room, r.id);
+                switchTab("palais");
+                renderAll();
+              }
+            });
+          }
+        }
+        for (const m of state.mindmaps) {
+          const nodeMatch = (m.nodes || []).find((n) => String(n.label || "").toLowerCase().includes(q));
+          if (String(m.title || "").toLowerCase().includes(q) || nodeMatch) {
+            hits.push({
+              kind: "Carte 3D",
+              title: m.title,
+              sub: nodeMatch ? `Nœud : ${nodeMatch.label}` : getSpaceLabel(m.space_id),
+              onClick: () => {
+                state.activeSpaceId = m.space_id;
+                state.activeMindmapId = m.id;
+                switchTab("mindmap");
+                renderMindmaps();
+              }
+            });
+          }
+        }
+        for (const b of state.budgetItems) {
+          if (`${b.label} ${b.category}`.toLowerCase().includes(q)) {
+            hits.push({
+              kind: "Budget",
+              title: `${b.label} (${Number(b.amount).toFixed(2)} €)`,
+              sub: `${b.category} • ${b.date}`,
+              onClick: () => { switchTab("budget"); renderBudget(); }
+            });
+          }
+        }
+
+        if (!hits.length) {
+          resultsEl.innerHTML = `<div style="padding:8px;font-size:0.82rem;color:var(--text-muted);">Aucun résultat pour « ${escapeHtml(q)} ».</div>`;
+        } else {
+          resultsEl.innerHTML = hits.slice(0, 12).map((h, i) => `
+            <button type="button" class="gs-item" data-gs-idx="${i}">
+              <strong>[${escapeHtml(h.kind)}] ${escapeHtml(h.title)}</strong>
+              <small style="color:var(--text-muted);">${escapeHtml(h.sub)}</small>
+            </button>`).join("");
+          resultsEl.querySelectorAll("[data-gs-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              hits[Number(btn.dataset.gsIdx)].onClick();
+              resultsEl.classList.add("hidden");
+              input.value = "";
+            });
+          });
+        }
+        resultsEl.classList.remove("hidden");
+      });
+
+      document.addEventListener("click", (ev) => {
+        if (!ev.target.closest(".global-search-wrap")) resultsEl.classList.add("hidden");
+      });
+    }
+
     function renderAll() {
-      applyComfortModes();
-      renderRecapBanner();
       renderSpaces();
-      renderPalaceTree();
+      renderRecapBanner();
       renderRooms();
       renderTasks();
+      renderPalaceTree();
       renderAgenda();
       renderChat();
       renderActivityLog();
       renderVitalite();
       renderBudget();
       renderBackupInfo();
-      renderFocusBar();
+      updateNetworkUI();
+      applyComfortModes();
       if (!document.getElementById("tab-mindmap").classList.contains("hidden")) renderMindmaps();
-    }
-
-    function runGlobalSearch(query) {
-      const box = document.getElementById("global-search-results");
-      const q = query.trim().toLowerCase();
-      if (!q) {
-        box.classList.add("hidden");
-        box.innerHTML = "";
-        return;
-      }
-      const results = [];
-      state.tasks.forEach((t) => {
-        if (String(t.title || "").toLowerCase().includes(q) || String(t.locus || "").toLowerCase().includes(q) || String(t.note || "").toLowerCase().includes(q)) {
-          results.push({ type: "📌 Tâche", title: t.title, sub: `${getSpaceLabel(t.space_id)}${t.due_date ? " • " + t.due_date : ""}`, onSelect: () => openQuickEditModal(t.id) });
-        }
-      });
-      state.rooms.forEach((r) => {
-        if (String(r.name || "").toLowerCase().includes(q)) {
-          results.push({
-            type: "🏛️ Pièce",
-            title: `${r.icon || "🏛️"} ${r.name}`,
-            sub: getSpaceLabel(r.space_id),
-            onSelect: () => {
-              state.activeSpaceId = r.space_id;
-              state.activeRoomId = r.id;
-              localStorage.setItem(STORAGE_KEYS.space, r.space_id);
-              localStorage.setItem(STORAGE_KEYS.room, r.id);
-              switchTab("palais");
-              renderAll();
-            }
-          });
-        }
-      });
-      state.mindmaps.forEach((m) => {
-        (m.nodes || []).forEach((n) => {
-          if (String(n.label || "").toLowerCase().includes(q)) {
-            results.push({
-              type: "🧠 Carte 3D",
-              title: `${n.icon || "💡"} ${n.label}`,
-              sub: m.title,
-              onSelect: () => {
-                state.activeSpaceId = m.space_id;
-                state.activeMindmapId = m.id;
-                state.selectedNodeId = n.id;
-                localStorage.setItem(STORAGE_KEYS.space, m.space_id);
-                switchTab("mindmap");
-                renderAll();
-              }
-            });
-          }
-        });
-      });
-      state.budgetItems.forEach((b) => {
-        if (String(b.label || "").toLowerCase().includes(q) || String(b.category || "").toLowerCase().includes(q)) {
-          results.push({ type: "💶 Budget", title: `${b.label} (${Number(b.amount).toFixed(2)} €)`, sub: `${b.category} • ${b.date}`, onSelect: () => switchTab("budget") });
-        }
-      });
-
-      if (!results.length) {
-        box.innerHTML = '<div style="padding:8px;color:var(--text-muted);font-size:0.84rem;">Aucun résultat.</div>';
-        box.classList.remove("hidden");
-        return;
-      }
-
-      box.innerHTML = results.slice(0, 12).map((r, idx) => `<button type="button" class="gs-item" data-gs-idx="${idx}"><strong>${escapeHtml(r.type)} : ${escapeHtml(r.title)}</strong><small style="color:var(--text-muted);">${escapeHtml(r.sub)}</small></button>`).join("");
-      box.classList.remove("hidden");
-      box.querySelectorAll("[data-gs-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          results[Number(btn.dataset.gsIdx)].onSelect();
-          box.classList.add("hidden");
-          document.getElementById("global-search-input").value = "";
-        });
-      });
-    }
-
-    function exportAgendaToIcs() {
-      const dated = getProjectedAgendaItems().filter((t) => !t.isGoogle);
-      if (!dated.length) {
-        showToast("Aucune tâche datée à exporter");
-        return;
-      }
-      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palais Mental//FR", "CALSCALE:GREGORIAN"];
-      dated.forEach((t) => {
-        const d = t.due_date.replace(/-/g, "");
-        lines.push("BEGIN:VEVENT");
-        lines.push(`UID:${t.id}@palaismental`);
-        lines.push(`DTSTAMP:${d}T090000Z`);
-        lines.push(t.due_time ? `DTSTART:${d}T${t.due_time.replace(":", "")}00` : `DTSTART;VALUE=DATE:${d}`);
-        lines.push(`SUMMARY:${String(t.title || "").replace(/,/g, "\\,")}`);
-        lines.push("END:VEVENT");
-      });
-      lines.push("END:VCALENDAR");
-
-      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `palais-mental-agenda-${todayISO()}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Fichier .ics exporté");
     }
 
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = document.getElementById("auth-error");
       errEl.textContent = "";
-      const btn = document.getElementById("btn-login");
-      btn.disabled = true;
-      btn.textContent = "Connexion...";
-      try {
-        const email = document.getElementById("login-email").value.trim();
-        const password = document.getElementById("login-password").value;
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) throw error;
-        state.user = data.user;
-        await enterApp();
-      } catch (err) {
-        errEl.textContent = err.message || "Connexion refusée.";
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Se connecter";
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = error.message;
+        return;
       }
+      state.user = data.user;
+      await onAuthenticated();
     });
 
+    async function onAuthenticated() {
+      try {
+        await ensureMemberAndSpaces();
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("app-screen").classList.remove("hidden");
+        applyStyle();
+        renderFocusBar();
+        await flushQueue();
+        await fetchAllData();
+        await fetchGoogleCalendarEvents();
+        setupRealtime();
+      } catch (err) {
+        document.getElementById("auth-error").textContent = err.message;
+        await sb.auth.signOut();
+      }
+    }
+
     document.getElementById("btn-logout").addEventListener("click", async () => {
+      if (state.realtimeChannel) sb.removeChannel(state.realtimeChannel);
       await sb.auth.signOut();
       state.user = null;
       state.member = null;
-      if (state.realtimeChannel) sb.removeChannel(state.realtimeChannel);
       document.getElementById("app-screen").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".space-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeSpaceId = btn.dataset.space;
+        localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
+        state.activeRoomId = null;
+        renderAll();
+      });
+    });
+
+    document.querySelectorAll(".nav-tab").forEach((tab) => {
+      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
     });
 
     document.getElementById("btn-toggle-ui").addEventListener("click", () => {
       state.style.uiMode = state.style.uiMode === "mobile" ? "desktop" : "mobile";
       localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
       applyStyle();
-      showToast(state.style.uiMode === "mobile" ? "Interface Mobile activée" : "Interface Complète activée");
+      showToast(state.style.uiMode === "mobile" ? "Mode Mobile activé" : "Mode Complet activé");
     });
 
     document.getElementById("btn-quick-water").addEventListener("click", () => {
-      state.waterLogs.push({ id: crypto.randomUUID(), date: todayISO(), drink: "Eau", ml: 250 });
+      state.waterLogs.unshift({ id: crypto.randomUUID(), date: todayISO(), drink: "Eau", ml: 250 });
       saveCache();
-      runAutoBackupIfNeeded(true);
       renderVitalite();
       renderRecapBanner();
-      showToast("+250 ml d'eau");
-    });
-
-    document.querySelectorAll("[data-quick-drink]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const [drink, mlStr] = btn.dataset.quickDrink.split(":");
-        const ml = Number(mlStr || 250);
-        state.waterLogs.push({ id: crypto.randomUUID(), date: todayISO(), drink, ml });
-        saveCache();
-        runAutoBackupIfNeeded(true);
-        renderVitalite();
-        renderRecapBanner();
-        showToast(`+${ml} ml (${drink})`);
-      });
-    });
-
-    document.getElementById("water-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const drink = document.getElementById("wf-drink").value;
-      const ml = Number(document.getElementById("wf-ml").value || 250);
-      state.waterLogs.push({ id: crypto.randomUUID(), date: todayISO(), drink, ml });
-      saveCache();
-      runAutoBackupIfNeeded(true);
-      renderVitalite();
-      renderRecapBanner();
-      showToast(`+${ml} ml (${drink})`);
-    });
-
-    document.getElementById("ritual-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("ritual-input");
-      const label = input.value.trim();
-      if (!label) return;
-      state.rituals.push({ id: crypto.randomUUID(), label, doneDate: "", streak: 0 });
-      input.value = "";
-      saveCache();
-      runAutoBackupIfNeeded(true);
-      renderVitalite();
-    });
-
-    document.getElementById("sleep-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const date = document.getElementById("sf-date").value || todayISO();
-      const bed = document.getElementById("sf-bed").value;
-      const wake = document.getElementById("sf-wake").value;
-      const quality = Number(document.getElementById("sf-quality").value || 4);
-      const factor = document.getElementById("sf-factor").value;
-      const hours = computeSleepDurationHours(bed, wake);
-
-      state.sleepLogs = state.sleepLogs.filter((x) => x.date !== date);
-      state.sleepLogs.push({ id: crypto.randomUUID(), date, bed, wake, hours, quality, factor });
-      saveCache();
-      runAutoBackupIfNeeded(true);
-      renderSleepSection();
-      showToast(`Nuit enregistrée (${hours} h)`);
-    });
-
-    document.getElementById("sport-chat-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("sport-chat-input");
-      const text = input.value.trim();
-      if (!text) return;
-      state.coachChat.push({ id: crypto.randomUUID(), role: "user", text });
-      const reply = generateCoachReplyFromMessage(text);
-      state.coachChat.push({ id: crypto.randomUUID(), role: "coach", text: reply });
-      input.value = "";
-      saveCache();
-      runAutoBackupIfNeeded(true);
-      renderSportCoachChat();
-    });
-
-    document.getElementById("btn-coach-reset").addEventListener("click", () => {
-      state.coachProfile = { equipment: "", weightKg: null, heightCm: null, goal: "" };
-      state.coachChat = [];
-      initCoachChatIfEmpty();
-      saveCache();
-      renderSportCoachChat();
-      showToast("Coach sport réinitialisé");
-    });
-
-    document.getElementById("workout-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("wf-title").value.trim();
-      if (!title) return;
-      const sets = Number(document.getElementById("wf-sets").value || 3);
-      const reps = Number(document.getElementById("wf-reps").value || 10);
-      const weight = Number(document.getElementById("wf-weight").value || 0);
-      const restSec = Number(document.getElementById("wf-rest").value || 90);
-
-      state.workouts.push({ id: crypto.randomUUID(), date: todayISO(), title, sets, reps, weight, restSec });
-      document.getElementById("wf-title").value = "";
-      saveCache();
-      runAutoBackupIfNeeded(true);
-      renderVitalite();
-      startRestTimer(restSec);
-      showToast("Série ajoutée + repos lancé");
-    });
-
-    function openBreatheModal() { document.getElementById("breathe-modal").classList.remove("hidden"); }
-
-    function stopBreatheSequence() {
-      if (state.breatheTimer.intervalId) clearInterval(state.breatheTimer.intervalId);
-      if (state.breatheTimer.stepTimeout) clearTimeout(state.breatheTimer.stepTimeout);
-      const circle = document.getElementById("breath-circle");
-      circle.className = "breath-circle";
-      circle.textContent = "Prêt";
-      document.getElementById("breath-step-text").textContent = "Clique sur Démarrer";
-    }
-
-    document.getElementById("btn-breathe-open").addEventListener("click", openBreatheModal);
-    document.getElementById("btn-breathe-card").addEventListener("click", openBreatheModal);
-    document.getElementById("btn-close-breathe").addEventListener("click", () => {
-      stopBreatheSequence();
-      document.getElementById("breathe-modal").classList.add("hidden");
-    });
-    document.getElementById("btn-stop-breathe").addEventListener("click", stopBreatheSequence);
-
-    document.getElementById("btn-start-breathe").addEventListener("click", () => {
-      stopBreatheSequence();
-      const circle = document.getElementById("breath-circle");
-      const label = document.getElementById("breath-step-text");
-      let cycles = 0;
-
-      const runCycle = () => {
-        if (cycles >= 5) {
-          stopBreatheSequence();
-          label.textContent = "Pause terminée";
-          showToast("Pause respiration terminée");
-          return;
-        }
-        cycles += 1;
-        circle.className = "breath-circle inhale";
-        circle.textContent = "Inspire";
-        label.textContent = `Cycle ${cycles}/5 — Inspire (4s)`;
-
-        state.breatheTimer.stepTimeout = setTimeout(() => {
-          circle.className = "breath-circle exhale";
-          circle.textContent = "Expire";
-          label.textContent = `Cycle ${cycles}/5 — Expire (4s)`;
-        }, 4000);
-      };
-
-      runCycle();
-      state.breatheTimer.intervalId = setInterval(runCycle, 8000);
+      showToast("+250 ml d'eau ajoutés");
     });
 
     document.getElementById("btn-close-recap").addEventListener("click", () => {
-      state.recapCollapsed = !state.recapCollapsed;
+      state.recapCollapsed = true;
       renderRecapBanner();
     });
 
     document.getElementById("btn-replay-recap").addEventListener("click", () => {
       state.recapCollapsed = false;
       state.zenMode = false;
-      renderAll();
+      applyComfortModes();
+      renderRecapBanner();
     });
 
     document.getElementById("btn-zen-mode").addEventListener("click", () => {
       state.zenMode = !state.zenMode;
-      renderAll();
-      showToast(state.zenMode ? "Mode Zen activé" : "Mode Zen désactivé");
+      applyComfortModes();
+      renderRecapBanner();
     });
 
     document.getElementById("btn-privacy-lock").addEventListener("click", () => {
       state.privacyLocked = !state.privacyLocked;
+      applyComfortModes();
       renderAll();
-      showToast(state.privacyLocked ? "Espaces privés masqués" : "Espaces privés visibles");
     });
 
-    document.getElementById("global-search-input").addEventListener("input", (e) => runGlobalSearch(e.target.value));
-    document.addEventListener("click", (e) => {
-      if (!e.target.closest(".global-search-wrap")) document.getElementById("global-search-results").classList.add("hidden");
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeQuickEditModal();
-      const tag = (e.target && e.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (e.key.toLowerCase() === "n") {
-        e.preventDefault();
-        switchTab("palais");
-        document.getElementById("task-title").focus();
-      }
+    document.getElementById("btn-sync-now").addEventListener("click", async () => {
+      await flushQueue();
+      await fetchAllData();
+      await fetchGoogleCalendarEvents();
+      showToast("Synchronisation terminée");
     });
 
     document.getElementById("focus-duration-select").addEventListener("change", (e) => {
-      if (!state.focus.running) {
-        state.focus.durationMin = Number(e.target.value || 25);
-        state.focus.remainingSec = state.focus.durationMin * 60;
-      }
+      state.focus.durationMin = Number(e.target.value);
+      state.focus.remainingSec = state.focus.durationMin * 60;
+      state.focus.running = false;
       renderFocusBar();
     });
-
-    document.getElementById("btn-focus-start").addEventListener("click", () => startFocusTimer(null, document.getElementById("focus-duration-select").value));
+    document.getElementById("btn-focus-start").addEventListener("click", () => startFocusTimer());
     document.getElementById("btn-focus-pause").addEventListener("click", pauseFocusTimer);
     document.getElementById("btn-focus-reset").addEventListener("click", resetFocusTimer);
-
-    document.querySelectorAll(".space-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeSpaceId = btn.dataset.space;
-        localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
-        state.selectedNodeId = null;
-        state.linkSourceNodeId = null;
-        renderAll();
-      });
-    });
-
-    document.querySelectorAll(".nav-tab").forEach((tab) => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
 
     document.getElementById("tree-show-done").addEventListener("change", renderPalaceTree);
     document.getElementById("btn-toggle-tree").addEventListener("click", () => {
@@ -3965,17 +3737,20 @@
 
     document.getElementById("room-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const nameInput = document.getElementById("room-name");
-      const iconInput = document.getElementById("room-icon");
-      const name = nameInput.value.trim();
+      const icon = document.getElementById("room-icon").value.trim() || "🏛️";
+      const name = document.getElementById("room-name").value.trim();
       if (!name) return;
-
-      const room = { id: crypto.randomUUID(), space_id: state.activeSpaceId, name, icon: iconInput.value.trim() || "🏛️", created_by: state.user.id, created_at: new Date().toISOString() };
+      const room = {
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        name,
+        icon,
+        created_at: new Date().toISOString()
+      };
       state.rooms.push(room);
       state.activeRoomId = room.id;
       localStorage.setItem(STORAGE_KEYS.room, room.id);
-      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle pièce : ${room.icon} ${room.name}`, "space-shared");
-      nameInput.value = "";
+      document.getElementById("room-name").value = "";
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_rooms", payload: room });
@@ -3984,41 +3759,38 @@
 
     document.getElementById("task-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!state.activeRoomId) {
-        showToast("Ajoute ou sélectionne d'abord une pièce");
-        return;
-      }
-      const titleEl = document.getElementById("task-title");
-      const title = titleEl.value.trim();
+      const title = document.getElementById("task-title").value.trim();
       if (!title) return;
+      const locus = document.getElementById("task-locus").value.trim();
+      const priority = document.getElementById("task-priority").value;
+      const repeat_mode = document.getElementById("task-repeat").value;
+      const due_date = document.getElementById("task-date").value || null;
+      const due_time = document.getElementById("task-time").value || null;
+      const durationMin = Number(document.getElementById("task-duration").value || 60);
+      const rawSubs = document.getElementById("task-subtasks").value.split(";").map((s) => s.trim()).filter(Boolean);
+      const subtasks = rawSubs.map((text) => ({ text, done: false }));
 
-      const subs = document.getElementById("task-subtasks").value.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: false }));
       const task = sanitizeTaskPayload({
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
-        room_id: state.activeRoomId,
+        room_id: state.activeRoomId || null,
         title,
-        locus: document.getElementById("task-locus").value.trim(),
-        priority: document.getElementById("task-priority").value,
-        repeat_mode: document.getElementById("task-repeat").value,
-        due_date: document.getElementById("task-date").value || null,
-        due_time: document.getElementById("task-time").value || null,
-        note: document.getElementById("task-note").value.trim(),
-        subtasks: subs,
+        locus,
+        priority,
+        repeat_mode,
+        due_date,
+        due_time,
+        note: "",
+        subtasks,
         done: false,
-        created_by: state.user.id,
+        created_by: state.user ? state.user.id : null,
         updated_at: new Date().toISOString()
       });
-
-      const dur = Number(document.getElementById("task-duration").value || 60);
-      writeTaskMeta(task, { assignee: "", durationMin: dur, isPrivateEvent: false, cleanNote: task.note });
+      writeTaskMeta(task, { durationMin, cleanNote: document.getElementById("task-note").value });
 
       state.tasks.unshift(task);
-      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle tâche : « ${task.title} »`, "space-shared");
-      titleEl.value = "";
-      document.getElementById("task-locus").value = "";
-      document.getElementById("task-subtasks").value = "";
-      document.getElementById("task-note").value = "";
+      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle tâche : « ${title} »`, "space-shared");
+      document.getElementById("task-form").reset();
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
@@ -4027,63 +3799,50 @@
 
     document.getElementById("task-view-mode").addEventListener("change", renderTasks);
     document.getElementById("filter-status").addEventListener("change", renderTasks);
-
     document.getElementById("btn-clear-done-tasks").addEventListener("click", async () => {
-      const doneItems = state.tasks.filter((t) => t.done && t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId));
-      if (!doneItems.length) {
-        showToast("Aucune tâche terminée");
-        return;
-      }
-      const ids = new Set(doneItems.map((x) => x.id));
-      state.tasks = state.tasks.filter((x) => !ids.has(x.id));
+      const toRemove = state.tasks.filter((t) => t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId) && t.done);
+      if (!toRemove.length) return showToast("Aucune tâche terminée à effacer");
+      const ids = new Set(toRemove.map((t) => t.id));
+      state.tasks = state.tasks.filter((t) => !ids.has(t.id));
       saveCache();
       renderAll();
-      for (const item of doneItems) await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id: item.id } });
-      showToast(`${doneItems.length} tâche(s) terminée(s) effacée(s)`);
+      for (const id of ids) await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
+      showToast(`${ids.size} tâche(s) terminée(s) effacée(s)`);
     });
 
     document.getElementById("btn-close-modal").addEventListener("click", closeQuickEditModal);
     document.getElementById("btn-qm-cancel").addEventListener("click", closeQuickEditModal);
-    document.getElementById("quick-edit-modal").addEventListener("click", (e) => {
-      if (e.target.id === "quick-edit-modal") closeQuickEditModal();
-    });
-
     document.getElementById("btn-qm-save").addEventListener("click", async () => {
       const task = state.tasks.find((x) => x.id === state.modalTaskId);
       if (!task) return;
-      const newTitle = document.getElementById("qm-title").value.trim();
-      if (!newTitle) return;
-
       const prevMeta = parseTaskMeta(task);
-      task.title = newTitle;
+      task.title = document.getElementById("qm-title").value.trim() || task.title;
       task.locus = document.getElementById("qm-locus").value.trim();
       task.priority = document.getElementById("qm-priority").value;
       task.repeat_mode = document.getElementById("qm-repeat").value;
       task.due_date = document.getElementById("qm-date").value || null;
       task.due_time = document.getElementById("qm-time").value || null;
-
-      const subTexts = document.getElementById("qm-subtasks").value.split(";").map((s) => s.trim()).filter(Boolean);
-      const oldSubs = Array.isArray(task.subtasks) ? task.subtasks : [];
-      task.subtasks = subTexts.map((text) => {
-        const match = oldSubs.find((o) => o.text === text);
-        return { text, done: match ? !!match.done : false };
+      const newSubs = document.getElementById("qm-subtasks").value.split(";").map((s) => s.trim()).filter(Boolean);
+      task.subtasks = newSubs.map((text, idx) => ({ text, done: !!(task.subtasks && task.subtasks[idx] && task.subtasks[idx].done) }));
+      writeTaskMeta(task, {
+        assignee: prevMeta.assignee,
+        durationMin: Number(document.getElementById("qm-duration").value || 60),
+        isPrivateEvent: prevMeta.isPrivateEvent,
+        cleanNote: document.getElementById("qm-note").value
       });
-
-      writeTaskMeta(task, { ...prevMeta, durationMin: Number(document.getElementById("qm-duration").value || 60), cleanNote: document.getElementById("qm-note").value.trim() });
       task.updated_at = new Date().toISOString();
-      const idToSave = task.id;
       closeQuickEditModal();
       saveCache();
       renderAll();
-      await enqueueOp({ action: "upsert", table: "palace_tasks", payload: state.tasks.find((x) => x.id === idToSave) });
+      await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
       showToast("Tâche mise à jour");
     });
 
     document.getElementById("btn-qm-delete").addEventListener("click", async () => {
       const id = state.modalTaskId;
       if (!id) return;
-      closeQuickEditModal();
       state.tasks = state.tasks.filter((x) => x.id !== id);
+      closeQuickEditModal();
       saveCache();
       renderAll();
       await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
@@ -4096,66 +3855,59 @@
       closeQuickEditModal();
       switchTab("budget");
       document.getElementById("bf-label").value = task.title;
-      document.getElementById("bf-date").value = task.due_date || todayISO();
+      if (task.room_id) document.getElementById("bf-room").value = task.room_id;
       document.getElementById("bf-amount").focus();
-      showToast("Pré-rempli dans le Budget");
+      showToast("Libellé repris dans le budget");
     });
 
     document.getElementById("quick-event-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = document.getElementById("qe-title").value.trim();
-      const dateStr = document.getElementById("qe-date").value;
-      if (!title || !dateStr) return;
-
+      const due_date = document.getElementById("qe-date").value;
+      const due_time = document.getElementById("qe-time").value || null;
+      const durationMin = Number(document.getElementById("qe-duration").value || 60);
       const vis = document.getElementById("qe-visibility").value;
-      const targetSpace = vis === "shared" ? "space-shared" : state.activeSpaceId === "space-shared" ? "space-mine-a" : state.activeSpaceId;
-      let targetRoom = state.rooms.find((r) => r.space_id === targetSpace);
-      if (!targetRoom) {
-        targetRoom = { id: crypto.randomUUID(), space_id: targetSpace, name: vis === "shared" ? "Agenda Commun" : "Général", icon: "📅", created_by: state.user.id, created_at: new Date().toISOString() };
-        state.rooms.push(targetRoom);
-        await enqueueOp({ action: "insert", table: "palace_rooms", payload: targetRoom });
-      }
+      if (!title || !due_date) return;
 
-      const task = sanitizeTaskPayload({
+      const targetSpace = vis === "shared" ? "space-shared" : (state.activeSpaceId === "space-shared" ? "space-mine-a" : state.activeSpaceId);
+      const evTask = sanitizeTaskPayload({
         id: crypto.randomUUID(),
         space_id: targetSpace,
-        room_id: targetRoom.id,
+        room_id: state.activeRoomId || null,
         title,
         locus: "Agenda",
         priority: "normal",
         repeat_mode: "none",
-        due_date: dateStr,
-        due_time: document.getElementById("qe-time").value || null,
+        due_date,
+        due_time,
         note: "",
         subtasks: [],
         done: false,
-        created_by: state.user.id,
+        created_by: state.user ? state.user.id : null,
         updated_at: new Date().toISOString()
       });
-      writeTaskMeta(task, { assignee: "", durationMin: Number(document.getElementById("qe-duration").value || 60), isPrivateEvent: vis === "private", cleanNote: "" });
-
-      document.getElementById("qe-title").value = "";
-      state.tasks.unshift(task);
-      if (targetSpace === "space-shared") logActivity(`Événement ajouté : « ${title} » (${dateStr})`, "space-shared");
+      writeTaskMeta(evTask, { durationMin, isPrivateEvent: vis === "private", cleanNote: "" });
+      state.tasks.unshift(evTask);
+      if (targetSpace === "space-shared") logActivity(`Événement ajouté : « ${title} » (${due_date})`, "space-shared");
+      document.getElementById("quick-event-form").reset();
+      document.getElementById("qe-date").value = state.calSelectedDate || todayISO();
       saveCache();
       renderAll();
-      await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      showToast("Événement ajouté");
+      await enqueueOp({ action: "insert", table: "palace_tasks", payload: evTask });
+      showToast("Événement ajouté à l'agenda");
     });
 
     document.getElementById("agenda-view-mode").addEventListener("change", renderAgenda);
     document.getElementById("agenda-scope-filter").addEventListener("change", renderAgenda);
     document.getElementById("btn-refresh-gcal").addEventListener("click", fetchGoogleCalendarEvents);
     document.getElementById("btn-cal-prev").addEventListener("click", () => {
-      const mode = document.getElementById("agenda-view-mode").value;
-      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() - 7);
-      else state.calCursor.setMonth(state.calCursor.getMonth() - 1);
+      const isWeek = document.getElementById("agenda-view-mode").value === "week";
+      state.calCursor.setDate(state.calCursor.getDate() - (isWeek ? 7 : 30));
       renderAgenda();
     });
     document.getElementById("btn-cal-next").addEventListener("click", () => {
-      const mode = document.getElementById("agenda-view-mode").value;
-      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() + 7);
-      else state.calCursor.setMonth(state.calCursor.getMonth() + 1);
+      const isWeek = document.getElementById("agenda-view-mode").value === "week";
+      state.calCursor.setDate(state.calCursor.getDate() + (isWeek ? 7 : 30));
       renderAgenda();
     });
     document.getElementById("btn-cal-today").addEventListener("click", () => {
@@ -4169,15 +3921,33 @@
     });
 
     document.getElementById("btn-enable-notif").addEventListener("click", async () => {
-      if (!("Notification" in window)) {
-        showToast("Notifications non supportées ici");
-        return;
-      }
+      if (!("Notification" in window)) return showToast("Notifications non supportées ici");
       const perm = await Notification.requestPermission();
       showToast(perm === "granted" ? "Rappels activés" : "Rappels refusés");
     });
 
-    document.getElementById("btn-export-ics").addEventListener("click", exportAgendaToIcs);
+    document.getElementById("btn-export-ics").addEventListener("click", () => {
+      const items = getAgendaItems().filter((x) => !x.isGoogle);
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Palais Mental//FR"
+      ];
+      for (const it of items) {
+        const dt = it.due_date.replace(/-/g, "");
+        lines.push("BEGIN:VEVENT");
+        lines.push(`UID:${it.id}@palaismental`);
+        lines.push(`DTSTART;VALUE=DATE:${dt}`);
+        lines.push(`SUMMARY:${String(it.title).replace(/\n/g, " ")}`);
+        lines.push("END:VEVENT");
+      }
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "palais-mental-agenda.ics";
+      a.click();
+    });
 
     document.getElementById("mindmap-select").addEventListener("change", (e) => {
       state.activeMindmapId = e.target.value;
@@ -4187,381 +3957,364 @@
     });
     document.getElementById("mm-only-room").addEventListener("change", renderMindmaps);
 
-    document.getElementById("btn-del-mindmap").addEventListener("click", async () => {
-      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!currentMap) return;
-      if (!confirm(`Supprimer définitivement la carte « ${currentMap.title} » ?`)) return;
-
-      const deletedId = currentMap.id;
-      state.mindmaps = state.mindmaps.filter((m) => m.id !== deletedId);
-      state.selectedNodeId = null;
-      state.linkSourceNodeId = null;
-
-      let remainingInSpace = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
-      if (!remainingInSpace.length) {
-        const fresh = createDefaultMindmapForSpace(state.activeSpaceId, state.activeRoomId);
-        state.mindmaps.push(fresh);
-        remainingInSpace = [fresh];
-        state.activeMindmapId = fresh.id;
-        saveCache();
-        await enqueueOp({ action: "delete", table: "palace_mindmaps", payload: { id: deletedId } });
-        await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: fresh });
-      } else {
-        state.activeMindmapId = remainingInSpace[0].id;
-        saveCache();
-        await enqueueOp({ action: "delete", table: "palace_mindmaps", payload: { id: deletedId } });
-      }
-
-      renderMindmaps();
-      showToast("Carte supprimée");
-    });
-
-    document.getElementById("mm-search-input").addEventListener("input", (e) => {
-      mmCam.searchQuery = e.target.value;
-      mmCam.searchIndex = 0;
-      renderMindmaps();
-    });
-    document.getElementById("btn-mm-search-next").addEventListener("click", () => {
-      if (!mmCam.searchMatches.length) return;
-      mmCam.searchIndex = (mmCam.searchIndex + 1) % mmCam.searchMatches.length;
-      renderMindmaps();
-    });
-    document.getElementById("btn-mm-search-clear").addEventListener("click", () => {
-      document.getElementById("mm-search-input").value = "";
-      mmCam.searchQuery = "";
-      mmCam.searchMatches = [];
-      mmCam.searchIndex = -1;
-      renderMindmaps();
-    });
-
-    document.getElementById("btn-mm-zoom-in").addEventListener("click", () => {
-      mmCam.zoom = Math.min(2.2, +(mmCam.zoom + 0.15).toFixed(2));
-      renderMindmaps();
-    });
-    document.getElementById("btn-mm-zoom-out").addEventListener("click", () => {
-      mmCam.zoom = Math.max(0.5, +(mmCam.zoom - 0.15).toFixed(2));
-      renderMindmaps();
-    });
-    document.getElementById("btn-mm-reset-cam").addEventListener("click", () => {
-      mmCam.yaw = 0.35;
-      mmCam.pitch = 0.2;
-      mmCam.zoom = 1;
-      mmCam.panX = 0;
-      mmCam.panY = 0;
-      renderMindmaps();
-    });
-
-    document.getElementById("mindmap-stage").addEventListener(
-      "wheel",
-      (ev) => {
-        ev.preventDefault();
-        const delta = ev.deltaY < 0 ? 0.1 : -0.1;
-        mmCam.zoom = Math.max(0.5, Math.min(2.2, +(mmCam.zoom + delta).toFixed(2)));
-        renderMindmaps();
-      },
-      { passive: false }
-    );
-
-    document.getElementById("mindmap-stage").addEventListener("pointerdown", (ev) => {
-      if (ev.target.closest(".mm-node")) return;
-      const startX = ev.clientX;
-      const startY = ev.clientY;
-      const origYaw = mmCam.yaw;
-      const origPitch = mmCam.pitch;
-      const origPanX = mmCam.panX;
-      const origPanY = mmCam.panY;
-      const usePan = ev.shiftKey || document.getElementById("mm-drag-mode").value === "pan";
-
-      const onMove = (moveEv) => {
-        const dx = moveEv.clientX - startX;
-        const dy = moveEv.clientY - startY;
-        if (usePan) {
-          mmCam.panX = origPanX + dx;
-          mmCam.panY = origPanY + dy;
-        } else {
-          mmCam.yaw = origYaw + dx * 0.008;
-          mmCam.pitch = Math.max(-1.25, Math.min(1.25, origPitch + dy * 0.008));
-        }
-        renderMindmaps();
-      };
-
-      const onUp = () => {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-      };
-
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
-    });
-
     document.getElementById("btn-new-mindmap").addEventListener("click", async () => {
-      const title = prompt("Nom de la nouvelle carte :");
+      const title = prompt("Nom de la nouvelle carte 3D :", "Nouvelle carte");
       if (!title || !title.trim()) return;
       const newMap = {
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
-        room_id: state.activeRoomId || null,
         title: title.trim(),
-        nodes: [normalizeNode3D({ id: crypto.randomUUID(), label: title.trim(), icon: "🧠", color: "#38bdf8", x3: 0, y3: 0, z3: 0 }, 0)],
+        nodes: [{ id: "n-" + crypto.randomUUID().slice(0, 6), label: title.trim(), icon: "🧠", color: state.style.accent || "#38bdf8", x: 0, y: 0, z: 0, roomId: state.activeRoomId || "" }],
         edges: [],
-        created_by: state.user.id,
         updated_at: new Date().toISOString()
       };
       state.mindmaps.push(newMap);
       state.activeMindmapId = newMap.id;
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: newMap });
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: newMap });
+      showToast("Carte 3D créée");
     });
 
     document.getElementById("btn-dup-mindmap").addEventListener("click", async () => {
-      const src = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!src) return;
-      const idMap = new Map();
-      const clonedNodes = (src.nodes || []).map((n, idx) => {
-        const newId = crypto.randomUUID();
-        idMap.set(n.id, newId);
-        return normalizeNode3D({ ...n, id: newId }, idx);
-      });
-      const clonedEdges = (src.edges || []).map((e) => ({ from: idMap.get(e.from), to: idMap.get(e.to) })).filter((e) => e.from && e.to);
-
-      const copyMap = {
+      const src = ensureMindmapForCurrentSpace();
+      const copy = {
+        ...src,
         id: crypto.randomUUID(),
-        space_id: src.space_id,
-        room_id: src.room_id || null,
-        title: `${src.title} (copie)`,
-        nodes: clonedNodes,
-        edges: clonedEdges,
-        created_by: state.user.id,
+        title: src.title + " (copie)",
+        nodes: (src.nodes || []).map((n) => ({ ...n })),
+        edges: (src.edges || []).map((e) => ({ ...e })),
         updated_at: new Date().toISOString()
       };
-      state.mindmaps.push(copyMap);
-      state.activeMindmapId = copyMap.id;
+      state.mindmaps.push(copy);
+      state.activeMindmapId = copy.id;
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: copyMap });
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: copy });
       showToast("Carte clonée");
     });
 
-    document.getElementById("btn-add-mm-node").addEventListener("click", async () => {
-      const input = document.getElementById("mm-node-label");
-      const label = input.value.trim();
-      if (!label) return;
-      const icon = document.getElementById("mm-node-icon").value.trim() || "💡";
-      const color = document.getElementById("mm-node-color").value || "#38bdf8";
-
-      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!currentMap) return;
-      const count = currentMap.nodes.length;
-      const angle = count * 1.1;
-      const radius = 135 + (count % 3) * 40;
-
-      const node = normalizeNode3D(
-        { id: crypto.randomUUID(), label, icon, color, x3: Math.cos(angle) * radius, y3: Math.sin(angle * 0.8) * 95, z3: Math.sin(angle) * radius },
-        count
-      );
-
-      if (state.selectedNodeId) currentMap.edges.push({ from: state.selectedNodeId, to: node.id });
-      currentMap.nodes.push(node);
-      currentMap.updated_at = new Date().toISOString();
-      state.selectedNodeId = node.id;
-      input.value = "";
+    document.getElementById("btn-del-mindmap").addEventListener("click", async () => {
+      const targetMap = ensureMindmapForCurrentSpace();
+      const spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+      if (spaceMaps.length <= 1) {
+        return showToast("Impossible de supprimer la dernière carte de l'espace");
+      }
+      if (!confirm(`Supprimer définitivement la carte « ${targetMap.title} » ?`)) return;
+      state.mindmaps = state.mindmaps.filter((m) => m.id !== targetMap.id);
+      const nextMap = state.mindmaps.find((m) => m.space_id === state.activeSpaceId);
+      state.activeMindmapId = nextMap ? nextMap.id : null;
+      state.selectedNodeId = null;
+      state.linkSourceNodeId = null;
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
+      await enqueueOp({ action: "delete", table: "palace_mindmaps", payload: { id: targetMap.id } });
+      showToast("Carte supprimée");
+    });
+
+    document.getElementById("btn-add-mm-node").addEventListener("click", async () => {
+      const label = document.getElementById("mm-node-label").value.trim();
+      if (!label) return showToast("Entre un texte pour le nœud");
+      const icon = document.getElementById("mm-node-icon").value.trim() || "💡";
+      const color = document.getElementById("mm-node-color").value || "#38bdf8";
+      const activeMap = ensureMindmapForCurrentSpace();
+      activeMap.nodes = activeMap.nodes || [];
+      const newNode = {
+        id: "n-" + crypto.randomUUID().slice(0, 8),
+        label,
+        icon,
+        color,
+        x: Math.round((Math.random() - 0.5) * 240),
+        y: Math.round((Math.random() - 0.5) * 180),
+        z: Math.round((Math.random() - 0.5) * 160),
+        roomId: state.activeRoomId || ""
+      };
+      activeMap.nodes.push(newNode);
+      if (state.selectedNodeId) {
+        activeMap.edges = activeMap.edges || [];
+        activeMap.edges.push({ id: crypto.randomUUID(), from: state.selectedNodeId, to: newNode.id });
+      }
+      state.selectedNodeId = newNode.id;
+      activeMap.updated_at = new Date().toISOString();
+      document.getElementById("mm-node-label").value = "";
+      saveCache();
+      renderMindmaps();
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: activeMap });
     });
 
     document.getElementById("btn-link-mm-node").addEventListener("click", () => {
-      if (!state.selectedNodeId) {
-        showToast("Sélectionne un nœud de départ");
-        return;
-      }
+      if (!state.selectedNodeId) return showToast("Sélectionne d'abord un nœud source");
       state.linkSourceNodeId = state.selectedNodeId;
-      showToast("Clique sur le nœud cible");
+      showToast("Clique maintenant sur le second nœud à relier");
     });
 
     document.getElementById("btn-bridge-mm-map").addEventListener("click", async () => {
-      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!currentMap || !state.selectedNodeId) {
-        showToast("Sélectionne un nœud d'abord");
-        return;
-      }
-      const node = currentMap.nodes.find((n) => n.id === state.selectedNodeId);
-      if (!node) return;
-      const others = state.mindmaps.filter((m) => m.id !== currentMap.id);
-      if (!others.length) {
-        showToast("Crée une autre carte d'abord");
-        return;
-      }
-      const listStr = others.map((m, i) => `${i + 1}. ${m.title}`).join("\n");
-      const pick = prompt(`Relier « ${node.label} » vers quelle carte ?\n${listStr}\n\nNuméro :`);
-      const idx = Number(pick) - 1;
-      if (isNaN(idx) || !others[idx]) return;
-      node.linkedMapId = others[idx].id;
-      currentMap.updated_at = new Date().toISOString();
+      if (!state.selectedNodeId) return showToast("Sélectionne un nœud d'abord");
+      const spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId && m.id !== state.activeMindmapId);
+      if (!spaceMaps.length) return showToast("Crée d'abord une autre carte dans cet espace");
+      const chosen = spaceMaps[0];
+      const activeMap = ensureMindmapForCurrentSpace();
+      activeMap.edges = activeMap.edges || [];
+      activeMap.edges.push({ id: crypto.randomUUID(), from: state.selectedNodeId, to: state.selectedNodeId, bridgeMapId: chosen.id });
+      activeMap.updated_at = new Date().toISOString();
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
-      showToast(`Pont créé vers « ${others[idx].title} »`);
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: activeMap });
+      showToast("Pont créé vers « " + chosen.title + " »");
     });
 
     document.getElementById("btn-node-to-task").addEventListener("click", async () => {
-      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!currentMap || !state.selectedNodeId) {
-        showToast("Sélectionne un nœud d'abord");
-        return;
-      }
-      const node = currentMap.nodes.find((n) => n.id === state.selectedNodeId);
-      if (!node) return;
-      let targetRoom = state.rooms.find((r) => r.id === (state.activeRoomId || currentMap.room_id)) || state.rooms.find((r) => r.space_id === state.activeSpaceId);
-      if (!targetRoom) {
-        targetRoom = { id: crypto.randomUUID(), space_id: state.activeSpaceId, name: "Général", icon: "🏛️", created_by: state.user.id, created_at: new Date().toISOString() };
-        state.rooms.push(targetRoom);
-        await enqueueOp({ action: "insert", table: "palace_rooms", payload: targetRoom });
-      }
-
+      const activeMap = ensureMindmapForCurrentSpace();
+      const node = (activeMap.nodes || []).find((n) => n.id === state.selectedNodeId);
+      if (!node) return showToast("Sélectionne un nœud");
       const task = sanitizeTaskPayload({
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
-        room_id: targetRoom.id,
+        room_id: node.roomId || state.activeRoomId || null,
         title: node.label,
-        locus: currentMap.title,
+        locus: "Carte 3D : " + activeMap.title,
         priority: "normal",
         repeat_mode: "none",
         due_date: null,
         due_time: null,
-        note: "Créée depuis la Carte 3D",
+        note: "",
         subtasks: [],
         done: false,
-        created_by: state.user.id,
+        created_by: state.user ? state.user.id : null,
         updated_at: new Date().toISOString()
       });
-      node.linkedTaskId = task.id;
-      currentMap.updated_at = new Date().toISOString();
       state.tasks.unshift(task);
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
-      showToast("Tâche créée");
+      showToast("Tâche créée depuis le nœud");
     });
 
     document.getElementById("btn-node-to-budget").addEventListener("click", () => {
-      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!currentMap || !state.selectedNodeId) {
-        showToast("Sélectionne un nœud d'abord");
-        return;
-      }
-      const node = currentMap.nodes.find((n) => n.id === state.selectedNodeId);
-      if (!node) return;
+      const activeMap = ensureMindmapForCurrentSpace();
+      const node = (activeMap.nodes || []).find((n) => n.id === state.selectedNodeId);
+      if (!node) return showToast("Sélectionne un nœud");
       switchTab("budget");
       document.getElementById("bf-label").value = node.label;
+      if (node.roomId) document.getElementById("bf-room").value = node.roomId;
       document.getElementById("bf-amount").focus();
-      showToast("Pré-rempli dans le Budget");
+      showToast("Ligne budget préparée depuis le nœud");
     });
 
     document.getElementById("btn-del-mm-node").addEventListener("click", async () => {
-      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!currentMap || !state.selectedNodeId) {
-        showToast("Sélectionne un nœud à supprimer");
-        return;
-      }
-      const delId = String(state.selectedNodeId);
-      currentMap.nodes = currentMap.nodes.filter((n) => String(n.id) !== delId);
-      currentMap.edges = currentMap.edges.filter((e) => String(e.from) !== delId && String(e.to) !== delId);
-      currentMap.updated_at = new Date().toISOString();
-      state.selectedNodeId = currentMap.nodes[0] ? currentMap.nodes[0].id : null;
-      if (state.linkSourceNodeId === delId) state.linkSourceNodeId = null;
+      if (!state.selectedNodeId) return showToast("Sélectionne un nœud à supprimer");
+      const activeMap = ensureMindmapForCurrentSpace();
+      activeMap.nodes = (activeMap.nodes || []).filter((n) => n.id !== state.selectedNodeId);
+      activeMap.edges = (activeMap.edges || []).filter((e) => e.from !== state.selectedNodeId && e.to !== state.selectedNodeId);
+      state.selectedNodeId = null;
+      activeMap.updated_at = new Date().toISOString();
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: activeMap });
       showToast("Nœud supprimé");
+    });
+
+    document.getElementById("mm-search-input").addEventListener("input", () => { mmSearchIdx = 0; renderMindmaps(); });
+    document.getElementById("btn-mm-search-next").addEventListener("click", () => {
+      if (!mmSearchMatches.length) return;
+      mmSearchIdx = (mmSearchIdx + 1) % mmSearchMatches.length;
+      renderMindmaps();
+    });
+    document.getElementById("btn-mm-search-clear").addEventListener("click", () => {
+      document.getElementById("mm-search-input").value = "";
+      mmSearchIdx = 0;
+      renderMindmaps();
+    });
+    document.getElementById("btn-mm-zoom-in").addEventListener("click", () => { mmCamera.zoom = Math.min(2.0, mmCamera.zoom + 0.15); renderMindmaps(); });
+    document.getElementById("btn-mm-zoom-out").addEventListener("click", () => { mmCamera.zoom = Math.max(0.5, mmCamera.zoom - 0.15); renderMindmaps(); });
+    document.getElementById("btn-mm-reset-cam").addEventListener("click", () => {
+      mmCamera.rotX = -12; mmCamera.rotY = 16; mmCamera.zoom = 1; mmCamera.panX = 0; mmCamera.panY = 0;
+      renderMindmaps();
+    });
+
+    document.querySelectorAll("[data-quick-drink]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const [drink, mlStr] = btn.dataset.quickDrink.split(":");
+        state.waterLogs.unshift({ id: crypto.randomUUID(), date: todayISO(), drink, ml: Number(mlStr) });
+        saveCache();
+        renderVitalite();
+        renderRecapBanner();
+      });
+    });
+
+    document.getElementById("water-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const drink = document.getElementById("wf-drink").value;
+      const ml = Number(document.getElementById("wf-ml").value || 250);
+      state.waterLogs.unshift({ id: crypto.randomUUID(), date: todayISO(), drink, ml });
+      saveCache();
+      renderVitalite();
+      renderRecapBanner();
+    });
+
+    document.getElementById("ritual-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const label = document.getElementById("ritual-input").value.trim();
+      if (!label) return;
+      state.rituals.push({ id: "r-" + crypto.randomUUID().slice(0, 6), label, doneDate: "", streak: 0 });
+      document.getElementById("ritual-input").value = "";
+      saveCache();
+      renderVitalite();
+    });
+
+    function openBreatheModal() { document.getElementById("breathe-modal").classList.remove("hidden"); }
+    function stopBreatheModal() {
+      if (state.breatheTimer.intervalId) clearInterval(state.breatheTimer.intervalId);
+      if (state.breatheTimer.stepTimeout) clearTimeout(state.breatheTimer.stepTimeout);
+      const circle = document.getElementById("breath-circle");
+      circle.className = "breath-circle";
+      circle.textContent = "Prêt";
+      document.getElementById("breath-step-text").textContent = "Pause arrêtée";
+      document.getElementById("breathe-modal").classList.add("hidden");
+    }
+
+    document.getElementById("btn-breathe-open").addEventListener("click", openBreatheModal);
+    document.getElementById("btn-breathe-card").addEventListener("click", openBreatheModal);
+    document.getElementById("btn-close-breathe").addEventListener("click", stopBreatheModal);
+    document.getElementById("btn-stop-breathe").addEventListener("click", stopBreatheModal);
+    document.getElementById("btn-start-breathe").addEventListener("click", () => {
+      stopBreatheModal();
+      openBreatheModal();
+      const circle = document.getElementById("breath-circle");
+      const label = document.getElementById("breath-step-text");
+      let cycles = 0;
+      const runCycle = () => {
+        if (cycles >= 5) {
+          circle.className = "breath-circle";
+          circle.textContent = "✓";
+          label.textContent = "Session terminée — bien joué !";
+          return;
+        }
+        cycles += 1;
+        circle.className = "breath-circle inhale";
+        circle.textContent = "Inspire";
+        label.textContent = `Cycle ${cycles}/5 — Inspire lentement (4s)`;
+        state.breatheTimer.stepTimeout = setTimeout(() => {
+          circle.className = "breath-circle exhale";
+          circle.textContent = "Expire";
+          label.textContent = `Cycle ${cycles}/5 — Expire doucement (6s)`;
+        }, 4000);
+      };
+      runCycle();
+      state.breatheTimer.intervalId = setInterval(runCycle, 10000);
+    });
+
+    document.getElementById("sleep-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("sf-date").value || todayISO();
+      const bed = document.getElementById("sf-bed").value;
+      const wake = document.getElementById("sf-wake").value;
+      const quality = Number(document.getElementById("sf-quality").value || 4);
+      const factor = document.getElementById("sf-factor").value;
+      const hours = computeSleepHours(bed, wake);
+
+      state.sleepLogs = state.sleepLogs.filter((s) => s.date !== date);
+      state.sleepLogs.push({ id: crypto.randomUUID(), date, bed, wake, hours, quality, factor });
+      saveCache();
+      renderSleepSection();
+      showToast(`Nuit enregistrée (${hours} h)`);
+    });
+
+    document.getElementById("sport-chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("sport-chat-input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = "";
+      replyFromCoach(txt);
+    });
+
+    document.getElementById("btn-coach-reset").addEventListener("click", () => {
+      state.coachProfile = { equipment: "", weightKg: null, heightCm: null, goal: "" };
+      state.coachChat = [];
+      initCoachWelcomeIfNeeded();
+      saveCache();
+      renderSportCoachAndWorkouts();
+      showToast("Coach réinitialisé");
+    });
+
+    document.getElementById("workout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const title = document.getElementById("wf-title").value.trim();
+      if (!title) return;
+      const sets = Number(document.getElementById("wf-sets").value || 3);
+      const reps = Number(document.getElementById("wf-reps").value || 10);
+      const weight = Number(document.getElementById("wf-weight").value || 0);
+      const restSec = Number(document.getElementById("wf-rest").value || 90);
+      state.workouts.unshift({ id: crypto.randomUUID(), date: todayISO(), title, sets, reps, weight, restSec });
+      document.getElementById("wf-title").value = "";
+      saveCache();
+      renderSportCoachAndWorkouts();
+      startRestTimer(restSec);
+      showToast("Série enregistrée • Repos lancé");
+    });
+
+    document.getElementById("budget-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("bf-type").value;
+      const amount = Number(document.getElementById("bf-amount").value);
+      const label = document.getElementById("bf-label").value.trim();
+      const category = document.getElementById("bf-category").value;
+      const roomId = document.getElementById("bf-room").value || "";
+      const date = document.getElementById("bf-date").value || todayISO();
+      const recurring = document.getElementById("bf-recurring").checked;
+      if (!amount || !label) return;
+
+      state.budgetItems.unshift({ id: crypto.randomUUID(), type, amount, label, category, roomId, date, recurring });
+      document.getElementById("budget-form").reset();
+      document.getElementById("bf-date").value = todayISO();
+      saveCache();
+      renderBudget();
+      renderRecapBanner();
+      showToast("Ligne ajoutée au budget");
     });
 
     document.getElementById("budget-month").addEventListener("change", renderBudget);
     document.getElementById("budget-cat-filter").addEventListener("change", renderBudget);
 
-    document.getElementById("budget-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const amount = Number(document.getElementById("bf-amount").value);
-      const label = document.getElementById("bf-label").value.trim();
-      if (!amount || amount <= 0 || !label) return;
-
-      const item = {
-        id: crypto.randomUUID(),
-        type: document.getElementById("bf-type").value,
-        amount,
-        label,
-        category: document.getElementById("bf-category").value,
-        room: document.getElementById("bf-room").value,
-        date: document.getElementById("bf-date").value || todayISO(),
-        recurring: document.getElementById("bf-recurring").checked
-      };
-
-      state.budgetItems.unshift(item);
-      document.getElementById("bf-amount").value = "";
-      document.getElementById("bf-label").value = "";
-      document.getElementById("bf-recurring").checked = false;
-      saveCache();
-      runAutoBackupIfNeeded(true);
-      renderBudget();
-      renderRecapBanner();
-      showToast("Mouvement enregistré");
-    });
-
     document.getElementById("btn-export-budget-csv").addEventListener("click", () => {
-      const monthStr = document.getElementById("budget-month").value || todayISO().slice(0, 7);
-      const rows = state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr));
-      if (!rows.length) {
-        showToast("Aucune donnée budget sur ce mois");
-        return;
+      const rows = ["date,type,categorie,libelle,montant,fixe"];
+      for (const b of state.budgetItems) {
+        rows.push(`${b.date},${b.type},"${String(b.category).replace(/"/g, '""')}","${String(b.label).replace(/"/g, '""')}",${b.amount},${b.recurring ? "oui" : "non"}`);
       }
-      const csvLines = ["Date,Type,Categorie,Piece,Libelle,Montant_EUR,Fixe_Mensuel"];
-      rows.forEach((b) => {
-        csvLines.push([
-          b.date,
-          b.type === "income" ? "Entree" : "Depense",
-          `"${String(b.category || "").replace(/"/g, '""')}"`,
-          `"${String(b.room || "").replace(/"/g, '""')}"`,
-          `"${String(b.label || "").replace(/"/g, '""')}"`,
-          Number(b.amount).toFixed(2),
-          b.recurring ? "Oui" : "Non"
-        ].join(","));
-      });
-      const blob = new Blob([csvLines.join("\r\n")], { type: "text/csv;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" });
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `budget-${monthStr}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.download = "budget-palais-mental.csv";
       a.click();
-      URL.revokeObjectURL(url);
-      showToast("Export CSV téléchargé");
     });
 
     document.getElementById("btn-export-budget-json").addEventListener("click", () => {
-      const monthStr = document.getElementById("budget-month").value || todayISO().slice(0, 7);
-      const payload = { exportedAt: new Date().toISOString(), month: monthStr, items: state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr)) };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
+      const blob = new Blob([JSON.stringify(state.budgetItems, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
-      a.href = url;
-      a.download = `budget-${monthStr}.json`;
+      a.href = URL.createObjectURL(blob);
+      a.download = "budget-palais-mental.json";
       a.click();
-      URL.revokeObjectURL(url);
-      showToast("Export JSON téléchargé");
     });
 
     document.getElementById("chat-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const input = document.getElementById("chat-input");
-      const tag = document.getElementById("chat-room-tag").value;
-      const rawText = input.value.trim();
-      if (!rawText) return;
-      const body = tag ? `[${tag}] ${rawText}` : rawText;
-
-      const msg = { id: crypto.randomUUID(), space_id: state.activeSpaceId, author_id: state.user.id, body, created_at: new Date().toISOString() };
+      const inp = document.getElementById("chat-input");
+      const body = inp.value.trim();
+      if (!body) return;
+      const room_id = document.getElementById("chat-room-tag").value || null;
+      const uid = state.user ? state.user.id : null;
+      const msg = {
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        room_id,
+        author_id: uid,
+        sender_id: uid,
+        body,
+        created_at: new Date().toISOString()
+      };
       state.messages.push(msg);
-      input.value = "";
+      inp.value = "";
       saveCache();
       renderChat();
       await enqueueOp({ action: "insert", table: "palace_messages", payload: msg });
@@ -4574,30 +4327,26 @@
     });
 
     document.getElementById("btn-save-profile").addEventListener("click", async () => {
-      const name = document.getElementById("profile-display-name").value.trim();
-      if (!name || !state.user) return;
-      const { error } = await sb.from("palace_members").update({ display_name: name }).eq("user_id", state.user.id);
-      if (error) {
-        showToast("Erreur renommage : " + error.message);
-        return;
-      }
-      state.member.display_name = name;
-      document.getElementById("member-badge").textContent = name;
+      const newName = document.getElementById("profile-display-name").value.trim();
+      if (!newName || !state.user) return;
+      state.member.display_name = newName;
+      document.getElementById("member-badge").textContent = newName;
       renderRecapBanner();
+      if (navigator.onLine) {
+        await sb.from("palace_members").update({ display_name: newName }).eq("user_id", state.user.id);
+      }
       showToast("Pseudo mis à jour");
     });
 
     document.getElementById("btn-save-gcal").addEventListener("click", async () => {
       const url = document.getElementById("gcal-ics-url").value.trim();
       localStorage.setItem(STORAGE_KEYS.gcalUrl, url);
-      runAutoBackupIfNeeded(true);
       await fetchGoogleCalendarEvents();
-      showToast("Lien Google Calendar enregistré");
+      showToast("Lien iCal enregistré");
     });
 
     document.getElementById("btn-save-style").addEventListener("click", () => {
       state.style = {
-        uiMode: document.getElementById("style-ui-mode").value,
         accent: document.getElementById("style-accent").value,
         theme: document.getElementById("style-theme").value,
         font: document.getElementById("style-font").value,
@@ -4606,14 +4355,14 @@
         density: document.getElementById("style-density").value,
         recapBudget: document.getElementById("style-recap-budget").value,
         waterGoal: Number(document.getElementById("style-water-goal").value || 2200),
-        wellnessReminderMin: Number(document.getElementById("style-wellness-reminder").value ?? 90)
+        wellnessReminderMin: Number(document.getElementById("style-wellness-reminder").value ?? 90),
+        uiMode: document.getElementById("style-ui-mode").value
       };
       localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
       applyStyle();
-      runAutoBackupIfNeeded(true);
-      renderRecapBanner();
       renderVitalite();
-      showToast("Apparence enregistrée");
+      renderRecapBanner();
+      showToast("Style et préférences enregistrés");
     });
 
     document.getElementById("auto-backup-enabled").addEventListener("change", (e) => {
@@ -4625,85 +4374,75 @@
     document.getElementById("btn-download-backup").addEventListener("click", () => {
       const snap = buildBackupObject();
       const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
+      a.href = URL.createObjectURL(blob);
       a.download = `palais-mental-backup-${todayISO()}.json`;
       a.click();
-      URL.revokeObjectURL(url);
-      showToast("Export JSON téléchargé");
+      showToast("Instantané JSON téléchargé");
     });
 
-    document.getElementById("btn-import-trigger").addEventListener("click", () => document.getElementById("import-file-input").click());
+    document.getElementById("btn-import-trigger").addEventListener("click", () => {
+      document.getElementById("import-file-input").click();
+    });
 
     document.getElementById("import-file-input").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
+      const file = e.target.files[0];
       if (!file) return;
       try {
-        const parsed = JSON.parse(await file.text());
-        if (!parsed || typeof parsed !== "object") throw new Error("Format invalide");
-        if (parsed.style) {
-          state.style = { ...state.style, ...parsed.style };
+        const data = JSON.parse(await file.text());
+        if (data.style) {
+          state.style = { ...state.style, ...data.style };
           localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
           applyStyle();
         }
-        if (typeof parsed.gcalUrl === "string") {
-          localStorage.setItem(STORAGE_KEYS.gcalUrl, parsed.gcalUrl);
-          document.getElementById("gcal-ics-url").value = parsed.gcalUrl;
-        }
-        if (Array.isArray(parsed.rooms)) state.rooms = parsed.rooms;
-        if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks.map(sanitizeTaskPayload);
-        if (Array.isArray(parsed.mindmaps)) state.mindmaps = parsed.mindmaps;
-        if (Array.isArray(parsed.messages)) state.messages = parsed.messages;
-        if (Array.isArray(parsed.budgetItems)) state.budgetItems = parsed.budgetItems;
-        if (Array.isArray(parsed.activityLog)) state.activityLog = parsed.activityLog;
-        if (Array.isArray(parsed.waterLogs)) state.waterLogs = parsed.waterLogs;
-        if (Array.isArray(parsed.sleepLogs)) state.sleepLogs = parsed.sleepLogs;
-        if (Array.isArray(parsed.workouts)) state.workouts = parsed.workouts;
-        if (Array.isArray(parsed.rituals) && parsed.rituals.length) state.rituals = parsed.rituals;
-        if (parsed.coachProfile) state.coachProfile = { ...state.coachProfile, ...parsed.coachProfile };
-        if (Array.isArray(parsed.coachChat)) state.coachChat = parsed.coachChat;
-
+        if (data.gcalUrl) localStorage.setItem(STORAGE_KEYS.gcalUrl, data.gcalUrl);
+        if (Array.isArray(data.rooms)) state.rooms = data.rooms;
+        if (Array.isArray(data.tasks)) state.tasks = data.tasks.map(sanitizeTaskPayload);
+        if (Array.isArray(data.mindmaps)) state.mindmaps = data.mindmaps;
+        if (Array.isArray(data.messages)) state.messages = data.messages;
+        if (Array.isArray(data.budgetItems)) state.budgetItems = data.budgetItems;
+        if (Array.isArray(data.waterLogs)) state.waterLogs = data.waterLogs;
+        if (Array.isArray(data.sleepLogs)) state.sleepLogs = data.sleepLogs;
+        if (Array.isArray(data.workouts)) state.workouts = data.workouts;
+        if (Array.isArray(data.rituals)) state.rituals = data.rituals;
         saveCache();
-        runAutoBackupIfNeeded(true);
         renderAll();
         showToast("Sauvegarde JSON importée");
-      } catch (err) {
-        showToast("Import impossible : " + err.message);
-      } finally {
-        e.target.value = "";
+      } catch (_) {
+        showToast("Fichier JSON invalide");
       }
+      e.target.value = "";
     });
 
     document.getElementById("btn-install-pwa").addEventListener("click", async () => {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
-        const choice = await deferredInstallPrompt.userChoice;
+        await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
-        showToast(choice.outcome === "accepted" ? "Application installée" : "Installation annulée");
-      } else {
-        showToast("Sur Chrome/Brave Android : menu ⋮ → « Installer l'application »");
+        return;
       }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      showToast(isIOS
+        ? "Sur iPhone/iPad : ouvre dans Safari → Partager → Sur l'écran d'accueil"
+        : "Utilise le menu du navigateur → Installer l'application / Ajouter à l'écran d'accueil");
     });
 
     document.getElementById("btn-wipe-local").addEventListener("click", () => {
-      if (!confirm("Effacer toutes les données locales de ce navigateur ?")) return;
+      if (!confirm("Effacer toutes les données locales enregistrées sur cet appareil ?")) return;
       Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
       try { indexedDB.deleteDatabase("PalaisMentalBackupDB"); } catch (_) {}
-      state.budgetItems = [];
-      state.waterLogs = [];
-      state.sleepLogs = [];
-      state.workouts = [];
-      state.coachChat = [];
-      renderAll();
-      showToast("Données locales effacées");
+      location.reload();
     });
 
-    document.getElementById("btn-sync-now").addEventListener("click", async () => {
-      await flushQueue();
-      await fetchAllData();
-      await fetchGoogleCalendarEvents();
-      showToast("Synchronisé");
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "Escape") closeQuickEditModal();
+      if (e.key.toLowerCase() === "n") {
+        e.preventDefault();
+        switchTab("palais");
+        document.getElementById("task-title").focus();
+      }
     });
 
     window.addEventListener("online", async () => {
@@ -4712,33 +4451,20 @@
     });
     window.addEventListener("offline", updateNetworkUI);
 
-    async function enterApp() {
-      document.getElementById("auth-screen").classList.add("hidden");
-      document.getElementById("app-screen").classList.remove("hidden");
-      document.getElementById("bf-date").value = todayISO();
-      document.getElementById("sf-date").value = todayISO();
-      document.getElementById("gcal-ics-url").value = localStorage.getItem(STORAGE_KEYS.gcalUrl) || "";
-      applyStyle();
-      updateNetworkUI();
-      await ensureMemberAndSpaces();
-      setupRealtime();
-      await flushQueue();
-      await fetchAllData();
-      await fetchGoogleCalendarEvents();
-      runAutoBackupIfNeeded(false);
-    }
-
     (async function boot() {
+      document.getElementById("sf-date").value = todayISO();
+      document.getElementById("bf-date").value = todayISO();
+      document.getElementById("qe-date").value = todayISO();
+      document.getElementById("gcal-ics-url").value = localStorage.getItem(STORAGE_KEYS.gcalUrl) || "";
+      initGlobalSearch();
       applyStyle();
+      renderBackupInfo();
       updateNetworkUI();
+
       const { data } = await sb.auth.getSession();
       if (data && data.session && data.session.user) {
         state.user = data.session.user;
-        try {
-          await enterApp();
-        } catch (err) {
-          document.getElementById("auth-error").textContent = err.message;
-        }
+        await onAuthenticated();
       }
     })();
   </script>
