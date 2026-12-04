@@ -121,7 +121,7 @@
     }
 
     .app-shell {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 12px 14px 86px;
       display: grid;
@@ -242,6 +242,132 @@
       gap: 8px;
     }
 
+    /* Visuel d'embranchements Palais Mental */
+    .palace-tree-wrap {
+      overflow-x: auto;
+      padding: 14px 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .palace-tree {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      min-width: max-content;
+    }
+
+    .tree-root {
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      box-shadow: 0 0 20px var(--accent-soft);
+    }
+
+    .tree-branches {
+      display: grid;
+      gap: 14px;
+      position: relative;
+      padding-left: 22px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .tree-room-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      position: relative;
+    }
+
+    .tree-room-row::before {
+      content: "";
+      position: absolute;
+      left: -22px;
+      top: 18px;
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .tree-room-node {
+      padding: 8px 13px;
+      border-radius: 11px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tree-room-node.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tree-tasks-col {
+      display: grid;
+      gap: 8px;
+      padding-left: 18px;
+      border-left: 2px dashed var(--border);
+    }
+
+    .tree-task-branch {
+      position: relative;
+      display: grid;
+      gap: 4px;
+    }
+
+    .tree-task-branch::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 14px;
+      width: 18px;
+      height: 2px;
+      background: var(--border);
+    }
+
+    .tree-task-node {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      max-width: 280px;
+    }
+
+    .tree-task-node.high {
+      border-left: 3px solid var(--danger);
+    }
+
+    .tree-task-node.done {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    .tree-subtasks {
+      margin-left: 16px;
+      padding-left: 10px;
+      border-left: 1.5px dotted var(--text-muted);
+      display: grid;
+      gap: 3px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
     .room-chip {
       display: inline-flex;
       align-items: center;
@@ -263,6 +389,10 @@
       border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
+    }
+
+    .task-item.overdue {
+      border-color: rgba(239, 68, 68, 0.55);
     }
 
     .task-item.done .task-title {
@@ -295,6 +425,19 @@
       gap: 8px;
       font-size: 0.85rem;
       padding-left: 6px;
+    }
+
+    .agenda-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .agenda-group h4 {
+      margin: 4px 0 0;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
     }
 
     .mindmap-stage {
@@ -415,7 +558,6 @@
         </div>
       </div>
       <div class="row">
-        <button id="btn-install-pwa" class="hidden">Installer l'app</button>
         <button id="btn-sync-now">Synchroniser</button>
         <button id="btn-logout" class="danger">Déconnexion</button>
       </div>
@@ -427,7 +569,7 @@
         <small>Espace privé</small>
       </button>
       <button id="space-btn-space-mine-b" class="space-btn" data-space="space-mine-b">
-        <strong>Mon Palais</strong>
+        <strong>Son Palais</strong>
         <small>Espace privé</small>
       </button>
       <button id="space-btn-space-shared" class="space-btn" data-space="space-shared">
@@ -441,11 +583,28 @@
       <button class="nav-tab" data-tab="planning">Planning & Agenda</button>
       <button class="nav-tab" data-tab="mindmap">Carte Mentale</button>
       <button class="nav-tab" data-tab="chat">Chat</button>
-      <button class="nav-tab" data-tab="style">Profil & Style</button>
+      <button class="nav-tab" data-tab="style">Profil & Esthétique</button>
       <button class="nav-tab" data-tab="data">Sauvegarde & Sync</button>
     </nav>
 
     <section id="tab-palais" class="grid-2">
+      <!-- Carte visuelle d'embranchements au premier coup d'œil -->
+      <div class="card col" style="grid-column: 1 / -1;">
+        <div class="row" style="justify-content:space-between;">
+          <strong>🌳 Vue d'ensemble du Palais (embranchements)</strong>
+          <div class="row">
+            <label class="row" style="gap:6px;font-size:0.82rem;color:var(--text-muted);">
+              <input id="tree-show-done" type="checkbox" />
+              Afficher les terminées
+            </label>
+            <button type="button" id="btn-toggle-tree">Masquer l'arbre</button>
+          </div>
+        </div>
+        <div id="palace-tree-wrap" class="palace-tree-wrap">
+          <div id="palace-tree" class="palace-tree"></div>
+        </div>
+      </div>
+
       <div class="card col">
         <div class="row" style="justify-content:space-between;">
           <strong>Pièces de l'espace</strong>
@@ -494,6 +653,7 @@
             <select id="filter-status">
               <option value="all">Toutes</option>
               <option value="open">À faire</option>
+              <option value="today">Aujourd'hui / En retard</option>
               <option value="done">Terminées</option>
             </select>
           </div>
@@ -504,12 +664,15 @@
 
     <section id="tab-planning" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
-        <strong>Tâches planifiées & export agenda</strong>
-        <button id="btn-export-ics">Exporter tout en .ics</button>
+        <strong>Agenda partagé & planification</strong>
+        <div class="row">
+          <label class="row" style="gap:6px;font-size:0.84rem;">
+            <input id="agenda-include-shared" type="checkbox" checked />
+            Inclure Palais Commun
+          </label>
+          <button id="btn-export-ics">Exporter en .ics</button>
+        </div>
       </div>
-      <p style="margin:0;color:var(--text-muted);font-size:0.86rem;">
-        Ajoute une tâche planifiée directement dans Google Agenda ou télécharge un fichier .ics compatible Google Agenda et Calendrier Apple.
-      </p>
       <div id="agenda-list" class="col"></div>
     </section>
 
@@ -544,18 +707,15 @@
     </section>
 
     <section id="tab-style" class="card col hidden" style="max-width:540px;">
-      <strong>Mon profil</strong>
+      <strong>Profil & personnalisation esthétique</strong>
       <label class="col" style="gap:4px;">
-        Pseudo affiché
+        Mon pseudo affiché
         <div class="row">
-          <input id="profile-display-name" type="text" placeholder="Ex. Charles" style="flex:1;" />
+          <input id="profile-display-name" type="text" placeholder="Ton pseudo..." style="flex:1;" />
           <button type="button" id="btn-save-profile" class="primary">Renommer</button>
         </div>
       </label>
-
-      <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:4px 0;" />
-
-      <strong>Personnalisation esthétique</strong>
+      <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
       <label class="col" style="gap:4px;">
         Couleur d'accentuation
         <input id="style-accent" type="color" value="#38bdf8" style="height:42px;width:100px;padding:3px;" />
@@ -580,11 +740,11 @@
     </section>
 
     <section id="tab-data" class="card col hidden" style="max-width:640px;">
-      <strong>Sauvegarde automatique JSON & export</strong>
+      <strong>Sauvegarde automatique (IndexedDB + JSON) & synchro</strong>
       <div class="row">
         <label class="row" style="gap:6px;">
           <input id="auto-backup-enabled" type="checkbox" checked />
-          Sauvegarde auto JSON (toutes les 24 h ou dès qu'un changement survient)
+          Sauvegarde auto continue (à chaque modification et toutes les 24 h)
         </label>
       </div>
       <div id="last-backup-info" style="font-size:0.85rem;color:var(--text-muted);">
@@ -634,6 +794,7 @@
       activeMindmapId: null,
       selectedNodeId: null,
       linkSourceNodeId: null,
+      lastFetchAt: 0,
       queue: JSON.parse(localStorage.getItem(STORAGE_KEYS.queue) || "[]"),
       style: JSON.parse(localStorage.getItem(STORAGE_KEYS.style) || JSON.stringify({
         accent: "#38bdf8",
@@ -643,8 +804,7 @@
       autoBackup: JSON.parse(localStorage.getItem(STORAGE_KEYS.autoBackup) || JSON.stringify({
         enabled: true,
         lastSavedAt: null,
-        dirtySinceBackup: false,
-        lastSnapshot: null
+        dirtySinceBackup: false
       })),
       realtimeChannel: null
     };
@@ -663,6 +823,29 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function addDaysISO(dateStr, days) {
+      const d = new Date((dateStr || todayISO()) + "T12:00:00");
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function saveIndexedDBBackup(snapshot) {
+      try {
+        const req = indexedDB.open("PalaisMentalBackupDB", 1);
+        req.onupgradeneeded = () => {
+          req.result.createObjectStore("snapshots");
+        };
+        req.onsuccess = () => {
+          const tx = req.result.transaction("snapshots", "readwrite");
+          tx.objectStore("snapshots").put(snapshot, "latest");
+        };
+      } catch (_) {}
     }
 
     function applyStyle() {
@@ -713,16 +896,10 @@
       updateNetworkUI();
     }
 
-    function markDirtyForBackup() {
-      state.autoBackup.dirtySinceBackup = true;
-      localStorage.setItem(STORAGE_KEYS.autoBackup, JSON.stringify(state.autoBackup));
-      runAutoBackupIfNeeded(true);
-    }
-
     function buildBackupObject() {
       return {
         exportedAt: new Date().toISOString(),
-        version: 1,
+        version: 2,
         spaces: state.spaces,
         rooms: state.rooms,
         tasks: state.tasks,
@@ -737,8 +914,9 @@
       const last = state.autoBackup.lastSavedAt ? new Date(state.autoBackup.lastSavedAt).getTime() : 0;
       const elapsed24h = now - last >= 24 * 60 * 60 * 1000;
       if (fromChange || elapsed24h) {
-        state.autoBackup.lastSnapshot = buildBackupObject();
-        state.autoBackup.lastSavedAt = new Date().toISOString();
+        const snap = buildBackupObject();
+        saveIndexedDBBackup(snap);
+        state.autoBackup.lastSavedAt = snap.exportedAt;
         state.autoBackup.dirtySinceBackup = false;
         localStorage.setItem(STORAGE_KEYS.autoBackup, JSON.stringify(state.autoBackup));
         renderBackupInfo();
@@ -749,7 +927,7 @@
       document.getElementById("auto-backup-enabled").checked = !!state.autoBackup.enabled;
       const info = document.getElementById("last-backup-info");
       if (state.autoBackup.lastSavedAt) {
-        info.textContent = "Dernière sauvegarde auto : " + new Date(state.autoBackup.lastSavedAt).toLocaleString("fr-FR");
+        info.textContent = "Dernière sauvegarde auto (IndexedDB) : " + new Date(state.autoBackup.lastSavedAt).toLocaleString("fr-FR");
       } else {
         info.textContent = "Dernière sauvegarde auto : aucune enregistrée.";
       }
@@ -758,7 +936,7 @@
     async function enqueueOp(op) {
       state.queue.push({ id: crypto.randomUUID(), ts: Date.now(), ...op });
       saveQueue();
-      markDirtyForBackup();
+      runAutoBackupIfNeeded(true);
       if (navigator.onLine) await flushQueue();
     }
 
@@ -797,12 +975,13 @@
         throw new Error("Compte non autorisé dans palace_members (vérifie ton UID dans Supabase).");
       }
       state.member = member;
+      // Masque (user_a) / (user_b) : affiche uniquement le pseudo
       document.getElementById("member-badge").textContent = member.display_name || "Membre";
       document.getElementById("profile-display-name").value = member.display_name || "";
 
       const defaultSpaces = [
         { id: "space-mine-a", space_type: "mine_a", title: "Mon Palais", updated_at: new Date().toISOString() },
-        { id: "space-mine-b", space_type: "mine_b", title: "Mon Palais", updated_at: new Date().toISOString() },
+        { id: "space-mine-b", space_type: "mine_b", title: "Son Palais", updated_at: new Date().toISOString() },
         { id: "space-shared", space_type: "shared", title: "Palais Commun", updated_at: new Date().toISOString() }
       ];
 
@@ -833,6 +1012,7 @@
         state.messages = msgRes.data.map((m) => ({ ...m, author_id: m.author_id || m.sender_id }));
       }
 
+      state.lastFetchAt = Date.now();
       saveCache();
       renderAll();
     }
@@ -841,11 +1021,21 @@
       if (state.realtimeChannel) sb.removeChannel(state.realtimeChannel);
       state.realtimeChannel = sb
         .channel("palace-sync")
+        .on("postgres_changes", { event: "*", schema: "public", table: "palace_spaces" }, fetchAllData)
         .on("postgres_changes", { event: "*", schema: "public", table: "palace_rooms" }, fetchAllData)
         .on("postgres_changes", { event: "*", schema: "public", table: "palace_tasks" }, fetchAllData)
         .on("postgres_changes", { event: "*", schema: "public", table: "palace_mindmaps" }, fetchAllData)
         .on("postgres_changes", { event: "*", schema: "public", table: "palace_messages" }, fetchAllData)
         .subscribe();
+    }
+
+    function getSpaceLabel(spaceId) {
+      const labels = {
+        "space-mine-a": "Mon Palais",
+        "space-mine-b": "Son Palais",
+        "space-shared": "Palais Commun"
+      };
+      return labels[spaceId] || "Palais";
     }
 
     function renderSpaces() {
@@ -867,12 +1057,86 @@
         localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
       }
 
-      const labels = {
-        "space-mine-a": "Mon Palais",
-        "space-mine-b": "Mon Palais",
-        "space-shared": "Palais Commun"
-      };
-      document.getElementById("current-space-label").textContent = labels[state.activeSpaceId] || "";
+      document.getElementById("current-space-label").textContent = getSpaceLabel(state.activeSpaceId);
+    }
+
+    // Arbre visuel d'embranchements : Espace -> Pièces -> Tâches -> Sous-tâches
+    function renderPalaceTree() {
+      const container = document.getElementById("palace-tree");
+      const showDone = document.getElementById("tree-show-done").checked;
+      const spaceRooms = state.rooms.filter((r) => r.space_id === state.activeSpaceId);
+
+      if (!spaceRooms.length) {
+        container.innerHTML = `
+          <div class="tree-root">🏛️ ${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div>
+          <small style="color:var(--text-muted);">Ajoute une première pièce pour déployer les embranchements.</small>`;
+        return;
+      }
+
+      const branchesHtml = spaceRooms
+        .map((room) => {
+          let rTasks = state.tasks.filter((t) => t.space_id === state.activeSpaceId && t.room_id === room.id);
+          if (!showDone) rTasks = rTasks.filter((t) => !t.done);
+
+          const tasksHtml = rTasks.length
+            ? `<div class="tree-tasks-col">
+                ${rTasks
+                  .map((t) => {
+                    const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
+                    return `
+                      <div class="tree-task-branch">
+                        <div class="tree-task-node ${t.done ? "done" : ""} ${t.priority === "high" ? "high" : ""}" data-tree-task="${t.id}">
+                          <span>${t.done ? "✅" : "○"}</span>
+                          <span>${escapeHtml(t.title)}</span>
+                          ${t.locus ? `<small style="color:var(--accent);">📍${escapeHtml(t.locus)}</small>` : ""}
+                        </div>
+                        ${
+                          subs.length
+                            ? `<div class="tree-subtasks">
+                                ${subs.map((s) => `<div>${s.done ? "✓" : "•"} ${escapeHtml(s.text)}</div>`).join("")}
+                              </div>`
+                            : ""
+                        }
+                      </div>`;
+                  })
+                  .join("")}
+              </div>`
+            : `<small style="color:var(--text-muted);align-self:center;">Aucune tâche ouverte</small>`;
+
+          return `
+            <div class="tree-room-row">
+              <button type="button" class="tree-room-node ${room.id === state.activeRoomId ? "active" : ""}" data-tree-room="${room.id}">
+                <span>${escapeHtml(room.icon || "🏛️")}</span>
+                <span>${escapeHtml(room.name)}</span>
+              </button>
+              ${tasksHtml}
+            </div>`;
+        })
+        .join("");
+
+      container.innerHTML = `
+        <div class="tree-root">🏛️ ${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div>
+        <div class="tree-branches">${branchesHtml}</div>`;
+
+      container.querySelectorAll("[data-tree-room]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeRoomId = btn.dataset.treeRoom;
+          localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
+          renderAll();
+        });
+      });
+
+      container.querySelectorAll("[data-tree-task]").forEach((node) => {
+        node.addEventListener("click", async () => {
+          const task = state.tasks.find((x) => x.id === node.dataset.treeTask);
+          if (!task) return;
+          task.done = !task.done;
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+        });
+      });
     }
 
     function renderRooms() {
@@ -902,8 +1166,7 @@
         btn.addEventListener("click", () => {
           state.activeRoomId = btn.dataset.roomId;
           localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
-          renderRooms();
-          renderTasks();
+          renderAll();
         });
       });
     }
@@ -911,11 +1174,24 @@
     function renderTasks() {
       const list = document.getElementById("tasks-list");
       const filter = document.getElementById("filter-status").value;
+      const today = todayISO();
+      const prioRank = { high: 0, normal: 1, low: 2 };
+
       let items = state.tasks.filter(
         (t) => t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId)
       );
+
       if (filter === "open") items = items.filter((t) => !t.done);
       if (filter === "done") items = items.filter((t) => t.done);
+      if (filter === "today") items = items.filter((t) => !t.done && t.due_date && t.due_date <= today);
+
+      items.sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        const pa = prioRank[a.priority] ?? 1;
+        const pb = prioRank[b.priority] ?? 1;
+        if (pa !== pb) return pa - pb;
+        return (a.due_date || "9999-12-31").localeCompare(b.due_date || "9999-12-31");
+      });
 
       if (!items.length) {
         list.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche à afficher ici.</small>';
@@ -926,19 +1202,25 @@
         .map((t) => {
           const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
           const repeatVal = t.repeat_rule || t.repeat_mode || "none";
+          const overdue = !t.done && t.due_date && t.due_date < today;
+          const canMoveShared = state.activeSpaceId !== "space-shared";
           return `
-            <div class="task-item ${t.done ? "done" : ""}">
+            <div class="task-item ${t.done ? "done" : ""} ${overdue ? "overdue" : ""}">
               <div class="task-top">
                 <label class="row" style="gap:8px;cursor:pointer;">
                   <input type="checkbox" data-toggle-task="${t.id}" ${t.done ? "checked" : ""} />
                   <span class="task-title">${escapeHtml(t.title)}</span>
                 </label>
-                <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
+                <div class="row" style="gap:6px;">
+                  ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">→ Commun</button>` : ""}
+                  <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
+                </div>
               </div>
               <div class="meta">
                 ${t.locus ? `<span>📍 ${escapeHtml(t.locus)}</span>` : ""}
                 <span>⚡ ${escapeHtml(t.priority || "normal")}</span>
                 ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>` : ""}
+                ${overdue ? `<span style="color:#fca5a5;">⚠️ En retard</span>` : ""}
                 ${repeatVal && repeatVal !== "none" ? `<span>🔁 ${escapeHtml(repeatVal)}</span>` : ""}
               </div>
               ${t.note ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(t.note)}</div>` : ""}
@@ -962,7 +1244,7 @@
           task.done = cb.checked;
           task.updated_at = new Date().toISOString();
           saveCache();
-          renderTasks();
+          renderAll();
           await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
         });
       });
@@ -975,8 +1257,35 @@
           task.subtasks[Number(idxStr)].done = cb.checked;
           task.updated_at = new Date().toISOString();
           saveCache();
-          renderTasks();
+          renderAll();
           await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+        });
+      });
+
+      list.querySelectorAll("[data-share-task]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const task = state.tasks.find((x) => x.id === btn.dataset.shareTask);
+          if (!task) return;
+          let sharedRoom = state.rooms.find((r) => r.space_id === "space-shared");
+          if (!sharedRoom) {
+            sharedRoom = {
+              id: crypto.randomUUID(),
+              space_id: "space-shared",
+              name: "Général",
+              icon: "🤝",
+              created_by: state.user.id,
+              created_at: new Date().toISOString()
+            };
+            state.rooms.push(sharedRoom);
+            await enqueueOp({ action: "insert", table: "palace_rooms", payload: sharedRoom });
+          }
+          task.space_id = "space-shared";
+          task.room_id = sharedRoom.id;
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+          showToast("Tâche envoyée dans le Palais Commun");
         });
       });
 
@@ -985,8 +1294,7 @@
           const id = btn.dataset.delTask;
           state.tasks = state.tasks.filter((x) => x.id !== id);
           saveCache();
-          renderTasks();
-          renderAgenda();
+          renderAll();
           await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
         });
       });
@@ -994,32 +1302,89 @@
 
     function renderAgenda() {
       const box = document.getElementById("agenda-list");
+      const includeShared = document.getElementById("agenda-include-shared").checked;
+      const today = todayISO();
+      const weekLimit = addDaysISO(today, 7);
+
       const dated = state.tasks
-        .filter((t) => t.space_id === state.activeSpaceId && t.due_date)
+        .filter((t) => {
+          const matchSpace = t.space_id === state.activeSpaceId || (includeShared && t.space_id === "space-shared");
+          return matchSpace && t.due_date;
+        })
         .sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || "")));
 
       if (!dated.length) {
-        box.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche avec une date dans cet espace.</small>';
+        box.innerHTML = '<small style="color:var(--text-muted);">Aucune tâche planifiée avec une date.</small>';
         return;
       }
 
-      box.innerHTML = dated
-        .map((t) => {
-          const d = t.due_date.replace(/-/g, "");
-          const tm = (t.due_time || "09:00").replace(":", "") + "00";
-          const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
-            t.title
-          )}&dates=${d}T${tm}/${d}T${tm}&details=${encodeURIComponent(t.note || "")}`;
-          return `
-            <div class="task-item">
-              <div class="task-top">
-                <strong>${escapeHtml(t.title)}</strong>
-                <a href="${gcalUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.84rem;">+ Google Agenda</a>
-              </div>
-              <div class="meta"><span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span></div>
-            </div>`;
-        })
+      const groups = [
+        { title: "⚠️ En retard", items: dated.filter((t) => !t.done && t.due_date < today) },
+        { title: "📌 Aujourd'hui", items: dated.filter((t) => t.due_date === today) },
+        { title: "🗓️ Cette semaine", items: dated.filter((t) => t.due_date > today && t.due_date <= weekLimit) },
+        { title: "🔭 Plus tard", items: dated.filter((t) => t.due_date > weekLimit) }
+      ].filter((g) => g.items.length);
+
+      box.innerHTML = groups
+        .map(
+          (g) => `
+          <div class="agenda-group">
+            <h4>${g.title}</h4>
+            ${g.items
+              .map((t) => {
+                const room = state.rooms.find((r) => r.id === t.room_id);
+                const d = t.due_date.replace(/-/g, "");
+                const tm = (t.due_time || "09:00").replace(":", "") + "00";
+                const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+                  t.title
+                )}&dates=${d}T${tm}/${d}T${tm}&details=${encodeURIComponent(t.note || "")}`;
+                return `
+                  <div class="task-item ${t.done ? "done" : ""}">
+                    <div class="task-top">
+                      <label class="row" style="gap:8px;cursor:pointer;">
+                        <input type="checkbox" data-agenda-toggle="${t.id}" ${t.done ? "checked" : ""} />
+                        <strong>${escapeHtml(t.title)}</strong>
+                      </label>
+                      <div class="row" style="gap:6px;">
+                        <button type="button" data-agenda-plus1="${t.id}" style="padding:4px 8px;font-size:0.78rem;">+1 jour</button>
+                        <a href="${gcalUrl}" target="_blank" rel="noopener" style="color:var(--accent);font-size:0.82rem;">+ Google</a>
+                      </div>
+                    </div>
+                    <div class="meta">
+                      <span>🏛️ ${escapeHtml(getSpaceLabel(t.space_id))}${room ? " • " + escapeHtml(room.name) : ""}</span>
+                      <span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>
+                    </div>
+                  </div>`;
+              })
+              .join("")}
+          </div>`
+        )
         .join("");
+
+      box.querySelectorAll("[data-agenda-toggle]").forEach((cb) => {
+        cb.addEventListener("change", async () => {
+          const task = state.tasks.find((x) => x.id === cb.dataset.agendaToggle);
+          if (!task) return;
+          task.done = cb.checked;
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+        });
+      });
+
+      box.querySelectorAll("[data-agenda-plus1]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const task = state.tasks.find((x) => x.id === btn.dataset.agendaPlus1);
+          if (!task) return;
+          task.due_date = addDaysISO(task.due_date, 1);
+          task.updated_at = new Date().toISOString();
+          saveCache();
+          renderAll();
+          await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+          showToast("Reportée au " + task.due_date);
+        });
+      });
     }
 
     function renderMindmaps() {
@@ -1119,7 +1484,7 @@
           return `
             <div class="msg ${mine ? "mine" : ""}">
               <div>${escapeHtml(m.content)}</div>
-              <small>${escapeHtml(m.author_name || (mine ? (state.member && state.member.display_name) || "Moi" : "Partenaire"))} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
+              <small>${escapeHtml(m.author_name || (mine ? (state.member && state.member.display_name) || "Moi" : "Membre"))} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
             </div>`;
         })
         .join("");
@@ -1128,6 +1493,7 @@
 
     function renderAll() {
       renderSpaces();
+      renderPalaceTree();
       renderRooms();
       renderTasks();
       renderAgenda();
@@ -1202,9 +1568,16 @@
       showToast("Synchronisation terminée");
     });
 
+    document.getElementById("btn-toggle-tree").addEventListener("click", (e) => {
+      const wrap = document.getElementById("palace-tree-wrap");
+      const hidden = wrap.classList.toggle("hidden");
+      e.target.textContent = hidden ? "Afficher l'arbre" : "Masquer l'arbre";
+    });
+
+    document.getElementById("tree-show-done").addEventListener("change", renderPalaceTree);
+
     document.getElementById("btn-save-profile").addEventListener("click", async () => {
-      const input = document.getElementById("profile-display-name");
-      const newName = input.value.trim();
+      const newName = document.getElementById("profile-display-name").value.trim();
       if (!newName || !state.user) return;
       const { error } = await sb
         .from("palace_members")
@@ -1216,8 +1589,7 @@
       }
       state.member.display_name = newName;
       document.getElementById("member-badge").textContent = newName;
-      renderChat();
-      showToast("Pseudo mis à jour");
+      showToast("Pseudo enregistré");
     });
 
     document.querySelectorAll(".space-btn").forEach((btn) => {
@@ -1258,8 +1630,7 @@
       localStorage.setItem(STORAGE_KEYS.room, room.id);
       document.getElementById("room-name").value = "";
       saveCache();
-      renderRooms();
-      renderTasks();
+      renderAll();
       await enqueueOp({ action: "insert", table: "palace_rooms", payload: room });
       showToast("Pièce ajoutée");
     });
@@ -1298,22 +1669,31 @@
       state.tasks.unshift({ ...task, repeat_rule: repeatVal });
       document.getElementById("task-form").reset();
       saveCache();
-      renderTasks();
-      renderAgenda();
+      renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
       showToast("Tâche enregistrée");
     });
 
     document.getElementById("filter-status").addEventListener("change", renderTasks);
+    document.getElementById("agenda-include-shared").addEventListener("change", renderAgenda);
 
     document.getElementById("btn-export-ics").addEventListener("click", () => {
-      const dated = state.tasks.filter((t) => t.space_id === state.activeSpaceId && t.due_date);
+      const includeShared = document.getElementById("agenda-include-shared").checked;
+      const dated = state.tasks.filter(
+        (t) => (t.space_id === state.activeSpaceId || (includeShared && t.space_id === "space-shared")) && t.due_date
+      );
       if (!dated.length) return showToast("Aucune tâche datée à exporter");
       const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palais Mental//FR"];
       dated.forEach((t) => {
         const d = t.due_date.replace(/-/g, "");
         const tm = (t.due_time || "09:00").replace(":", "") + "00";
-        lines.push("BEGIN:VEVENT", "UID:" + t.id, "DTSTART:" + d + "T" + tm, "SUMMARY:" + t.title, "END:VEVENT");
+        lines.push("BEGIN:VEVENT", "UID:" + t.id, "DTSTART:" + d + "T" + tm, "SUMMARY:" + t.title);
+        if (t.locus) lines.push("LOCATION:" + t.locus);
+        const rep = t.repeat_rule || t.repeat_mode;
+        if (rep === "daily") lines.push("RRULE:FREQ=DAILY");
+        if (rep === "weekly") lines.push("RRULE:FREQ=WEEKLY");
+        if (rep === "monthly") lines.push("RRULE:FREQ=MONTHLY");
+        lines.push("END:VEVENT");
       });
       lines.push("END:VCALENDAR");
       const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
@@ -1439,6 +1819,13 @@
         showToast("Sauvegarde importée localement");
       } catch (_) {
         showToast("Fichier JSON invalide");
+      }
+    });
+
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState === "visible" && state.user && Date.now() - state.lastFetchAt > 15000) {
+        await flushQueue();
+        await fetchAllData();
       }
     });
 
