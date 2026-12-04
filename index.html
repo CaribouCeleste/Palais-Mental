@@ -180,7 +180,7 @@
 
     .space-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 8px;
     }
 
@@ -424,11 +424,11 @@
     <section class="space-bar" aria-label="Choix de l'espace">
       <button id="space-btn-space-mine-a" class="space-btn" data-space="space-mine-a">
         <strong>Mon Palais</strong>
-        <small>Espace privé A</small>
+        <small>Espace privé</small>
       </button>
       <button id="space-btn-space-mine-b" class="space-btn" data-space="space-mine-b">
-        <strong>Son Palais</strong>
-        <small>Espace privé B</small>
+        <strong>Mon Palais</strong>
+        <small>Espace privé</small>
       </button>
       <button id="space-btn-space-shared" class="space-btn" data-space="space-shared">
         <strong>Palais Commun</strong>
@@ -441,7 +441,7 @@
       <button class="nav-tab" data-tab="planning">Planning & Agenda</button>
       <button class="nav-tab" data-tab="mindmap">Carte Mentale</button>
       <button class="nav-tab" data-tab="chat">Chat</button>
-      <button class="nav-tab" data-tab="style">Esthétique</button>
+      <button class="nav-tab" data-tab="style">Profil & Style</button>
       <button class="nav-tab" data-tab="data">Sauvegarde & Sync</button>
     </nav>
 
@@ -544,7 +544,18 @@
     </section>
 
     <section id="tab-style" class="card col hidden" style="max-width:540px;">
-      <strong>Personnalisation esthétique de l'espace</strong>
+      <strong>Mon profil</strong>
+      <label class="col" style="gap:4px;">
+        Pseudo affiché
+        <div class="row">
+          <input id="profile-display-name" type="text" placeholder="Ex. Charles" style="flex:1;" />
+          <button type="button" id="btn-save-profile" class="primary">Renommer</button>
+        </div>
+      </label>
+
+      <hr style="border:none;border-top:1px solid var(--border);width:100%;margin:4px 0;" />
+
+      <strong>Personnalisation esthétique</strong>
       <label class="col" style="gap:4px;">
         Couleur d'accentuation
         <input id="style-accent" type="color" value="#38bdf8" style="height:42px;width:100px;padding:3px;" />
@@ -635,7 +646,6 @@
         dirtySinceBackup: false,
         lastSnapshot: null
       })),
-      deferredPrompt: null,
       realtimeChannel: null
     };
 
@@ -787,12 +797,12 @@
         throw new Error("Compte non autorisé dans palace_members (vérifie ton UID dans Supabase).");
       }
       state.member = member;
-      document.getElementById("member-badge").textContent =
-        (member.display_name || "Membre") + " (" + member.role_tag + ")";
+      document.getElementById("member-badge").textContent = member.display_name || "Membre";
+      document.getElementById("profile-display-name").value = member.display_name || "";
 
       const defaultSpaces = [
-        { id: "space-mine-a", space_type: "mine_a", title: "Mon Palais (A)", updated_at: new Date().toISOString() },
-        { id: "space-mine-b", space_type: "mine_b", title: "Son Palais (B)", updated_at: new Date().toISOString() },
+        { id: "space-mine-a", space_type: "mine_a", title: "Mon Palais", updated_at: new Date().toISOString() },
+        { id: "space-mine-b", space_type: "mine_b", title: "Mon Palais", updated_at: new Date().toISOString() },
         { id: "space-shared", space_type: "shared", title: "Palais Commun", updated_at: new Date().toISOString() }
       ];
 
@@ -858,8 +868,8 @@
       }
 
       const labels = {
-        "space-mine-a": "Mon Palais (A)",
-        "space-mine-b": "Son Palais (B)",
+        "space-mine-a": "Mon Palais",
+        "space-mine-b": "Mon Palais",
         "space-shared": "Palais Commun"
       };
       document.getElementById("current-space-label").textContent = labels[state.activeSpaceId] || "";
@@ -1109,7 +1119,7 @@
           return `
             <div class="msg ${mine ? "mine" : ""}">
               <div>${escapeHtml(m.content)}</div>
-              <small>${escapeHtml(m.author_name || (mine ? "Moi" : "Membre"))} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
+              <small>${escapeHtml(m.author_name || (mine ? (state.member && state.member.display_name) || "Moi" : "Partenaire"))} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
             </div>`;
         })
         .join("");
@@ -1190,6 +1200,24 @@
       await flushQueue();
       await fetchAllData();
       showToast("Synchronisation terminée");
+    });
+
+    document.getElementById("btn-save-profile").addEventListener("click", async () => {
+      const input = document.getElementById("profile-display-name");
+      const newName = input.value.trim();
+      if (!newName || !state.user) return;
+      const { error } = await sb
+        .from("palace_members")
+        .update({ display_name: newName })
+        .eq("user_id", state.user.id);
+      if (error) {
+        showToast("Erreur pseudo : " + error.message);
+        return;
+      }
+      state.member.display_name = newName;
+      document.getElementById("member-badge").textContent = newName;
+      renderChat();
+      showToast("Pseudo mis à jour");
     });
 
     document.querySelectorAll(".space-btn").forEach((btn) => {
