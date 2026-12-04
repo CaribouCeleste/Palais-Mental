@@ -3,11 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.allorigins.win https://calendar.google.com; img-src 'self' data: blob:; manifest-src 'self' data: blob:; worker-src 'self' blob:;" />
   <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Palais Mental" />
-  <title>Palais Mental V4</title>
+  <title>Palais Mental</title>
   <link id="dynamic-manifest" rel="manifest" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -90,6 +93,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       margin: 0;
       font-family: var(--font-main);
@@ -114,7 +122,8 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.72);
-      padding: 9px 12px;
+      padding: 10px 12px;
+      min-height: 40px;
     }
 
     button {
@@ -153,6 +162,7 @@
       border-radius: var(--radius);
       padding: var(--pad);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      min-width: 0;
     }
 
     body[data-theme="clair"] .card { background: var(--bg-surface); }
@@ -179,7 +189,7 @@
     .app-shell {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 14px 16px 90px;
+      padding: 14px 14px 96px;
       display: grid;
       gap: 14px;
     }
@@ -193,7 +203,7 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 16px;
+      padding: 12px 14px;
     }
 
     .brand h1 {
@@ -208,8 +218,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 6px;
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -232,7 +242,7 @@
     .global-search-wrap {
       position: relative;
       flex: 1;
-      min-width: 210px;
+      min-width: 200px;
       max-width: 340px;
     }
 
@@ -275,24 +285,19 @@
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    @keyframes wrappedPulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); }
-      50% { box-shadow: 0 0 24px 2px var(--accent-soft); }
-    }
-
     .recap-banner {
       position: relative;
       overflow: hidden;
       border-radius: var(--radius);
       border: 1.5px solid var(--accent);
       background: linear-gradient(135deg, var(--accent-soft), color-mix(in srgb, var(--bg-card) 88%, black) 60%);
-      padding: 15px 18px;
-      animation: wrappedSlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards, wrappedPulseGlow 4s ease-in-out infinite;
+      padding: 15px 16px;
+      animation: wrappedSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .recap-slides {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -304,11 +309,10 @@
       padding: 11px 13px;
       display: grid;
       gap: 4px;
-      animation: wrappedSlideIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .recap-big-num {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       color: var(--accent);
       line-height: 1.15;
@@ -334,8 +338,8 @@
 
     .space-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 8px;
     }
 
     .space-btn {
@@ -343,7 +347,7 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 2px;
-      padding: 11px 14px;
+      padding: 10px 12px;
       border-radius: var(--radius);
       text-align: left;
     }
@@ -359,13 +363,14 @@
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
     }
 
     .nav-tab {
       white-space: nowrap;
-      padding: 9px 14px;
-      font-size: 0.88rem;
+      padding: 9px 13px;
+      font-size: 0.86rem;
     }
 
     .nav-tab.active {
@@ -377,14 +382,55 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 14px;
     }
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .col { display: grid; gap: 10px; }
+    .col { display: grid; gap: 10px; min-width: 0; }
 
-    /* Barre Minuteur Focus toujours visible */
+    /* DOUBLE INTERFACE : MODE MOBILE / COMPACT EN UN CLIC */
+    body[data-ui-mode="mobile"] .app-shell {
+      max-width: 560px;
+      padding: 10px 10px 104px;
+      gap: 10px;
+    }
+
+    body[data-ui-mode="mobile"] .grid-2 {
+      grid-template-columns: 1fr;
+    }
+
+    body[data-ui-mode="mobile"] .nav-tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 500;
+      background: color-mix(in srgb, var(--bg-surface) 96%, black);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      margin: 0;
+      backdrop-filter: blur(12px);
+    }
+
+    body[data-ui-mode="mobile"] .nav-tab {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    body[data-ui-mode="mobile"] #tree-card {
+      display: none;
+    }
+
+    @media (max-width: 720px) {
+      .app-shell { padding: 10px 10px 88px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      header.topbar { padding: 10px 12px; }
+      .global-search-wrap { max-width: 100%; width: 100%; }
+      .mindmap-stage { height: 370px; }
+    }
+
     .focus-bar {
       display: flex;
       flex-wrap: wrap;
@@ -394,18 +440,29 @@
       background: linear-gradient(90deg, var(--accent-soft), var(--bg-surface));
       border: 1px solid var(--accent);
       border-radius: var(--radius);
-      padding: 10px 14px;
+      padding: 11px 14px;
     }
 
     .focus-clock {
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       color: var(--accent);
-      min-width: 72px;
+      min-width: 74px;
     }
 
-    /* Arbre d'embranchements */
+    .focus-suggestion-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px dashed var(--accent);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
     .palace-tree-wrap {
       overflow-x: auto;
       padding: 14px 10px;
@@ -424,7 +481,6 @@
       font-weight: 700;
       font-size: 0.95rem;
       white-space: nowrap;
-      box-shadow: 0 0 20px var(--accent-soft);
     }
 
     .tree-branches {
@@ -495,7 +551,6 @@
       max-width: 290px;
     }
 
-    .tree-task-node:hover { border-color: var(--accent); }
     .tree-task-node.high { border-left: 3px solid var(--danger); }
     .tree-task-node.done { opacity: 0.55; text-decoration: line-through; }
 
@@ -553,7 +608,7 @@
     .task-item.overdue { border-color: rgba(239, 68, 68, 0.55); }
     .task-item.done .task-title { text-decoration: line-through; opacity: 0.65; }
 
-    .task-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .task-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .task-title { font-weight: 600; }
 
     .meta {
@@ -572,10 +627,9 @@
       padding-left: 6px;
     }
 
-    /* Vue Kanban */
     .kanban-board {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px;
     }
 
@@ -597,20 +651,19 @@
       justify-content: space-between;
     }
 
-    /* Grille Calendrier Agenda */
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
-    .cal-head { text-align: center; font-size: 0.76rem; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal-head { text-align: center; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
 
     .cal-cell {
-      min-height: 82px;
+      min-height: 74px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 6px;
+      padding: 5px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 4px;
+      gap: 3px;
       text-align: left;
       cursor: pointer;
     }
@@ -620,23 +673,23 @@
     .cal-cell.selected { background: var(--accent-soft); border-color: var(--accent); }
 
     .cal-day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-    .cal-day-num { font-size: 0.8rem; font-weight: 700; }
+    .cal-day-num { font-size: 0.78rem; font-weight: 700; }
 
     .free-badge {
-      font-size: 0.64rem;
-      padding: 1px 5px;
+      font-size: 0.62rem;
+      padding: 1px 4px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.18);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
-    .cal-dots { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+    .cal-dots { display: flex; flex-direction: column; gap: 2px; width: 100%; }
 
     .cal-tag {
-      font-size: 0.68rem;
-      padding: 1px 5px;
-      border-radius: 5px;
+      font-size: 0.66rem;
+      padding: 1px 4px;
+      border-radius: 4px;
       background: var(--accent-soft);
       color: var(--text);
       white-space: nowrap;
@@ -657,7 +710,6 @@
       color: var(--accent);
     }
 
-    /* Carte Mentale 3D */
     .mm-maps-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
     .mm-map-pill {
@@ -672,7 +724,7 @@
 
     .mindmap-stage {
       position: relative;
-      height: 460px;
+      height: 450px;
       background: radial-gradient(circle at center, var(--accent-soft), var(--bg-surface) 72%);
       border: 1px solid var(--border);
       border-radius: calc(var(--radius) * 0.85);
@@ -701,15 +753,15 @@
       border: 1.5px solid var(--accent);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
       font-size: 0.83rem;
-      cursor: pointer;
+      cursor: move;
       user-select: none;
+      touch-action: none;
       will-change: left, top, transform;
     }
 
     .mm-node.selected { outline: 2px solid #ffffff; }
     .mm-node.match { border-color: var(--ok); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45), 0 10px 24px rgba(0, 0, 0, 0.45); }
     .mm-node.dimmed { opacity: 0.22; }
-    .mm-node.drop-target { border-color: var(--ok); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.55); }
 
     .mm-node-badges {
       display: flex;
@@ -720,7 +772,6 @@
       color: var(--text-muted);
     }
 
-    /* Vitalité, Hydratation, Sommeil, Sport & Coach IA */
     .progress-track {
       width: 100%;
       height: 12px;
@@ -745,6 +796,17 @@
       display: grid;
       gap: 6px;
       font-size: 0.88rem;
+    }
+
+    .coach-chat-log {
+      max-height: 220px;
+      overflow-y: auto;
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
     }
 
     .sleep-bars {
@@ -777,7 +839,6 @@
       transition: height 0.3s ease;
     }
 
-    /* Respiration guidée */
     .breath-circle-wrap {
       display: grid;
       place-items: center;
@@ -800,12 +861,10 @@
       transition: transform 4s ease-in-out;
     }
 
-    .breath-circle.inhale { transform: scale(1.65); }
-    .breath-circle.hold { transform: scale(1.65); }
+    .breath-circle.inhale, .breath-circle.hold { transform: scale(1.65); }
     .breath-circle.exhale { transform: scale(1); }
 
-    /* Budget */
-    .budget-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .budget-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
 
     .budget-row {
       display: flex;
@@ -823,7 +882,7 @@
     .amt-out { color: #f87171; font-weight: 700; }
 
     .chat-box {
-      height: 300px;
+      height: 280px;
       overflow-y: auto;
       display: grid;
       gap: 8px;
@@ -834,12 +893,13 @@
     }
 
     .msg {
-      max-width: 82%;
+      max-width: 85%;
       padding: 8px 11px;
       border-radius: 12px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       font-size: 0.88rem;
+      white-space: pre-line;
     }
 
     .msg.mine { justify-self: end; background: var(--accent-soft); border-color: var(--accent); }
@@ -870,7 +930,7 @@
 
     .toast {
       position: fixed;
-      bottom: 16px;
+      bottom: 64px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--bg-card);
@@ -880,6 +940,8 @@
       font-size: 0.85rem;
       z-index: 999;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      max-width: 90vw;
+      text-align: center;
     }
   </style>
 </head>
@@ -908,7 +970,7 @@
   <div id="app-screen" class="app-shell hidden">
     <header class="topbar">
       <div class="brand">
-        <h1>🏛️ Palais Mental <span class="pill" style="font-size:0.72rem;">V4</span></h1>
+        <h1>🏛️ Palais Mental</h1>
         <div class="status-row">
           <span class="pill"><span id="conn-dot" class="dot"></span><span id="conn-label">Connecté</span></span>
           <span class="pill" id="member-badge">Membre</span>
@@ -918,11 +980,12 @@
       </div>
 
       <div class="global-search-wrap">
-        <input id="global-search-input" type="search" placeholder="🔎 Recherche globale (pièces, tâches, budget, 3D)..." />
+        <input id="global-search-input" type="search" placeholder="🔎 Recherche globale..." />
         <div id="global-search-results" class="global-search-results hidden"></div>
       </div>
 
       <div class="row">
+        <button type="button" id="btn-toggle-ui" title="Basculer entre Interface Complète et Mobile">📱 Mode Mobile</button>
         <button type="button" id="btn-quick-water" title="Ajouter un verre d'eau (+250 ml)">💧 +250ml</button>
         <button type="button" id="btn-breathe-open" title="Lancer une pause respiration">🌬️ Souffler</button>
         <button type="button" id="btn-replay-recap" title="Afficher le Recap du jour">✨ Recap</button>
@@ -933,7 +996,6 @@
       </div>
     </header>
 
-    <!-- Encart Recap / Wrapped du jour -->
     <section id="recap-banner" class="recap-banner">
       <div class="row" style="justify-content:space-between;">
         <div>
@@ -963,24 +1025,26 @@
 
     <nav class="nav-tabs" aria-label="Sections">
       <button class="nav-tab active" data-tab="palais">Pièces & Tâches</button>
-      <button class="nav-tab" data-tab="planning">Agenda Commun</button>
-      <button class="nav-tab" data-tab="mindmap">Carte Mentale 3D</button>
+      <button class="nav-tab" data-tab="planning">Agenda</button>
+      <button class="nav-tab" data-tab="mindmap">Carte 3D</button>
       <button class="nav-tab" data-tab="vitalite">Vitalité & Sport</button>
       <button class="nav-tab" data-tab="budget">Budget</button>
       <button class="nav-tab" data-tab="chat">Chat & Activité</button>
-      <button class="nav-tab" data-tab="style">Profil & Esthétique</button>
-      <button class="nav-tab" data-tab="data">Sauvegarde</button>
+      <button class="nav-tab" data-tab="style">Profil & Style</button>
+      <button class="nav-tab" data-tab="data">Sécurité & Légal</button>
+      <button id="nav-tab-build" class="nav-tab hidden" data-tab="build">Build</button>
     </nav>
 
-    <!-- ONGLET PIÈCES & TÂCHES -->
     <section id="tab-palais" class="grid-2">
-      <!-- Minuteur Focus toujours visible et contrôlable -->
       <div class="focus-bar" style="grid-column: 1 / -1;">
         <div class="row">
           <span class="focus-clock" id="focus-clock-display">25:00</span>
           <div>
             <strong id="focus-task-label" style="font-size:0.92rem;">Session Focus prête</strong>
-            <div style="font-size:0.78rem;color:var(--text-muted);">Choisis une durée ou clique « ▶ 25m » sur une tâche</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Choisis une durée ou lance depuis une tâche</div>
+          </div>
+          <div class="focus-suggestion-pill" id="focus-suggestion-box">
+            💡 Pomodoro 25m : 1 tâche précise sans distraction, suivi de 5 min de pause.
           </div>
         </div>
         <div class="row">
@@ -1020,7 +1084,7 @@
         <div id="rooms-list" class="row"></div>
         <form id="room-form" class="row" style="margin-top:4px;">
           <input id="room-icon" type="text" value="🏛️" maxlength="4" style="width:56px;text-align:center;" />
-          <input id="room-name" type="text" required placeholder="Nouvelle pièce (ex. Bureau, Atelier...)" style="flex:1;min-width:160px;" />
+          <input id="room-name" type="text" required placeholder="Nouvelle pièce (ex. Bureau, Atelier...)" style="flex:1;min-width:150px;" />
           <button type="submit" class="primary">Ajouter</button>
         </form>
       </div>
@@ -1030,7 +1094,7 @@
         <form id="task-form" class="col">
           <input id="task-title" type="text" required placeholder="Titre de la tâche..." />
           <div class="row">
-            <input id="task-locus" type="text" placeholder="Repère visuel / locus (ex. sur l'établi)" style="flex:1;min-width:150px;" />
+            <input id="task-locus" type="text" placeholder="Repère visuel / locus" style="flex:1;min-width:140px;" />
             <select id="task-priority">
               <option value="low">Priorité basse</option>
               <option value="normal" selected>Priorité normale</option>
@@ -1080,7 +1144,6 @@
       </div>
     </section>
 
-    <!-- ONGLET AGENDA COMMUN & GOOGLE CALENDAR -->
     <section id="tab-planning" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
         <strong>📅 Agenda commun & Google Calendar</strong>
@@ -1101,7 +1164,7 @@
       </div>
 
       <form id="quick-event-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
-        <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:170px;" />
+        <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:160px;" />
         <input id="qe-date" type="date" required />
         <input id="qe-time" type="time" />
         <select id="qe-duration">
@@ -1120,10 +1183,10 @@
       <div class="row" style="justify-content:space-between;">
         <div class="row">
           <button type="button" id="btn-cal-prev">◀</button>
-          <strong id="cal-period-label" style="min-width:165px;text-align:center;"></strong>
+          <strong id="cal-period-label" style="min-width:155px;text-align:center;"></strong>
           <button type="button" id="btn-cal-next">▶</button>
           <button type="button" id="btn-cal-today" style="font-size:0.82rem;">Aujourd'hui</button>
-          <span class="pill" style="font-size:0.74rem;">💚 Badge Libre = journée dégagée à deux</span>
+          <span class="pill" style="font-size:0.74rem;">💚 Libre = journée dégagée à deux</span>
         </div>
         <div class="row">
           <span id="cal-selected-day-label" style="font-size:0.84rem;color:var(--accent);"></span>
@@ -1135,7 +1198,6 @@
       <div id="agenda-list" class="col" style="margin-top:8px;"></div>
     </section>
 
-    <!-- ONGLET CARTE MENTALE 3D (ROTATION 360° COMPLÈTE) -->
     <section id="tab-mindmap" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
         <div class="row">
@@ -1148,9 +1210,9 @@
           <button type="button" id="btn-dup-mindmap">Cloner carte</button>
         </div>
         <div class="row">
-          <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:155px;" />
+          <input id="mm-node-label" type="text" placeholder="Texte du nœud..." style="width:150px;" />
           <input id="mm-node-icon" type="text" value="💡" maxlength="4" style="width:48px;text-align:center;" title="Icône du nœud" />
-          <input id="mm-node-color" type="color" value="#38bdf8" style="width:42px;height:36px;padding:2px;" title="Couleur du nœud" />
+          <input id="mm-node-color" type="color" value="#38bdf8" style="width:42px;height:40px;padding:2px;" title="Couleur du nœud" />
           <button type="button" id="btn-add-mm-node" class="primary">+ Nœud 3D</button>
         </div>
       </div>
@@ -1167,20 +1229,20 @@
       </div>
 
       <div class="row" style="justify-content:space-between;background:var(--bg-surface);padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
-        <div class="row" style="flex:1;min-width:220px;">
-          <input id="mm-search-input" type="search" placeholder="🔍 Rechercher un mot dans la carte 3D..." style="flex:1;min-width:170px;" />
+        <div class="row" style="flex:1;min-width:210px;">
+          <input id="mm-search-input" type="search" placeholder="🔍 Rechercher un mot dans la carte 3D..." style="flex:1;min-width:160px;" />
           <span id="mm-search-count" style="font-size:0.8rem;color:var(--text-muted);white-space:nowrap;">0 résultat</span>
           <button type="button" id="btn-mm-search-next" style="padding:6px 10px;font-size:0.82rem;">Suivant</button>
           <button type="button" id="btn-mm-search-clear" style="padding:6px 10px;font-size:0.82rem;">Effacer</button>
         </div>
         <div class="row" style="gap:6px;">
           <select id="mm-drag-mode" title="Action au glisser sur le fond">
-            <option value="orbit" selected>Glisser fond : Tourner 360°</option>
-            <option value="pan">Glisser fond : Déplacer (Pan)</option>
+            <option value="orbit" selected>Fond : Tourner 360°</option>
+            <option value="pan">Fond : Déplacer (Pan)</option>
           </select>
           <button type="button" id="btn-mm-zoom-in" style="padding:6px 10px;font-size:0.82rem;">Zoom +</button>
           <button type="button" id="btn-mm-zoom-out" style="padding:6px 10px;font-size:0.82rem;">Zoom -</button>
-          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer 360°</button>
+          <button type="button" id="btn-mm-reset-cam" style="padding:6px 10px;font-size:0.82rem;">Recentrer</button>
         </div>
       </div>
 
@@ -1188,13 +1250,11 @@
         <svg id="mindmap-svg"></svg>
       </div>
       <small style="color:var(--text-muted);">
-        3D 360° : glisse sur le fond pour tourner librement à 360° (maintiens Shift pour déplacer la caméra) • molette pour zoomer • glisse un pill de carte sur un nœud pour l'imbriquer.
+        Glisse un nœud directement pour le déplacer • Clique un nœud puis « Suppr. nœud » pour le retirer • Glisse le fond pour tourner à 360° (Shift pour déplacer la vue).
       </small>
     </section>
 
-    <!-- ONGLET VITALITÉ & SPORT (HYDRATATION, SOMMEIL, RESPIRATION, MUSCU + COACH IA) -->
     <section id="tab-vitalite" class="grid-2 hidden">
-      <!-- Hydratation -->
       <div class="card col">
         <div class="row" style="justify-content:space-between;">
           <strong>💧 Hydratation du jour</strong>
@@ -1203,11 +1263,16 @@
         <div class="progress-track">
           <div id="water-progress-fill" class="progress-fill" style="width:0%;"></div>
         </div>
+        <div class="coach-box" id="water-science-box">
+          <strong>🔬 Note scientifique : <span id="water-science-score">-- / 100</span></strong>
+          <div id="water-science-text">Enregistre ta première boisson pour obtenir une évaluation physiologique de ton hydratation.</div>
+        </div>
         <div class="row">
           <button type="button" data-quick-drink="Eau:250">+250 ml Eau</button>
           <button type="button" data-quick-drink="Eau:500">+500 ml Eau</button>
           <button type="button" data-quick-drink="Tisane:250">+250 ml Tisane</button>
           <button type="button" data-quick-drink="Café / Thé:200">+200 ml Café/Thé</button>
+          <button type="button" data-quick-drink="Soda:330">+330 ml Soda</button>
         </div>
         <form id="water-form" class="row">
           <select id="wf-drink">
@@ -1215,7 +1280,7 @@
             <option value="Tisane">Tisane / Infusion</option>
             <option value="Café / Thé">Café / Thé</option>
             <option value="Eau pétillante">Eau pétillante</option>
-            <option value="Autre boisson">Autre boisson</option>
+            <option value="Soda">Soda</option>
           </select>
           <input id="wf-ml" type="number" min="50" max="2000" step="50" value="300" style="width:100px;" />
           <button type="submit" class="primary">+ Ajouter (ml)</button>
@@ -1223,7 +1288,6 @@
         <div id="water-logs-list" class="col" style="max-height:150px;overflow-y:auto;"></div>
       </div>
 
-      <!-- Rituels & Pause détente -->
       <div class="card col">
         <div class="row" style="justify-content:space-between;">
           <strong>🌿 Rituels & Pause « Souffler »</strong>
@@ -1231,15 +1295,14 @@
         </div>
         <div id="rituals-list" class="col"></div>
         <form id="ritual-form" class="row">
-          <input id="ritual-input" type="text" placeholder="Nouveau rituel quotidien (ex. Étirements 10m)..." style="flex:1;" />
+          <input id="ritual-input" type="text" placeholder="Nouveau rituel quotidien..." style="flex:1;" />
           <button type="submit">+ Rituel</button>
         </form>
       </div>
 
-      <!-- Sommeil & Coach IA Scientifique -->
       <div class="card col" style="grid-column: 1 / -1;">
         <div class="row" style="justify-content:space-between;">
-          <strong>😴 Sommeil & Régulation Circadienne (Coach IA Scientifique)</strong>
+          <strong>😴 Sommeil & Régulation Circadienne</strong>
           <small id="sleep-avg-label" style="color:var(--accent);"></small>
         </div>
         <div class="grid-2">
@@ -1285,35 +1348,30 @@
         <div id="sleep-bars" class="sleep-bars"></div>
       </div>
 
-      <!-- Sport / Muscu + Petit Coach IA local -->
       <div class="card col" style="grid-column: 1 / -1;">
         <div class="row" style="justify-content:space-between;">
-          <strong>🏋️ Sport & Musculation + Coach IA local</strong>
+          <strong>🏋️ Coach Sport (Chat écrit) & Suivi Musculation</strong>
           <div class="row">
             <span class="pill hidden" id="rest-timer-pill" style="border-color:var(--warn);color:#fcd34d;">⏳ Repos : <span id="rest-timer-sec">90</span>s</span>
-            <select id="coach-goal-select">
-              <option value="push">Haut du corps (Push)</option>
-              <option value="pull">Dos & Bras (Pull)</option>
-              <option value="legs">Bas du corps (Legs)</option>
-              <option value="fullbody" selected>Full Body / Calisthenics</option>
-              <option value="mobility">Récupération & Mobilité</option>
-            </select>
-            <button type="button" id="btn-coach-suggest" class="primary">🤖 Proposer une séance</button>
+            <button type="button" id="btn-coach-reset" style="font-size:0.8rem;">↺ Réinitialiser le coach</button>
           </div>
         </div>
 
-        <div class="coach-box" id="sport-coach-box">
-          <strong>🤖 Conseil du Coach IA</strong>
-          <div id="sport-coach-text">Prêt à structurer ta séance selon ta récupération et ton objectif du jour.</div>
+        <div class="col">
+          <div id="sport-chat-log" class="coach-chat-log"></div>
+          <form id="sport-chat-form" class="row">
+            <input id="sport-chat-input" type="text" required placeholder="Réponds au coach (équipement, poids en kg, taille en cm, objectif)..." style="flex:1;" />
+            <button type="submit" class="primary">Envoyer</button>
+          </form>
         </div>
 
         <form id="workout-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
-          <input id="wf-title" type="text" required placeholder="Exercice ou séance (ex. Développé haltères, Tractions...)" style="flex:2;min-width:190px;" />
-          <input id="wf-sets" type="number" min="1" max="12" value="4" style="width:74px;" title="Séries" />
+          <input id="wf-title" type="text" required placeholder="Exercice (ex. Développé haltères, Tractions...)" style="flex:2;min-width:170px;" />
+          <input id="wf-sets" type="number" min="1" max="12" value="4" style="width:72px;" title="Séries" />
           <span style="font-size:0.82rem;color:var(--text-muted);">séries ×</span>
-          <input id="wf-reps" type="number" min="1" max="100" value="10" style="width:78px;" title="Répétitions" />
+          <input id="wf-reps" type="number" min="1" max="100" value="10" style="width:74px;" title="Répétitions" />
           <span style="font-size:0.82rem;color:var(--text-muted);">reps @</span>
-          <input id="wf-weight" type="number" min="0" max="400" step="0.5" value="20" style="width:82px;" title="Charge kg" />
+          <input id="wf-weight" type="number" min="0" max="400" step="0.5" value="20" style="width:78px;" title="Charge kg" />
           <span style="font-size:0.82rem;color:var(--text-muted);">kg</span>
           <select id="wf-rest" title="Temps de repos auto">
             <option value="60">Repos 60s</option>
@@ -1327,7 +1385,6 @@
       </div>
     </section>
 
-    <!-- ONGLET BUDGET -->
     <section id="tab-budget" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
         <strong>💶 Budget & charges mensuelles</strong>
@@ -1354,7 +1411,7 @@
           <option value="income">Entrée (+)</option>
         </select>
         <input id="bf-amount" type="number" step="0.01" min="0.01" required placeholder="Montant €" style="width:120px;" />
-        <input id="bf-label" type="text" required placeholder="Libellé (ex. Matériaux, Abonnement...)" style="flex:1;min-width:170px;" />
+        <input id="bf-label" type="text" required placeholder="Libellé (ex. Matériaux, Abonnement...)" style="flex:1;min-width:160px;" />
         <select id="bf-category">
           <option value="Logement / Travaux">Logement / Travaux</option>
           <option value="Courses">Courses</option>
@@ -1385,13 +1442,12 @@
       </div>
     </section>
 
-    <!-- ONGLET CHAT & JOURNAL D'ACTIVITÉ -->
     <section id="tab-chat" class="grid-2 hidden">
       <div class="card col">
         <strong>Chat de l'espace actif</strong>
         <div id="chat-box" class="chat-box"></div>
         <form id="chat-form" class="row">
-          <select id="chat-room-tag" style="max-width:170px;">
+          <select id="chat-room-tag" style="max-width:160px;">
             <option value="">Sans pièce</option>
           </select>
           <input id="chat-input" type="text" required placeholder="Écrire un message..." style="flex:1;" />
@@ -1408,9 +1464,8 @@
       </div>
     </section>
 
-    <!-- ONGLET PROFIL, GOOGLE CALENDAR, VITALITÉ & ESTHÉTIQUE -->
     <section id="tab-style" class="card col hidden" style="max-width:680px;">
-      <strong>Profil, Google Calendar, Bien-être & personnalisation V4</strong>
+      <strong>Profil, Google Calendar, Bien-être & personnalisation</strong>
       <label class="col" style="gap:4px;">
         Mon pseudo affiché
         <div class="row">
@@ -1430,6 +1485,13 @@
       <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
 
       <div class="grid-2">
+        <label class="col" style="gap:4px;">
+          Interface active
+          <select id="style-ui-mode">
+            <option value="desktop" selected>Interface Complète (Grand écran)</option>
+            <option value="mobile">Interface Mobile (Navigation basse)</option>
+          </select>
+        </label>
         <label class="col" style="gap:4px;">
           Objectif hydratation / jour (ml)
           <input id="style-water-goal" type="number" min="1000" max="5000" step="100" value="2200" />
@@ -1502,27 +1564,47 @@
       <button type="button" id="btn-save-style" class="primary">Appliquer et enregistrer</button>
     </section>
 
-    <!-- ONGLET SAUVEGARDE & SYNC -->
-    <section id="tab-data" class="card col hidden" style="max-width:660px;">
-      <strong>Sauvegarde automatique (IndexedDB + JSON) & synchro</strong>
+    <section id="tab-data" class="card col hidden" style="max-width:740px;">
+      <strong>🔒 Protection des données, sauvegarde & installation Android</strong>
       <div class="row">
         <label class="row" style="gap:6px;">
           <input id="auto-backup-enabled" type="checkbox" checked />
-          Sauvegarde auto continue (à chaque modification et toutes les 24 h)
+          Sauvegarde auto continue (IndexedDB locale à chaque modification)
         </label>
       </div>
       <div id="last-backup-info" style="font-size:0.85rem;color:var(--text-muted);">
         Dernière sauvegarde auto : aucune enregistrée.
       </div>
       <div class="row">
-        <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON (tout inclus)</button>
+        <button type="button" id="btn-download-backup" class="primary">Télécharger un instantané JSON</button>
         <button type="button" id="btn-import-trigger">Importer un JSON</button>
+        <button type="button" id="btn-install-pwa">📲 Installer sur Android / Écran d'accueil</button>
+        <button type="button" id="btn-wipe-local" class="danger">🗑️ Effacer toutes mes données locales</button>
         <input id="import-file-input" type="file" accept="application/json,.json" class="hidden" />
       </div>
+
+      <hr style="border:0;border-top:1px solid var(--border);width:100%;" />
+
+      <div class="col" style="font-size:0.84rem;color:var(--text-muted);">
+        <strong style="color:var(--text);">⚖️ Mentions légales & Confidentialité (RGPD / LCEN)</strong>
+        <p style="margin:0;">
+          <strong>Éditeur & Hébergement :</strong> Application web personnelle d'organisation et de suivi bien-être. Hébergement statique via GitHub Pages (GitHub Inc.).
+        </p>
+        <p style="margin:0;">
+          <strong>Protection des données (RGPD) :</strong> Aucun traceur publicitaire ni outil de suivi tiers n'est utilisé. Les données de bien-être (hydratation, sommeil, séances sportives, mensurations saisies dans le coach) et le budget sont conservés uniquement en local sur votre navigateur (<code>localStorage</code> / <code>IndexedDB</code>). Seules les données d'organisation synchronisées transitent vers votre instance privée authentifiée. Vous disposez d'un droit d'accès, d'export (JSON) et d'effacement immédiat via le bouton ci-dessus.
+        </p>
+        <p style="margin:0;">
+          <strong>Avertissement Santé & Sport :</strong> Les indicateurs d'hydratation, de sommeil et les suggestions d'entraînement générés par l'assistant local sont fournis à titre purement informatif et éducatif. Ils ne constituent ni un avis médical, ni un diagnostic, ni une prescription sportive personnalisée par un professionnel de santé.
+        </p>
+      </div>
+    </section>
+
+    <section id="tab-build" class="card col hidden" style="max-width:520px;">
+      <strong>🛠️ Build</strong>
+      <div style="font-size:0.9rem;color:var(--text-muted);">Build actif : Palais Mental — Canal privé administrateur (user_a)</div>
     </section>
   </div>
 
-  <!-- Modale Respiration Guidée « Souffler » -->
   <div id="breathe-modal" class="modal-backdrop hidden">
     <div class="modal-card" style="text-align:center;">
       <div class="row" style="justify-content:space-between;">
@@ -1543,7 +1625,6 @@
     </div>
   </div>
 
-  <!-- Modale d'édition rapide -->
   <div id="quick-edit-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="row" style="justify-content:space-between;">
@@ -1593,6 +1674,47 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0f172a"/><text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="260">🏛️</text></svg>`;
+      const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+      const manifest = {
+        name: "Palais Mental",
+        short_name: "Palais Mental",
+        description: "Espace personnel d'organisation, mémoire spatiale et vitalité",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestEl = document.getElementById("dynamic-manifest");
+      if (manifestEl) manifestEl.href = URL.createObjectURL(manifestBlob);
+
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
     const SUPABASE_URL = "https://qdyqvhmguuxmefnvvvay.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_TLvkIR2zKGzDKqLSjHjsqA_-gfZGUiS";
 
@@ -1637,6 +1759,8 @@
         { id: "r2", label: "10 min d'étirements / mobilité", doneDate: "", streak: 0 },
         { id: "r3", label: "Pause respiration / déconnexion", doneDate: "", streak: 0 }
       ],
+      coachProfile: { equipment: "", weightKg: null, heightCm: null, goal: "" },
+      coachChat: [],
       activeMindmapId: null,
       selectedNodeId: null,
       linkSourceNodeId: null,
@@ -1651,28 +1775,17 @@
         density: "comfortable",
         recapBudget: "exact",
         waterGoal: 2200,
-        wellnessReminderMin: 90
+        wellnessReminderMin: 90,
+        uiMode: window.innerWidth <= 720 ? "mobile" : "desktop"
       })),
       autoBackup: JSON.parse(localStorage.getItem(STORAGE_KEYS.autoBackup) || JSON.stringify({
         enabled: true,
         lastSavedAt: null
       })),
       realtimeChannel: null,
-      focus: {
-        durationMin: 25,
-        remainingSec: 25 * 60,
-        running: false,
-        taskTitle: "Session Focus prête",
-        intervalId: null
-      },
-      restTimer: {
-        remainingSec: 0,
-        intervalId: null
-      },
-      breatheTimer: {
-        intervalId: null,
-        stepTimeout: null
-      }
+      focus: { durationMin: 25, remainingSec: 25 * 60, running: false, taskTitle: "Session Focus prête", intervalId: null },
+      restTimer: { remainingSec: 0, intervalId: null },
+      breatheTimer: { intervalId: null, stepTimeout: null }
     };
 
     function showToast(msg) {
@@ -1680,7 +1793,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add("hidden"), 2800);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 3000);
     }
 
     function escapeHtml(str) {
@@ -1688,12 +1801,11 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    function todayISO() {
-      return new Date().toISOString().slice(0, 10);
-    }
+    function todayISO() { return new Date().toISOString().slice(0, 10); }
 
     function addDaysISO(dateStr, days) {
       const d = new Date((dateStr || todayISO()) + "T12:00:00");
@@ -1729,7 +1841,6 @@
         .replace(/\s*\[Durée:\s*\d+\]/gi, "")
         .replace(/\s*\[Privé:\s*(1|true)\]/gi, "")
         .trim();
-
       return {
         assignee: assigneeMatch ? assigneeMatch[1].trim() : "",
         durationMin: durMatch ? Number(durMatch[1]) : 60,
@@ -1749,13 +1860,7 @@
 
     function logActivity(text, spaceId = "space-shared") {
       const actor = (state.member && state.member.display_name) || "Membre";
-      state.activityLog.unshift({
-        id: crypto.randomUUID(),
-        space_id: spaceId,
-        actor,
-        text,
-        ts: new Date().toISOString()
-      });
+      state.activityLog.unshift({ id: crypto.randomUUID(), space_id: spaceId, actor, text, ts: new Date().toISOString() });
       state.activityLog = state.activityLog.slice(0, 80);
       saveCache();
     }
@@ -1771,19 +1876,25 @@
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        setTimeout(() => {
-          osc.stop();
-          ctx.close();
-        }, 320);
+        setTimeout(() => { osc.stop(); ctx.close(); }, 320);
       } catch (_) {}
     }
 
-    /* MINUTEUR FOCUS VISIBLE ET CONTRÔLABLE */
+    function getFocusSuggestionForDuration(mins) {
+      const d = Number(mins) || 25;
+      if (d <= 15) return "💡 Sprint 15m : idéal pour vider une micro-tâche, trier 5 mails ou ranger un coin.";
+      if (d <= 25) return "💡 Pomodoro 25m : 1 tâche précise sans distraction, suivi de 5 min de pause.";
+      if (d <= 45) return "💡 Bloc 45m : parfait pour avancer un dossier de fond, puis bois un verre d'eau.";
+      return "💡 Deep Work 60m : coupe les notifications et prévois 10 min d'étirements à la fin.";
+    }
+
     function renderFocusBar() {
       const m = String(Math.floor(state.focus.remainingSec / 60)).padStart(2, "0");
       const s = String(state.focus.remainingSec % 60).padStart(2, "0");
       document.getElementById("focus-clock-display").textContent = `${m}:${s}`;
       document.getElementById("focus-task-label").textContent = state.focus.taskTitle;
+      const dur = Number(document.getElementById("focus-duration-select").value || state.focus.durationMin || 25);
+      document.getElementById("focus-suggestion-box").textContent = getFocusSuggestionForDuration(dur);
     }
 
     function startFocusTimer(taskTitle = null, minutes = null) {
@@ -1792,9 +1903,7 @@
         state.focus.durationMin = Number(minutes);
         state.focus.remainingSec = state.focus.durationMin * 60;
       }
-      if (state.focus.remainingSec <= 0) {
-        state.focus.remainingSec = state.focus.durationMin * 60;
-      }
+      if (state.focus.remainingSec <= 0) state.focus.remainingSec = state.focus.durationMin * 60;
       if (state.focus.intervalId) clearInterval(state.focus.intervalId);
       state.focus.running = true;
       renderFocusBar();
@@ -1828,7 +1937,6 @@
       renderFocusBar();
     }
 
-    /* CHRONO DE REPOS SPORT */
     function startRestTimer(seconds = 90) {
       if (state.restTimer.intervalId) clearInterval(state.restTimer.intervalId);
       state.restTimer.remainingSec = Number(seconds) || 90;
@@ -1849,21 +1957,17 @@
       }, 1000);
     }
 
-    /* RAPPELS HYDRATATION / DÉTENTE */
     let wellnessInterval = null;
     function setupWellnessReminders() {
       if (wellnessInterval) clearInterval(wellnessInterval);
       const mins = Number(state.style.wellnessReminderMin || 0);
       if (!mins) return;
       wellnessInterval = setInterval(() => {
-        const todayWater = state.waterLogs
-          .filter((w) => w.date === todayISO())
-          .reduce((s, w) => s + Number(w.ml || 0), 0);
+        const todayWater = state.waterLogs.filter((w) => w.date === todayISO()).reduce((s, w) => s + Number(w.ml || 0), 0);
         const goal = Number(state.style.waterGoal || 2200);
-        const msg =
-          todayWater < goal
-            ? `💧 Pense à boire un verre d'eau (${todayWater}/${goal} ml) et à relâcher les épaules.`
-            : "🌬️ Pense à souffler 1 minute et détendre les yeux.";
+        const msg = todayWater < goal
+          ? `💧 Pense à boire un verre d'eau (${todayWater}/${goal} ml) et à relâcher les épaules.`
+          : "🌬️ Pense à souffler 1 minute et détendre les yeux.";
         showToast(msg);
         if ("Notification" in window && Notification.permission === "granted") {
           new Notification("Palais Mental — Vitalité", { body: msg });
@@ -1885,6 +1989,7 @@
     function applyStyle() {
       const s = state.style;
       const accent = s.accent || "#38bdf8";
+      const uiMode = s.uiMode || (window.innerWidth <= 720 ? "mobile" : "desktop");
       document.documentElement.style.setProperty("--accent", accent);
       document.documentElement.style.setProperty("--accent-soft", accent + "29");
       document.body.dataset.theme = s.theme || "default";
@@ -1892,8 +1997,11 @@
       document.body.dataset.cardStyle = s.card || "solid";
       document.body.dataset.radius = s.radius || "round";
       document.body.dataset.density = s.density || "comfortable";
+      document.body.dataset.uiMode = uiMode;
       document.body.dataset.spaceMood = state.activeSpaceId === "space-shared" ? "shared" : "private";
 
+      document.getElementById("btn-toggle-ui").textContent = uiMode === "mobile" ? "🖥️ Mode Complet" : "📱 Mode Mobile";
+      document.getElementById("style-ui-mode").value = uiMode;
       document.getElementById("style-accent").value = accent;
       document.getElementById("style-theme").value = s.theme || "default";
       document.getElementById("style-font").value = s.font || "sans";
@@ -1927,7 +2035,9 @@
         waterLogs: state.waterLogs,
         sleepLogs: state.sleepLogs,
         workouts: state.workouts,
-        rituals: state.rituals
+        rituals: state.rituals,
+        coachProfile: state.coachProfile,
+        coachChat: state.coachChat
       }));
     }
 
@@ -1946,6 +2056,8 @@
         state.sleepLogs = c.sleepLogs || [];
         state.workouts = c.workouts || [];
         if (Array.isArray(c.rituals) && c.rituals.length) state.rituals = c.rituals;
+        if (c.coachProfile) state.coachProfile = { ...state.coachProfile, ...c.coachProfile };
+        if (Array.isArray(c.coachChat)) state.coachChat = c.coachChat;
       } catch (_) {}
     }
 
@@ -1957,7 +2069,6 @@
     function buildBackupObject() {
       return {
         exportedAt: new Date().toISOString(),
-        version: 4,
         style: state.style,
         gcalUrl: localStorage.getItem(STORAGE_KEYS.gcalUrl) || "",
         spaces: state.spaces,
@@ -1970,7 +2081,9 @@
         waterLogs: state.waterLogs,
         sleepLogs: state.sleepLogs,
         workouts: state.workouts,
-        rituals: state.rituals
+        rituals: state.rituals,
+        coachProfile: state.coachProfile,
+        coachChat: state.coachChat
       };
     }
 
@@ -1997,10 +2110,7 @@
     }
 
     async function enqueueOp(op) {
-      const cleanOp =
-        op.table === "palace_tasks" && op.action !== "delete"
-          ? { ...op, payload: sanitizeTaskPayload(op.payload) }
-          : op;
+      const cleanOp = op.table === "palace_tasks" && op.action !== "delete" ? { ...op, payload: sanitizeTaskPayload(op.payload) } : op;
       state.queue.push({ id: crypto.randomUUID(), ts: Date.now(), ...cleanOp });
       saveQueue();
       runAutoBackupIfNeeded(true);
@@ -2012,11 +2122,7 @@
       const remaining = [];
       for (const item of state.queue) {
         try {
-          const cleanPayload =
-            item.table === "palace_tasks" && item.action !== "delete"
-              ? sanitizeTaskPayload(item.payload)
-              : item.payload;
-
+          const cleanPayload = item.table === "palace_tasks" && item.action !== "delete" ? sanitizeTaskPayload(item.payload) : item.payload;
           let res;
           if (item.action === "upsert") res = await sb.from(item.table).upsert(cleanPayload);
           else if (item.action === "insert") res = await sb.from(item.table).insert(cleanPayload);
@@ -2045,6 +2151,7 @@
       state.member = member;
       document.getElementById("member-badge").textContent = member.display_name || "Membre";
       document.getElementById("profile-display-name").value = member.display_name || "";
+      document.getElementById("nav-tab-build").classList.toggle("hidden", member.role_tag !== "user_a");
 
       const defaultSpaces = [
         { id: "space-mine-a", space_type: "mine_a", title: "Mon Palais", updated_at: new Date().toISOString() },
@@ -2151,8 +2258,11 @@
     }
 
     function switchTab(target) {
+      const role = state.member && state.member.role_tag;
+      if (target === "build" && role !== "user_a") target = "palais";
+
       document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === target));
-      ["palais", "planning", "mindmap", "vitalite", "budget", "chat", "style", "data"].forEach((id) => {
+      ["palais", "planning", "mindmap", "vitalite", "budget", "chat", "style", "data", "build"].forEach((id) => {
         document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
       });
       if (target === "mindmap") renderMindmaps();
@@ -2168,7 +2278,6 @@
       document.getElementById("btn-privacy-lock").textContent = state.privacyLocked ? "👁️ Démasquer" : "🙈 Masquer";
     }
 
-    /* RECAP DU JOUR */
     function renderRecapBanner() {
       const banner = document.getElementById("recap-banner");
       if (state.recapCollapsed || state.zenMode) {
@@ -2246,7 +2355,7 @@
           <span class="recap-chip">
             <input type="checkbox" data-recap-check="${t.id}" />
             <span style="cursor:pointer;" data-recap-open="${t.id}">${escapeHtml(t.title)}</span>
-            ${isEvening ? `<button type="button" data-recap-tomorrow="${t.id}" style="padding:1px 6px;font-size:0.7rem;">→ Demain</button>` : ""}
+            ${isEvening ? `<button type="button" data-recap-tomorrow="${t.id}" style="padding:1px 6px;font-size:0.7rem;min-height:24px;">→ Demain</button>` : ""}
           </span>`
         )
         .join("");
@@ -2392,13 +2501,7 @@
                           <span>${escapeHtml(t.title)}</span>
                           ${t.locus ? `<small style="color:var(--accent);">📍${escapeHtml(t.locus)}</small>` : ""}
                         </div>
-                        ${
-                          subs.length
-                            ? `<div class="tree-subtasks">
-                                ${subs.map((s) => `<div>${s.done ? "✓" : "•"} ${escapeHtml(s.text)}</div>`).join("")}
-                              </div>`
-                            : ""
-                        }
+                        ${subs.length ? `<div class="tree-subtasks">${subs.map((s) => `<div>${s.done ? "✓" : "•"} ${escapeHtml(s.text)}</div>`).join("")}</div>` : ""}
                       </div>`;
                   })
                   .join("")}
@@ -2416,9 +2519,7 @@
         })
         .join("");
 
-      container.innerHTML = `
-        <div class="tree-root">🏛️ ${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div>
-        <div class="tree-branches">${branchesHtml}</div>`;
+      container.innerHTML = `<div class="tree-root">🏛️ ${escapeHtml(getSpaceLabel(state.activeSpaceId))}</div><div class="tree-branches">${branchesHtml}</div>`;
 
       container.querySelectorAll("[data-tree-room]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2452,13 +2553,8 @@
         if (state.activeRoomId) localStorage.setItem(STORAGE_KEYS.room, state.activeRoomId);
       }
 
-      chatRoomSel.innerHTML =
-        '<option value="">Sans pièce</option>' +
-        spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
-
-      budgetRoomSel.innerHTML =
-        '<option value="">Pièce / Projet (optionnel)</option>' +
-        spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
+      chatRoomSel.innerHTML = '<option value="">Sans pièce</option>' + spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
+      budgetRoomSel.innerHTML = '<option value="">Pièce / Projet (optionnel)</option>' + spaceRooms.map((r) => `<option value="${escapeHtml(r.name)}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
 
       if (!spaceRooms.length) {
         container.innerHTML = '<small style="color:var(--text-muted);">Aucune pièce dans cet espace. Crée la première ci-dessous.</small>';
@@ -2473,7 +2569,7 @@
               <span>${escapeHtml(r.icon || "🏛️")}</span>
               <span>${escapeHtml(r.name)}</span>
             </button>
-            <button type="button" class="room-chip-del" data-del-room="${r.id}" title="Supprimer la pièce">×</button>
+            <button type="button" class="room-chip-del" data-del-room="${r.id}" title="Supprimer la pièce" style="min-height:26px;">×</button>
           </span>`
         )
         .join("");
@@ -2493,9 +2589,7 @@
           const room = state.rooms.find((x) => x.id === roomId);
           if (!room) return;
           const linkedTasks = state.tasks.filter((t) => t.room_id === roomId);
-          const msg = linkedTasks.length
-            ? `Supprimer la pièce « ${room.name} » ainsi que ses ${linkedTasks.length} tâche(s) ?`
-            : `Supprimer la pièce « ${room.name} » ?`;
+          const msg = linkedTasks.length ? `Supprimer la pièce « ${room.name} » ainsi que ses ${linkedTasks.length} tâche(s) ?` : `Supprimer la pièce « ${room.name} » ?`;
           if (!confirm(msg)) return;
 
           state.tasks = state.tasks.filter((t) => t.room_id !== roomId);
@@ -2508,10 +2602,7 @@
           }
           saveCache();
           renderAll();
-
-          for (const t of linkedTasks) {
-            await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id: t.id } });
-          }
+          for (const t of linkedTasks) await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id: t.id } });
           await enqueueOp({ action: "delete", table: "palace_rooms", payload: { id: roomId } });
           showToast("Pièce supprimée");
         });
@@ -2534,10 +2625,10 @@
               <span class="task-title">${escapeHtml(t.title)}</span>
             </label>
             <div class="row" style="gap:4px;">
-              <button type="button" data-pomo-task="${t.id}" title="Lancer session Focus" style="padding:4px 7px;font-size:0.76rem;">▶ Focus</button>
-              <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>
-              ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">→ Commun</button>` : ""}
-              <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;">Suppr.</button>
+              <button type="button" data-pomo-task="${t.id}" title="Lancer session Focus" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">▶ Focus</button>
+              <button type="button" data-edit-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">Modifier</button>
+              ${canMoveShared ? `<button type="button" data-share-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">→ Commun</button>` : ""}
+              <button type="button" class="danger" data-del-task="${t.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">Suppr.</button>
             </div>
           </div>
           <div class="meta">
@@ -2549,15 +2640,7 @@
             ${meta.assignee ? `<span class="pill" style="padding:1px 7px;font-size:0.72rem;">👤 ${escapeHtml(meta.assignee)}</span>` : ""}
           </div>
           ${meta.cleanNote ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(meta.cleanNote)}</div>` : ""}
-          ${subs
-            .map(
-              (s, idx) => `
-              <label class="subtask-row">
-                <input type="checkbox" data-toggle-sub="${t.id}:${idx}" ${s.done ? "checked" : ""} />
-                <span style="${s.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(s.text)}</span>
-              </label>`
-            )
-            .join("")}
+          ${subs.map((s, idx) => `<label class="subtask-row"><input type="checkbox" data-toggle-sub="${t.id}:${idx}" ${s.done ? "checked" : ""} /><span style="${s.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(s.text)}</span></label>`).join("")}
         </div>`;
     }
 
@@ -2568,10 +2651,7 @@
       const today = todayISO();
       const prioRank = { high: 0, normal: 1, low: 2 };
 
-      let items = state.tasks.filter(
-        (t) => t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId)
-      );
-
+      let items = state.tasks.filter((t) => t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId));
       if (filter === "open") items = items.filter((t) => !t.done);
       if (filter === "done") items = items.filter((t) => t.done);
       if (filter === "today") items = items.filter((t) => !t.done && t.due_date && t.due_date <= today);
@@ -2596,18 +2676,9 @@
 
         list.innerHTML = `
           <div class="kanban-board">
-            <div class="kanban-col">
-              <div class="kanban-col-head"><span>📋 À faire</span><span>${todo.length}</span></div>
-              ${todo.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}
-            </div>
-            <div class="kanban-col">
-              <div class="kanban-col-head"><span>🔥 Priorité / En cours</span><span>${doing.length}</span></div>
-              ${doing.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}
-            </div>
-            <div class="kanban-col">
-              <div class="kanban-col-head"><span>✅ Terminé</span><span>${done.length}</span></div>
-              ${done.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}
-            </div>
+            <div class="kanban-col"><div class="kanban-col-head"><span>📋 À faire</span><span>${todo.length}</span></div>${todo.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
+            <div class="kanban-col"><div class="kanban-col-head"><span>🔥 Priorité / En cours</span><span>${doing.length}</span></div>${doing.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
+            <div class="kanban-col"><div class="kanban-col-head"><span>✅ Terminé</span><span>${done.length}</span></div>${done.map(renderTaskCardHtml).join("") || '<small style="color:var(--text-muted);">Vide</small>'}</div>
           </div>`;
       } else {
         list.innerHTML = items.map(renderTaskCardHtml).join("");
@@ -2651,14 +2722,7 @@
           if (!task) return;
           let sharedRoom = state.rooms.find((r) => r.space_id === "space-shared");
           if (!sharedRoom) {
-            sharedRoom = {
-              id: crypto.randomUUID(),
-              space_id: "space-shared",
-              name: "Général",
-              icon: "🤝",
-              created_by: state.user.id,
-              created_at: new Date().toISOString()
-            };
+            sharedRoom = { id: crypto.randomUUID(), space_id: "space-shared", name: "Général", icon: "🤝", created_by: state.user.id, created_at: new Date().toISOString() };
             state.rooms.push(sharedRoom);
             await enqueueOp({ action: "insert", table: "palace_rooms", payload: sharedRoom });
           }
@@ -2685,7 +2749,6 @@
       });
     }
 
-    /* AGENDA COMMUN + GOOGLE CALENDAR */
     function getProjectedAgendaItems() {
       const scopeFilter = document.getElementById("agenda-scope-filter").value;
       const myId = state.user ? state.user.id : null;
@@ -2701,13 +2764,7 @@
         if (scopeFilter === "shared" && !isShared) return;
         if (scopeFilter === "private" && isShared) return;
 
-        items.push({
-          ...t,
-          durationMin: meta.durationMin,
-          assignee: meta.assignee,
-          isPrivateEvent: meta.isPrivateEvent,
-          isGoogle: false
-        });
+        items.push({ ...t, durationMin: meta.durationMin, assignee: meta.assignee, isPrivateEvent: meta.isPrivateEvent, isGoogle: false });
 
         const rep = t.repeat_mode || "none";
         if (rep !== "none" && !t.done) {
@@ -2715,25 +2772,13 @@
           for (let step = 0; step < 5; step++) {
             cur = nextRecurringDate(cur, rep);
             if (!cur || cur > addDaysISO(todayISO(), 35)) break;
-            items.push({
-              ...t,
-              id: `${t.id}-rec-${step}`,
-              sourceTaskId: t.id,
-              due_date: cur,
-              durationMin: meta.durationMin,
-              assignee: meta.assignee,
-              isPrivateEvent: meta.isPrivateEvent,
-              isGoogle: false,
-              isRecurringPreview: true
-            });
+            items.push({ ...t, id: `${t.id}-rec-${step}`, sourceTaskId: t.id, due_date: cur, durationMin: meta.durationMin, assignee: meta.assignee, isPrivateEvent: meta.isPrivateEvent, isGoogle: false, isRecurringPreview: true });
           }
         }
       });
 
       if (scopeFilter !== "shared") {
-        state.gcalEvents.forEach((ev) => {
-          items.push({ ...ev, space_id: "google", isPrivateEvent: true });
-        });
+        state.gcalEvents.forEach((ev) => items.push({ ...ev, space_id: "google", isPrivateEvent: true }));
       }
 
       return items.sort((a, b) => (a.due_date + (a.due_time || "")).localeCompare(b.due_date + (b.due_time || "")));
@@ -2791,13 +2836,7 @@
                 ${freeTogether ? `<span class="free-badge">Libre</span>` : ""}
               </div>
               <div class="cal-dots">
-                ${dayItems
-                  .slice(0, 3)
-                  .map((t) => {
-                    const cls = t.isGoogle ? "gcal" : t.space_id === "space-shared" ? "shared" : "";
-                    return `<span class="cal-tag ${cls}">${t.isGoogle ? "G " : ""}${escapeHtml(t.title)}</span>`;
-                  })
-                  .join("")}
+                ${dayItems.slice(0, 3).map((t) => `<span class="cal-tag ${t.isGoogle ? "gcal" : t.space_id === "space-shared" ? "shared" : ""}">${t.isGoogle ? "G " : ""}${escapeHtml(t.title)}</span>`).join("")}
                 ${dayItems.length > 3 ? `<small style="color:var(--text-muted);font-size:0.68rem;">+${dayItems.length - 3}</small>` : ""}
               </div>
             </button>`;
@@ -2867,13 +2906,7 @@
                         <strong>${escapeHtml(t.title)}</strong>
                       </label>
                       <div class="row" style="gap:6px;">
-                        ${
-                          !t.isGoogle && !t.isRecurringPreview
-                            ? `<button type="button" data-agenda-claim="${realId}" style="padding:4px 8px;font-size:0.78rem;">${isMine ? "✓ Pris par moi" : "🙋 Je prends"}</button>
-                               <button type="button" data-agenda-plus1="${realId}" style="padding:4px 8px;font-size:0.78rem;">+1 jour</button>
-                               <button type="button" data-agenda-edit="${realId}" style="padding:4px 8px;font-size:0.78rem;">Modifier</button>`
-                            : ""
-                        }
+                        ${!t.isGoogle && !t.isRecurringPreview ? `<button type="button" data-agenda-claim="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">${isMine ? "✓ Pris par moi" : "🙋 Je prends"}</button><button type="button" data-agenda-plus1="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">+1 jour</button><button type="button" data-agenda-edit="${realId}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">Modifier</button>` : ""}
                       </div>
                     </div>
                     <div class="meta">
@@ -2929,17 +2962,7 @@
       });
     }
 
-    /* CARTE MENTALE 3D À 360° RÉEL */
-    const mmCam = {
-      yaw: 0.35,
-      pitch: 0.2,
-      zoom: 1,
-      panX: 0,
-      panY: 0,
-      searchQuery: "",
-      searchMatches: [],
-      searchIndex: -1
-    };
+    const mmCam = { yaw: 0.35, pitch: 0.2, zoom: 1, panX: 0, panY: 0, searchQuery: "", searchMatches: [], searchIndex: -1 };
 
     function normalizeNode3D(node, idx = 0) {
       const angle = idx * 1.15;
@@ -2949,6 +2972,7 @@
       const fallbackZ = typeof node.z === "number" ? node.z : Math.sin(angle * 1.7) * 140;
       return {
         ...node,
+        id: String(node.id),
         icon: node.icon || "💡",
         color: node.color || "#38bdf8",
         x3: typeof node.x3 === "number" ? node.x3 : fallbackX,
@@ -2980,6 +3004,19 @@
       };
     }
 
+    function screenDeltaToWorld3D(dx, dy, scale) {
+      const s = Math.max(0.35, scale || 1);
+      const wx = dx / s;
+      const wy = dy / s;
+      const cosY = Math.cos(-mmCam.yaw);
+      const sinY = Math.sin(-mmCam.yaw);
+      const cosP = Math.cos(-mmCam.pitch);
+      const sinP = Math.sin(-mmCam.pitch);
+      const y1 = wy * cosP;
+      const z1 = wy * sinP;
+      return { dx3: wx * cosY - z1 * sinY, dy3: y1, dz3: wx * sinY + z1 * cosY };
+    }
+
     function updateSearchMatches(nodes) {
       const q = mmCam.searchQuery.trim().toLowerCase();
       if (!q) {
@@ -2996,327 +3033,370 @@
       else countEl.textContent = `${mmCam.searchIndex + 1} / ${mmCam.searchMatches.length}`;
     }
 
-    function focusNode3D(node) {
-      if (!node) return;
-      state.selectedNodeId = node.id;
-      const cosY = Math.cos(mmCam.yaw);
-      const sinY = Math.sin(mmCam.yaw);
-      const cosP = Math.cos(mmCam.pitch);
-      const sinP = Math.sin(mmCam.pitch);
-
-      const x1 = node.x3 * cosY - node.z3 * sinY;
-      const z1 = node.x3 * sinY + node.z3 * cosY;
-      const y2 = node.y3 * cosP - z1 * sinP;
-      const z2 = node.y3 * sinP + z1 * cosP;
-
-      mmCam.yaw -= Math.atan2(x1, 560 + z2) * 0.45;
-      mmCam.pitch += Math.atan2(y2, 560 + z2) * 0.45;
-      mmCam.panX = -x1 * 0.25;
-      mmCam.panY = -y2 * 0.25;
-    }
-
     function renderMindmaps() {
-      const sel = document.getElementById("mindmap-select");
-      const pillsBar = document.getElementById("mm-maps-pills");
+      const select = document.getElementById("mindmap-select");
+      const pillsEl = document.getElementById("mm-maps-pills");
       const stage = document.getElementById("mindmap-stage");
       const svg = document.getElementById("mindmap-svg");
       const onlyRoom = document.getElementById("mm-only-room").checked;
 
-      let spaceMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
+      let maps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId);
       if (onlyRoom && state.activeRoomId) {
-        const roomFiltered = spaceMaps.filter((m) => m.room_id === state.activeRoomId);
-        if (roomFiltered.length) spaceMaps = roomFiltered;
+        const roomMaps = maps.filter((m) => m.room_id === state.activeRoomId);
+        if (roomMaps.length) maps = roomMaps;
       }
 
-      if (!spaceMaps.some((m) => m.id === state.activeMindmapId)) {
-        state.activeMindmapId = spaceMaps[0] ? spaceMaps[0].id : null;
+      if (!maps.length) {
+        const activeRoom = state.rooms.find((r) => r.id === state.activeRoomId);
+        const newMap = {
+          id: crypto.randomUUID(),
+          space_id: state.activeSpaceId,
+          room_id: state.activeRoomId || null,
+          title: activeRoom ? `Carte 3D — ${activeRoom.name}` : "Carte Principale 3D",
+          nodes: [normalizeNode3D({ id: crypto.randomUUID(), label: activeRoom ? activeRoom.name : "Idée centrale", icon: activeRoom?.icon || "🧠", color: "#38bdf8", x3: 0, y3: 0, z3: 0 }, 0)],
+          edges: [],
+          created_by: state.user ? state.user.id : "local",
+          updated_at: new Date().toISOString()
+        };
+        state.mindmaps.push(newMap);
+        maps = [newMap];
+        saveCache();
+        if (state.user) enqueueOp({ action: "insert", table: "palace_mindmaps", payload: newMap });
       }
 
-      sel.innerHTML = spaceMaps.length
-        ? spaceMaps.map((m) => `<option value="${m.id}" ${m.id === state.activeMindmapId ? "selected" : ""}>${escapeHtml(m.title)}</option>`).join("")
-        : '<option value="">Aucune carte</option>';
+      if (!maps.some((m) => m.id === state.activeMindmapId)) state.activeMindmapId = maps[0].id;
 
-      pillsBar.innerHTML = spaceMaps.length
-        ? spaceMaps
-            .map(
-              (m) => `
-              <button type="button" class="mm-map-pill ${m.id === state.activeMindmapId ? "active" : ""}" draggable="true" data-mm-pill="${m.id}" title="Cliquer pour ouvrir • Glisser sur un nœud 3D pour imbriquer">
-                🗺️ ${escapeHtml(m.title)}
-              </button>`
-            )
-            .join("")
-        : '<small style="color:var(--text-muted);">Crée une carte mentale 3D pour commencer.</small>';
+      select.innerHTML = maps.map((m) => `<option value="${m.id}" ${m.id === state.activeMindmapId ? "selected" : ""}>${escapeHtml(m.title)}</option>`).join("");
+      pillsEl.innerHTML = maps.map((m) => `<button type="button" class="mm-map-pill ${m.id === state.activeMindmapId ? "active" : ""}" data-mm-pill="${m.id}">${escapeHtml(m.title)}</button>`).join("");
 
-      pillsBar.querySelectorAll("[data-mm-pill]").forEach((pill) => {
-        const mapId = pill.dataset.mmPill;
-        pill.addEventListener("click", () => {
-          state.activeMindmapId = mapId;
+      pillsEl.querySelectorAll("[data-mm-pill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeMindmapId = btn.dataset.mmPill;
           state.selectedNodeId = null;
+          state.linkSourceNodeId = null;
           renderMindmaps();
-        });
-        pill.addEventListener("dragstart", (ev) => {
-          ev.dataTransfer.setData("text/plain", mapId);
         });
       });
 
-      stage.querySelectorAll(".mm-node").forEach((n) => n.remove());
-      svg.innerHTML = "";
+      const currentMap = maps.find((m) => m.id === state.activeMindmapId) || maps[0];
+      currentMap.nodes = (Array.isArray(currentMap.nodes) ? currentMap.nodes : []).map((n, i) => normalizeNode3D(n, i));
+      currentMap.edges = Array.isArray(currentMap.edges) ? currentMap.edges : [];
 
-      const current = spaceMaps.find((m) => m.id === state.activeMindmapId);
-      if (!current) {
-        updateSearchMatches([]);
-        return;
+      updateSearchMatches(currentMap.nodes);
+      if (mmCam.searchMatches.length && mmCam.searchIndex >= 0) {
+        state.selectedNodeId = mmCam.searchMatches[mmCam.searchIndex].id;
       }
 
-      current.nodes = (Array.isArray(current.nodes) ? current.nodes : []).map((n, i) => normalizeNode3D(n, i));
-      const nodes = current.nodes;
-      const edges = Array.isArray(current.edges) ? current.edges : [];
       const rect = stage.getBoundingClientRect();
-      const w = rect.width || 600;
-      const h = rect.height || 460;
+      const width = rect.width || stage.clientWidth || 680;
+      const height = rect.height || stage.clientHeight || 450;
 
-      updateSearchMatches(nodes);
-      const matchedIds = new Set(mmCam.searchMatches.map((n) => n.id));
-      const hasSearch = mmCam.searchQuery.trim().length > 0;
+      const projected = new Map();
+      currentMap.nodes.forEach((node) => projected.set(node.id, { node, ...project3D(node, width, height) }));
 
-      const projectedMap = new Map();
-      nodes.forEach((n) => projectedMap.set(n.id, project3D(n, w, h)));
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#38bdf8";
+      let svgHtml = "";
 
-      edges.forEach((e) => {
-        const a = projectedMap.get(e.from);
-        const b = projectedMap.get(e.to);
+      currentMap.edges.forEach((e) => {
+        const a = projected.get(String(e.from));
+        const b = projected.get(String(e.to));
         if (!a || !b) return;
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", a.sx);
-        line.setAttribute("y1", a.sy);
-        line.setAttribute("x2", b.sx);
-        line.setAttribute("y2", b.sy);
-        line.setAttribute("stroke", e.portalMapId ? "#10b981" : (state.style.accent || "#38bdf8"));
-        line.setAttribute("stroke-dasharray", e.portalMapId ? "5 4" : "");
-        line.setAttribute("stroke-width", (1.6 * ((a.scale + b.scale) / 2)).toFixed(2));
-        line.setAttribute("opacity", hasSearch && (!matchedIds.has(e.from) || !matchedIds.has(e.to)) ? "0.16" : "0.75");
-        svg.appendChild(line);
+        const depthAvg = (a.z2 + b.z2) / 2;
+        const alpha = Math.max(0.2, Math.min(0.85, 0.52 - depthAvg / 900));
+        svgHtml += `<line x1="${a.sx.toFixed(1)}" y1="${a.sy.toFixed(1)}" x2="${b.sx.toFixed(1)}" y2="${b.sy.toFixed(1)}" stroke="${accent}" stroke-opacity="${alpha.toFixed(2)}" stroke-width="2" />`;
       });
 
-      const orderedNodes = [...nodes].sort((n1, n2) => projectedMap.get(n1.id).z2 - projectedMap.get(n2.id).z2);
+      currentMap.nodes.forEach((node) => {
+        if (!node.linkedMapId) return;
+        const p = projected.get(node.id);
+        if (!p) return;
+        const dx = width / 2 - p.sx;
+        const dy = height / 2 - p.sy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const ex = p.sx + (dx / dist) * 44;
+        const ey = p.sy + (dy / dist) * 28;
+        svgHtml += `<line x1="${p.sx.toFixed(1)}" y1="${p.sy.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4" />`;
+      });
 
-      orderedNodes.forEach((node) => {
-        const p = projectedMap.get(node.id);
-        const isMatch = matchedIds.has(node.id);
-        const isDimmed = hasSearch && !isMatch;
-        const linkedTask = state.tasks.find((t) => t.title.toLowerCase() === String(node.label || "").toLowerCase());
-        const linkedBudget = state.budgetItems.find((b) => b.label.toLowerCase() === String(node.label || "").toLowerCase());
+      svg.innerHTML = svgHtml;
+      stage.querySelectorAll(".mm-node").forEach((el) => el.remove());
 
+      const hasSearch = !!mmCam.searchQuery.trim();
+      const matchSet = new Set(mmCam.searchMatches.map((n) => n.id));
+      const ordered = Array.from(projected.values()).sort((a, b) => b.z2 - a.z2);
+
+      ordered.forEach(({ node, sx, sy, z2, scale }) => {
         const el = document.createElement("div");
-        el.className =
-          "mm-node" +
-          (node.id === state.selectedNodeId ? " selected" : "") +
-          (isMatch ? " match" : "") +
-          (isDimmed ? " dimmed" : "");
-        el.style.left = p.sx + "px";
-        el.style.top = p.sy + "px";
-        el.style.borderColor = node.color || "var(--accent)";
-        el.style.transform = `translate(-50%, -50%) scale(${p.scale.toFixed(3)})`;
-        el.style.zIndex = String(Math.round(10 + (p.z2 + 300) / 10) + (isMatch ? 30 : 0));
+        const isSelected = node.id === state.selectedNodeId;
+        const isMatch = matchSet.has(node.id);
+        const isDimmed = hasSearch && !isMatch;
 
-        const badges = [];
-        if (node.portalMapId) badges.push(`↗ Carte`);
-        if (linkedTask) badges.push(`📌 Tâche liée`);
-        if (linkedBudget) badges.push(`💶 Budget`);
+        el.className = `mm-node ${isSelected ? "selected" : ""} ${isMatch ? "match" : ""} ${isDimmed ? "dimmed" : ""}`;
+        el.dataset.nodeId = node.id;
+        el.style.left = `${sx.toFixed(1)}px`;
+        el.style.top = `${sy.toFixed(1)}px`;
+        el.style.borderColor = node.color || accent;
+        el.style.zIndex = String(Math.max(2, Math.round(250 - z2)));
+        el.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
 
-        el.innerHTML = `
-          <div><span>${escapeHtml(node.icon || "💡")}</span> <span>${escapeHtml(node.label)}</span></div>
-          ${badges.length ? `<div class="mm-node-badges">${badges.map((b) => `<span>${b}</span>`).join("")}</div>` : ""}`;
+        const titleSpan = document.createElement("div");
+        titleSpan.textContent = `${node.icon || "💡"} ${node.label || ""}`;
+        el.appendChild(titleSpan);
 
-        el.addEventListener("dragover", (ev) => {
-          ev.preventDefault();
-          el.classList.add("drop-target");
-        });
-        el.addEventListener("dragleave", () => el.classList.remove("drop-target"));
-        el.addEventListener("drop", async (ev) => {
-          ev.preventDefault();
-          el.classList.remove("drop-target");
-          const droppedMapId = ev.dataTransfer.getData("text/plain");
-          const targetMap = state.mindmaps.find((m) => m.id === droppedMapId);
-          if (!targetMap || targetMap.id === current.id) return;
-
-          node.portalMapId = targetMap.id;
-          node.icon = "📂";
-          node.label = targetMap.title;
-          current.updated_at = new Date().toISOString();
-          saveCache();
-          renderMindmaps();
-          await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
-          showToast(`Carte « ${targetMap.title} » imbriquée`);
-        });
+        if (node.linkedMapId || node.linkedTaskId) {
+          const badges = document.createElement("div");
+          badges.className = "mm-node-badges";
+          if (node.linkedMapId) {
+            const targetMap = state.mindmaps.find((m) => m.id === node.linkedMapId);
+            const b = document.createElement("span");
+            b.textContent = "🔗 " + (targetMap ? targetMap.title : "Autre carte");
+            badges.appendChild(b);
+          }
+          if (node.linkedTaskId) {
+            const b = document.createElement("span");
+            b.textContent = "📌 Tâche liée";
+            badges.appendChild(b);
+          }
+          el.appendChild(badges);
+        }
 
         el.addEventListener("pointerdown", (ev) => {
           ev.stopPropagation();
-
-          if (node.portalMapId && ev.detail === 2) {
-            state.activeMindmapId = node.portalMapId;
-            state.selectedNodeId = null;
-            renderMindmaps();
-            showToast("Ouverture de la carte imbriquée");
-            return;
-          }
+          state.selectedNodeId = node.id;
 
           if (state.linkSourceNodeId && state.linkSourceNodeId !== node.id) {
-            current.edges = [...edges, { from: state.linkSourceNodeId, to: node.id }];
-            current.updated_at = new Date().toISOString();
+            const exists = currentMap.edges.some(
+              (e) => (e.from === state.linkSourceNodeId && e.to === node.id) || (e.from === node.id && e.to === state.linkSourceNodeId)
+            );
+            if (!exists) {
+              currentMap.edges.push({ from: state.linkSourceNodeId, to: node.id });
+              currentMap.updated_at = new Date().toISOString();
+              saveCache();
+              enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
+            }
             state.linkSourceNodeId = null;
-            saveCache();
+            showToast("Nœuds reliés en 3D");
             renderMindmaps();
-            enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
-            showToast("Lien 3D créé");
             return;
           }
 
-          state.selectedNodeId = node.id;
           renderMindmaps();
 
-          let lastX = ev.clientX;
-          let lastY = ev.clientY;
-          const move = (mv) => {
-            const dx = (mv.clientX - lastX) / mmCam.zoom;
-            const dy = (mv.clientY - lastY) / mmCam.zoom;
-            lastX = mv.clientX;
-            lastY = mv.clientY;
-            node.x3 += dx;
-            node.y3 += dy;
-            node.x = Math.max(8, Math.min(92, 50 + (node.x3 / 340) * 50));
-            node.y = Math.max(8, Math.min(92, 50 + (node.y3 / 240) * 50));
+          const startX = ev.clientX;
+          const startY = ev.clientY;
+          const origX3 = node.x3;
+          const origY3 = node.y3;
+          const origZ3 = node.z3;
+          let moved = false;
+          const dragScale = scale;
+
+          const onMove = (moveEv) => {
+            const dx = moveEv.clientX - startX;
+            const dy = moveEv.clientY - startY;
+            if (Math.hypot(dx, dy) > 3) moved = true;
+            const worldDelta = screenDeltaToWorld3D(dx, dy, dragScale);
+            node.x3 = origX3 + worldDelta.dx3;
+            node.y3 = origY3 + worldDelta.dy3;
+            node.z3 = origZ3 + worldDelta.dz3;
             renderMindmaps();
           };
-          const up = async () => {
-            window.removeEventListener("pointermove", move);
-            window.removeEventListener("pointerup", up);
-            current.updated_at = new Date().toISOString();
-            saveCache();
-            await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+
+          const onUp = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            if (moved) {
+              currentMap.updated_at = new Date().toISOString();
+              saveCache();
+              enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
+            } else if (node.linkedMapId) {
+              const target = state.mindmaps.find((m) => m.id === node.linkedMapId);
+              if (target) {
+                state.activeSpaceId = target.space_id;
+                state.activeMindmapId = target.id;
+                state.selectedNodeId = null;
+                localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
+                showToast("Passage vers « " + target.title + " »");
+                renderAll();
+              }
+            }
           };
-          window.addEventListener("pointermove", move);
-          window.addEventListener("pointerup", up);
+
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
         });
 
         stage.appendChild(el);
       });
     }
 
-    /* VITALITÉ & SPORT (HYDRATATION, SOMMEIL SCIENTIFIQUE, RITUELS, MUSCU + COACH IA) */
+    function computeHydrationScience(todayLogs, goalMl) {
+      const totalMl = todayLogs.reduce((s, w) => s + Number(w.ml || 0), 0);
+      const waterLikeMl = todayLogs.filter((w) => w.drink === "Eau" || w.drink === "Tisane" || w.drink === "Eau pétillante").reduce((s, w) => s + Number(w.ml || 0), 0);
+      const caffeineMl = todayLogs.filter((w) => w.drink === "Café / Thé").reduce((s, w) => s + Number(w.ml || 0), 0);
+      const sodaMl = todayLogs.filter((w) => w.drink === "Soda").reduce((s, w) => s + Number(w.ml || 0), 0);
+
+      if (!totalMl) {
+        return { score: "-- / 100", summary: "Aucune boisson enregistrée aujourd'hui. Commence par un verre d'eau (250–300 ml) au réveil ou entre deux tâches." };
+      }
+
+      const ratioGoal = Math.min(1, totalMl / Math.max(1000, goalMl));
+      const pureRatio = waterLikeMl / totalMl;
+      const sodaPenalty = Math.min(35, Math.round(sodaMl / 25));
+      const caffeinePenalty = caffeineMl > 500 ? Math.min(15, Math.round((caffeineMl - 500) / 30)) : 0;
+
+      let score = Math.round(ratioGoal * 75 + pureRatio * 25 - sodaPenalty - caffeinePenalty);
+      score = Math.max(0, Math.min(100, score));
+
+      const notes = [`Volume : ${totalMl} ml / ${goalMl} ml (${Math.round(ratioGoal * 100)} %).`];
+      if (pureRatio >= 0.75) notes.push("Excellente dominante d'eau/tisane favorisant l'équilibre électrolytique sans pic glycémique.");
+      if (sodaMl > 0) notes.push(`Soda détecté (${sodaMl} ml) : apport en sucres rapides/additifs qui réduit la qualité d'hydratation nette ; compense avec de l'eau plate.`);
+      if (caffeineMl > 400) notes.push(`Caféine élevée (${caffeineMl} ml) : garde l'eau en base et évite la caféine en fin d'après-midi pour protéger le sommeil.`);
+
+      return { score: `${score} / 100`, summary: notes.join(" ") };
+    }
+
     function computeSleepDurationHours(bedTime, wakeTime) {
-      const [bh, bm] = (bedTime || "23:30").split(":").map(Number);
-      const [wh, wm] = (wakeTime || "08:00").split(":").map(Number);
+      if (!bedTime || !wakeTime) return 7.5;
+      const [bh, bm] = bedTime.split(":").map(Number);
+      const [wh, wm] = wakeTime.split(":").map(Number);
       let startMin = bh * 60 + bm;
       let endMin = wh * 60 + wm;
       if (endMin <= startMin) endMin += 24 * 60;
-      return (endMin - startMin) / 60;
+      return Math.max(0, Math.round(((endMin - startMin) / 60) * 10) / 10);
     }
 
-    function timeToCircadianMinutes(timeStr) {
-      const [h, m] = (timeStr || "00:00").split(":").map(Number);
-      let mins = h * 60 + m;
-      if (mins < 12 * 60) mins += 24 * 60;
-      return mins;
-    }
+    function renderSleepSection() {
+      const avgLabel = document.getElementById("sleep-avg-label");
+      const coachText = document.getElementById("sleep-coach-text");
+      const barsEl = document.getElementById("sleep-bars");
 
-    function analyzeSleepScientifically() {
-      const logs = state.sleepLogs.slice(0, 7);
-      if (!logs.length) {
-        return {
-          avgHours: 0,
-          summary: "Enregistre ta première nuit pour obtenir une analyse sur ta durée (repère adulte 7–9 h) et ta régularité circadienne."
-        };
+      const sorted = [...state.sleepLogs].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      const last7 = sorted.slice(-7);
+
+      if (!last7.length) {
+        avgLabel.textContent = "Aucune donnée";
+        coachText.textContent = "Enregistre ta première nuit pour recevoir une analyse sur ta durée (repère 7–9 h) et ta régularité circadienne.";
+        barsEl.innerHTML = '<small style="color:var(--text-muted);grid-column:1/-1;text-align:center;">7 dernières nuits — aucune donnée enregistrée</small>';
+        return;
       }
 
-      const durations = logs.map((l) => computeSleepDurationHours(l.bed, l.wake));
-      const avgHours = durations.reduce((a, b) => a + b, 0) / durations.length;
+      const avgHours = Math.round((last7.reduce((s, x) => s + Number(x.hours || 7.5), 0) / last7.length) * 10) / 10;
+      const avgQual = Math.round((last7.reduce((s, x) => s + Number(x.quality || 4), 0) / last7.length) * 10) / 10;
+      avgLabel.textContent = `Moy. 7j : ${avgHours} h • Qualité ${avgQual}/5`;
 
-      const wakeMins = logs.map((l) => {
-        const [h, m] = l.wake.split(":").map(Number);
-        return h * 60 + m;
-      });
-      const wakeSpread = wakeMins.length > 1 ? Math.max(...wakeMins) - Math.min(...wakeMins) : 0;
+      const advices = [];
+      if (avgHours < 7) advices.push(`Durée moyenne sous le repère de 7 h (${avgHours} h) : avance ton coucher de 20–30 min.`);
+      else if (avgHours > 9.5) advices.push(`Durée moyenne élevée (${avgHours} h) : surveille l'inertie au réveil et la régularité de l'heure de lever.`);
+      else advices.push(`Durée moyenne dans la zone optimale de 7–9 h (${avgHours} h).`);
 
-      const bedMins = logs.map((l) => timeToCircadianMinutes(l.bed));
-      const bedSpread = bedMins.length > 1 ? Math.max(...bedMins) - Math.min(...bedMins) : 0;
+      const lateScreens = last7.filter((x) => x.factor === "Écrans tard").length;
+      const lateCaff = last7.filter((x) => x.factor === "Caféine tardive").length;
+      if (lateScreens >= 2) advices.push("Écrans tardifs relevés plusieurs fois : la lumière vive en soirée retarde la sécrétion de mélatonine.");
+      if (lateCaff >= 2) advices.push("Caféine tardive fréquente : la demi-vie de la caféine (5–7 h) peut fragmenter le sommeil profond.");
+      coachText.textContent = advices.join(" ");
 
-      const latest = logs[0];
-      const latestHours = computeSleepDurationHours(latest.bed, latest.wake);
-      const tips = [];
+      barsEl.innerHTML = last7
+        .map((log) => {
+          const h = Math.max(8, Math.min(100, Math.round((Number(log.hours || 7) / 10) * 100)));
+          const shortDate = (log.date || "").slice(5);
+          return `
+            <div class="sleep-bar-col" title="${escapeHtml(log.date)} : ${log.hours}h (${log.factor || ""})">
+              <small style="font-size:0.68rem;color:var(--text-muted);">${log.hours}h</small>
+              <div class="sleep-bar-fill" style="height:${h}%;"></div>
+              <small style="font-size:0.68rem;color:var(--text-muted);">${escapeHtml(shortDate)}</small>
+            </div>`;
+        })
+        .join("");
+    }
 
-      if (avgHours < 7) {
-        tips.push(`Ta moyenne est de ${avgHours.toFixed(1)} h/nuit (sous le repère scientifique de 7–9 h) : une dette de sommeil ralentit la récupération musculaire et la vigilance.`);
-      } else if (avgHours <= 9) {
-        tips.push(`Ta moyenne est de ${avgHours.toFixed(1)} h/nuit, pile dans la zone optimale recommandée (7–9 h).`);
+    function initCoachChatIfEmpty() {
+      if (!state.coachChat.length) {
+        state.coachChat.push({
+          id: crypto.randomUUID(),
+          role: "coach",
+          text: "Salut ! Je suis ton coach sport local. Indique-moi ton équipement (ex. haltères, élastiques, poids du corps), ton poids (kg), ta taille (cm) et ton objectif — je te construis une séance adaptée."
+        });
+      }
+    }
+
+    function generateCoachReplyFromMessage(userText) {
+      const lower = userText.toLowerCase();
+      const weightMatch = userText.match(/(\d{2,3}(?:[.,]\d)?)\s*kg/i);
+      const heightMatch = userText.match(/(?:1[.,]\d{2}|1\d{2})\s*(?:m|cm)?/i);
+
+      if (weightMatch) state.coachProfile.weightKg = parseFloat(weightMatch[1].replace(",", "."));
+      if (heightMatch) {
+        let hVal = parseFloat(heightMatch[0].replace(",", "."));
+        if (hVal < 2.5) hVal = Math.round(hVal * 100);
+        state.coachProfile.heightCm = Math.round(hVal);
+      }
+      if (/haltère|dumbbell|banc|kettlebell|élastique|barre|poids du corps|traction|chaise/i.test(lower)) {
+        state.coachProfile.equipment = userText;
+      }
+      if (/perte|sèche|maigrir|muscle|force|cardio|mobilité|souplesse/i.test(lower)) {
+        state.coachProfile.goal = userText;
+      }
+
+      const missing = [];
+      if (!state.coachProfile.equipment) missing.push("ton équipement");
+      if (!state.coachProfile.weightKg) missing.push("ton poids");
+      if (!state.coachProfile.heightCm) missing.push("ta taille");
+
+      let imcInfo = "";
+      if (state.coachProfile.weightKg && state.coachProfile.heightCm) {
+        const m = state.coachProfile.heightCm / 100;
+        const imc = (state.coachProfile.weightKg / (m * m)).toFixed(1);
+        imcInfo = `Profil enregistré : ${state.coachProfile.weightKg} kg pour ${state.coachProfile.heightCm} cm (IMC repère ${imc}). `;
+      }
+
+      const hasDumbbells = /haltère|dumbbell|banc/i.test(state.coachProfile.equipment + " " + lower);
+      const hasBands = /élastique|bande/i.test(state.coachProfile.equipment + " " + lower);
+
+      let program = "";
+      if (hasDumbbells) {
+        program = "Séance proposée : 1) Développé haltères 4×8–12 (repos 90s) • 2) Rowing un bras haltère 4×10/côté • 3) Goblet squat ou fentes 3×12 • 4) Gainage planche 3×45s.";
+      } else if (hasBands) {
+        program = "Séance proposée : 1) Pompes ou développé élastique 4×10–15 • 2) Tirage horizontal élastique 4×12–15 • 3) Squat à l'élastique 3×15 • 4) Gainage latéral 3×30s/côté.";
       } else {
-        tips.push(`Ta moyenne est de ${avgHours.toFixed(1)} h/nuit : si tu te sens encore fatigué au réveil, surveille la fragmentation du sommeil.`);
+        program = "Séance proposée (poids du corps) : 1) Pompes (ou inclinées) 4×8–15 (repos 75s) • 2) Squats contrôlés 4×12–20 • 3) Rowing table/serviette ou superman dos 3×12 • 4) Gainage ventral 3×45s.";
       }
 
-      if (wakeSpread > 60) {
-        tips.push(`Ton heure de réveil varie de ${wakeSpread} min sur la semaine : en chronobiologie, stabiliser l'heure de lever (±30 min) ancre bien mieux l'horloge interne que de forcer le coucher.`);
-      } else if (logs.length >= 2) {
-        tips.push(`Très bonne régularité circadienne (écart de lever limité à ${wakeSpread} min).`);
+      if (missing.length) {
+        return `${imcInfo}${program} Il me manque encore ${missing.join(" et ")} pour affiner davantage.`;
       }
-
-      if (latest.factor === "Caféine tardive") {
-        tips.push("La demi-vie de la caféine est d'environ 5 à 6 h : couper le café/thé 8 h avant le coucher préserve le sommeil profond.");
-      } else if (latest.factor === "Écrans tard") {
-        tips.push("La lumière bleue et la stimulation cognitive retardent la sécrétion de mélatonine : essaie 20–30 min de calme sans écran avant de dormir.");
-      } else if (latestHours < 6.5) {
-        tips.push("Après une nuit courte (< 6 h 30), privilégie une séance de sport modérée ou technique plutôt qu'un effort maximal.");
-      }
-
-      return { avgHours, summary: tips.join(" ") };
+      return `${imcInfo}${program} Tu peux ajouter ces exercices directement dans le suivi ci-dessous pour lancer le chrono de repos.`;
     }
 
-    function generateCoachAdvice() {
-      const goal = document.getElementById("coach-goal-select").value;
-      const latestSleep = state.sleepLogs[0];
-      const sleepHours = latestSleep ? computeSleepDurationHours(latestSleep.bed, latestSleep.wake) : 7.5;
-      const todayWater = state.waterLogs.filter((w) => w.date === todayISO()).reduce((s, w) => s + Number(w.ml || 0), 0);
-
-      const templates = {
-        push: "Séance Push : Pompes inclinées ou Développé haltères (4×8–12), Développé épaules (3×10), Élévations latérales (3×12–15), Dips ou Extensions triceps (3×10–12).",
-        pull: "Séance Pull : Tractions ou Rowing buste penché (4×8–12), Tirage horizontal (3×10–12), Oiseau arrière d'épaule (3×15), Curl biceps (3×10–12).",
-        legs: "Séance Bas du corps : Squats ou Goblet squats (4×10), Fentes marchées (3×10/jambe), Soulevé de terre jambes tendues (3×10), Mollets debout (3×15).",
-        fullbody: "Séance Full Body : Squats (3×12), Pompes (3×10–15), Rowing haltère (3×10/bras), Gainage planche (3×45s).",
-        mobility: "Récupération & Mobilité (20 min) : Ouverture thoracique, étirements fléchisseurs de hanche, mobilité épaules et respiration lente."
-      };
-
-      const notes = [templates[goal] || templates.fullbody];
-      if (sleepHours < 6.5) {
-        notes.push(`⚠️ Dernière nuit courte (${sleepHours.toFixed(1)} h) : garde 2 répétitions en réserve sur chaque série et allonge les temps de repos à 2 min.`);
-      } else {
-        notes.push("💡 Progression : si tu valides toutes tes répétitions proprement, ajoute +1 rep par série ou +1 à 2 kg à la prochaine séance.");
-      }
-      if (todayWater < 800) {
-        notes.push("💧 Pense à boire 300–500 ml d'eau avant de démarrer.");
-      }
-      return notes.join(" ");
+    function renderSportCoachChat() {
+      initCoachChatIfEmpty();
+      const box = document.getElementById("sport-chat-log");
+      box.innerHTML = state.coachChat
+        .map((m) => `<div class="msg ${m.role === "user" ? "mine" : ""}"><strong>${m.role === "user" ? "Toi" : "Coach"} :</strong> ${escapeHtml(m.text)}</div>`)
+        .join("");
+      box.scrollTop = box.scrollHeight;
     }
 
     function renderVitalite() {
       const today = todayISO();
-      const waterGoal = Number(state.style.waterGoal || 2200);
+      const goal = Number(state.style.waterGoal || 2200);
       const todayLogs = state.waterLogs.filter((w) => w.date === today);
       const totalMl = todayLogs.reduce((s, w) => s + Number(w.ml || 0), 0);
-      const pct = Math.min(100, Math.round((totalMl / waterGoal) * 100));
+      const pct = Math.min(100, Math.round((totalMl / Math.max(1, goal)) * 100));
 
-      document.getElementById("water-progress-label").textContent = `${totalMl} / ${waterGoal} ml (${pct} %)`;
-      document.getElementById("water-progress-fill").style.width = `${pct}%`;
+      document.getElementById("water-progress-label").textContent = `${totalMl} / ${goal} ml (${pct} %)`;
+      document.getElementById("water-progress-fill").style.width = pct + "%";
       document.getElementById("top-water-val").textContent = String(totalMl);
+
+      const sci = computeHydrationScience(todayLogs, goal);
+      document.getElementById("water-science-score").textContent = sci.score;
+      document.getElementById("water-science-text").textContent = sci.summary;
 
       const waterList = document.getElementById("water-logs-list");
       waterList.innerHTML = todayLogs.length
         ? todayLogs
-            .map(
-              (w) => `
-              <div class="budget-row" style="padding:7px 10px;">
-                <span>🥤 <strong>${escapeHtml(w.drink)}</strong> — ${Number(w.ml)} ml <small style="color:var(--text-muted);">(${escapeHtml(w.time || "")})</small></span>
-                <button type="button" class="danger" data-del-water="${w.id}" style="padding:2px 7px;font-size:0.75rem;">×</button>
-              </div>`
-            )
+            .slice()
+            .reverse()
+            .map((w) => `<div class="budget-row"><span>💧 <strong>${escapeHtml(w.drink)}</strong> — ${Number(w.ml)} ml</span><button type="button" data-del-water="${w.id}" style="padding:3px 8px;font-size:0.75rem;min-height:28px;">×</button></div>`)
             .join("")
         : '<small style="color:var(--text-muted);">Aucune prise enregistrée aujourd\'hui.</small>';
 
@@ -3324,249 +3404,135 @@
         btn.addEventListener("click", () => {
           state.waterLogs = state.waterLogs.filter((x) => x.id !== btn.dataset.delWater);
           saveCache();
+          runAutoBackupIfNeeded(true);
           renderVitalite();
           renderRecapBanner();
         });
       });
 
-      /* Rituels */
-      const ritualsBox = document.getElementById("rituals-list");
-      ritualsBox.innerHTML = state.rituals
+      const ritList = document.getElementById("rituals-list");
+      ritList.innerHTML = state.rituals
         .map((r) => {
           const doneToday = r.doneDate === today;
           return `
-            <div class="budget-row" style="padding:8px 10px;">
-              <label class="row" style="gap:8px;cursor:pointer;">
-                <input type="checkbox" data-toggle-ritual="${r.id}" ${doneToday ? "checked" : ""} />
-                <span style="${doneToday ? "text-decoration:line-through;opacity:0.7;" : ""}">${escapeHtml(r.label)}</span>
-              </label>
-              <div class="row" style="gap:6px;">
-                <span class="pill" style="font-size:0.72rem;">🔥 ${r.streak || 0} j</span>
-                <button type="button" class="danger" data-del-ritual="${r.id}" style="padding:2px 6px;font-size:0.74rem;">×</button>
-              </div>
-            </div>`;
+            <label class="budget-row" style="cursor:pointer;">
+              <span class="row" style="gap:8px;">
+                <input type="checkbox" data-ritual-id="${r.id}" ${doneToday ? "checked" : ""} />
+                <span style="${doneToday ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(r.label)}</span>
+              </span>
+              <span class="pill">🔥 ${Number(r.streak || 0)}j</span>
+            </label>`;
         })
         .join("");
 
-      ritualsBox.querySelectorAll("[data-toggle-ritual]").forEach((cb) => {
+      ritList.querySelectorAll("[data-ritual-id]").forEach((cb) => {
         cb.addEventListener("change", () => {
-          const r = state.rituals.find((x) => x.id === cb.dataset.toggleRitual);
-          if (!r) return;
-          if (cb.checked && r.doneDate !== today) {
-            r.streak = (r.streak || 0) + 1;
-            r.doneDate = today;
-          } else if (!cb.checked && r.doneDate === today) {
-            r.streak = Math.max(0, (r.streak || 1) - 1);
-            r.doneDate = "";
+          const rit = state.rituals.find((x) => x.id === cb.dataset.ritualId);
+          if (!rit) return;
+          if (cb.checked) {
+            if (rit.doneDate !== today) {
+              rit.streak = rit.doneDate === addDaysISO(today, -1) ? Number(rit.streak || 0) + 1 : 1;
+              rit.doneDate = today;
+            }
+          } else {
+            rit.doneDate = "";
+            rit.streak = Math.max(0, Number(rit.streak || 1) - 1);
           }
           saveCache();
+          runAutoBackupIfNeeded(true);
           renderVitalite();
         });
       });
 
-      ritualsBox.querySelectorAll("[data-del-ritual]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.rituals = state.rituals.filter((x) => x.id !== btn.dataset.delRitual);
-          saveCache();
-          renderVitalite();
-        });
-      });
+      renderSleepSection();
+      renderSportCoachChat();
 
-      /* Sommeil & Coach */
-      if (!document.getElementById("sf-date").value) document.getElementById("sf-date").value = today;
-      const sleepAnalysis = analyzeSleepScientifically();
-      document.getElementById("sleep-coach-text").textContent = sleepAnalysis.summary;
-      document.getElementById("sleep-avg-label").textContent = sleepAnalysis.avgHours
-        ? `Moyenne 7j : ${sleepAnalysis.avgHours.toFixed(1)} h`
-        : "";
-
-      const last7 = state.sleepLogs.slice(0, 7).reverse();
-      const barsEl = document.getElementById("sleep-bars");
-      barsEl.innerHTML = last7.length
-        ? last7
-            .map((l) => {
-              const hrs = computeSleepDurationHours(l.bed, l.wake);
-              const hPct = Math.min(100, Math.max(15, Math.round((hrs / 10) * 100)));
-              const col = hrs >= 7 && hrs <= 9 ? "var(--ok)" : hrs < 6.5 ? "var(--danger)" : "var(--warn)";
-              return `
-                <div class="sleep-bar-col" title="${l.date} : ${hrs.toFixed(1)} h (${l.bed} → ${l.wake})">
-                  <small style="font-size:0.7rem;color:var(--text-muted);">${hrs.toFixed(1)}h</small>
-                  <div class="sleep-bar-fill" style="height:${hPct}%;background:${col};"></div>
-                  <small style="font-size:0.68rem;">${l.date.slice(5)}</small>
-                </div>`;
-            })
-            .join("")
-        : '<small style="color:var(--text-muted);grid-column:1/-1;text-align:center;">Aucune nuit enregistrée pour le graphique 7 jours.</small>';
-
-      /* Sport / Muscu */
       const wList = document.getElementById("workouts-list");
-      wList.innerHTML = state.workouts.length
-        ? state.workouts
+      const todayWorkouts = state.workouts.filter((w) => w.date === today);
+      wList.innerHTML = todayWorkouts.length
+        ? todayWorkouts
             .map((w) => {
-              const doneSets = Number(w.doneSets || 0);
-              const totalSets = Number(w.sets || 4);
-              const setButtons = Array.from({ length: totalSets }, (_, idx) => {
-                const checked = idx < doneSets;
-                return `<button type="button" data-w-set="${w.id}:${idx + 1}" style="padding:4px 9px;font-size:0.78rem;${checked ? "background:var(--ok);color:#04130d;font-weight:700;" : ""}">S${idx + 1}</button>`;
-              }).join("");
-
+              const vol = Number(w.sets || 0) * Number(w.reps || 0) * Number(w.weight || 0);
               return `
                 <div class="budget-row">
                   <div>
                     <strong>${escapeHtml(w.title)}</strong>
-                    <div class="meta">
-                      <span>${totalSets} × ${w.reps} reps @ ${w.weight} kg</span>
-                      <span>• Repos ${w.restSec || 90}s</span>
-                      <span>• ${escapeHtml(w.date)}</span>
-                    </div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);">${w.sets} séries × ${w.reps} reps @ ${w.weight} kg • Volume : ${vol.toFixed(0)} kg</div>
                   </div>
-                  <div class="row" style="gap:5px;">
-                    ${setButtons}
-                    <button type="button" data-w-agenda="${w.id}" title="Planifier dans l'Agenda" style="padding:4px 8px;font-size:0.76rem;">📅</button>
-                    <button type="button" class="danger" data-w-del="${w.id}" style="padding:4px 8px;font-size:0.76rem;">×</button>
+                  <div class="row">
+                    <button type="button" data-start-rest="${w.restSec || 90}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">⏱️ Repos ${w.restSec || 90}s</button>
+                    <button type="button" class="danger" data-del-workout="${w.id}" style="padding:4px 8px;font-size:0.78rem;min-height:32px;">×</button>
                   </div>
                 </div>`;
             })
             .join("")
-        : '<small style="color:var(--text-muted);">Ajoute un exercice ou utilise le Coach IA pour générer ta séance.</small>';
+        : '<small style="color:var(--text-muted);">Aucune série enregistrée aujourd\'hui.</small>';
 
-      wList.querySelectorAll("[data-w-set]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const [id, setNumStr] = btn.dataset.wSet.split(":");
-          const w = state.workouts.find((x) => x.id === id);
-          if (!w) return;
-          const setNum = Number(setNumStr);
-          w.doneSets = w.doneSets === setNum ? setNum - 1 : setNum;
-          saveCache();
-          renderVitalite();
-          if (w.doneSets === setNum && setNum < Number(w.sets || 4)) {
-            startRestTimer(w.restSec || 90);
-          }
-        });
+      wList.querySelectorAll("[data-start-rest]").forEach((btn) => {
+        btn.addEventListener("click", () => startRestTimer(Number(btn.dataset.startRest)));
       });
 
-      wList.querySelectorAll("[data-w-agenda]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const w = state.workouts.find((x) => x.id === btn.dataset.wAgenda);
-          if (!w) return;
-          let room = state.rooms.find((r) => r.space_id === state.activeSpaceId);
-          if (!room) return showToast("Crée d'abord une pièce dans ton espace");
-          const task = sanitizeTaskPayload({
-            id: crypto.randomUUID(),
-            space_id: state.activeSpaceId,
-            room_id: room.id,
-            title: `🏋️ Sport : ${w.title}`,
-            locus: "Séance entraînement",
-            priority: "normal",
-            repeat_mode: "none",
-            due_date: todayISO(),
-            due_time: "18:00",
-            note: "",
-            subtasks: [],
-            done: false,
-            created_by: state.user.id,
-            updated_at: new Date().toISOString()
-          });
-          state.tasks.unshift(task);
-          saveCache();
-          renderAll();
-          await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-          showToast("Séance planifiée dans l'Agenda");
-        });
-      });
-
-      wList.querySelectorAll("[data-w-del]").forEach((btn) => {
+      wList.querySelectorAll("[data-del-workout]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.workouts = state.workouts.filter((x) => x.id !== btn.dataset.wDel);
+          state.workouts = state.workouts.filter((x) => x.id !== btn.dataset.delWorkout);
           saveCache();
+          runAutoBackupIfNeeded(true);
           renderVitalite();
         });
       });
     }
 
-    /* BUDGET */
     function renderBudget() {
       const monthInput = document.getElementById("budget-month");
       if (!monthInput.value) monthInput.value = todayISO().slice(0, 7);
-      const selectedMonth = monthInput.value;
+      const monthStr = monthInput.value;
       const catFilter = document.getElementById("budget-cat-filter").value;
 
-      const spaceItems = state.budgetItems.filter((b) => b.space_id === state.activeSpaceId);
-      const monthItems = spaceItems.filter((b) => (b.date || "").startsWith(selectedMonth));
-
-      const totalIncome = monthItems.filter((b) => b.type === "income").reduce((s, b) => s + Number(b.amount || 0), 0);
-      const totalExpense = monthItems.filter((b) => b.type === "expense").reduce((s, b) => s + Number(b.amount || 0), 0);
-      const fixedCharges = monthItems.filter((b) => b.type === "expense" && b.recurring).reduce((s, b) => s + Number(b.amount || 0), 0);
-      const solde = totalIncome - totalExpense;
+      const monthItems = state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr));
+      const income = monthItems.filter((b) => b.type === "income").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const expense = monthItems.filter((b) => b.type === "expense").reduce((s, b) => s + Number(b.amount || 0), 0);
+      const fixedExp = monthItems.filter((b) => b.type === "expense" && b.recurring).reduce((s, b) => s + Number(b.amount || 0), 0);
+      const balance = income - expense;
 
       document.getElementById("budget-kpis").innerHTML = `
-        <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">Entrées (${escapeHtml(selectedMonth)})</small>
-          <div class="recap-big-num amt-in">+${totalIncome.toFixed(2)} €</div>
-        </div>
-        <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">Dépenses totales</small>
-          <div class="recap-big-num amt-out">-${totalExpense.toFixed(2)} €</div>
-        </div>
-        <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">Charges fixes / abonnements</small>
-          <div class="recap-big-num">${fixedCharges.toFixed(2)} €</div>
-        </div>
-        <div class="recap-stat-card">
-          <small style="color:var(--text-muted);">Solde / Marge</small>
-          <div class="recap-big-num" style="color:${solde >= 0 ? "var(--ok)" : "#f87171"};">${solde.toFixed(2)} €</div>
-        </div>
-      `;
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Entrées (${escapeHtml(monthStr)})</small><div class="recap-big-num" style="color:var(--ok);">+${income.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Dépenses (${escapeHtml(monthStr)})</small><div class="recap-big-num" style="color:#f87171;">-${expense.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Charges fixes récurrentes</small><div class="recap-big-num" style="color:var(--warn);">${fixedExp.toFixed(2)} €</div></div>
+        <div class="recap-stat-card"><small style="color:var(--text-muted);">Solde net</small><div class="recap-big-num">${balance >= 0 ? "+" : ""}${balance.toFixed(2)} €</div></div>`;
 
       const fixedList = document.getElementById("budget-fixed-list");
-      const fixedItems = monthItems.filter((b) => b.recurring);
-      fixedList.innerHTML = fixedItems.length
-        ? fixedItems
-            .map(
-              (b) => `
-              <div class="budget-row">
-                <div>
-                  <strong>${escapeHtml(b.label)}</strong>
-                  <div class="meta"><span>${escapeHtml(b.category)}</span>${b.room ? `<span>• ${escapeHtml(b.room)}</span>` : ""}</div>
-                </div>
-                <strong class="amt-out">-${Number(b.amount).toFixed(2)} €</strong>
-              </div>`
-            )
-            .join("")
-        : '<small style="color:var(--text-muted);">Aucune charge récurrente cochée sur ce mois.</small>';
+      const recurringItems = monthItems.filter((b) => b.recurring);
+      fixedList.innerHTML = recurringItems.length
+        ? recurringItems.map((b) => `<div class="budget-row"><div><strong>${escapeHtml(b.label)}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}</div></div><span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span></div>`).join("")
+        : '<small style="color:var(--text-muted);">Aucune charge fixe cochée sur ce mois.</small>';
 
-      const filteredTx = monthItems.filter((b) => catFilter === "all" || b.category === catFilter);
+      const filtered = monthItems.filter((b) => catFilter === "all" || b.category === catFilter);
       const txList = document.getElementById("budget-tx-list");
-      txList.innerHTML = filteredTx.length
-        ? filteredTx
+      txList.innerHTML = filtered.length
+        ? filtered
             .map(
               (b) => `
               <div class="budget-row">
                 <div>
                   <strong>${escapeHtml(b.label)}</strong>
-                  <div class="meta">
-                    <span>${escapeHtml(b.date)}</span>
-                    <span>• ${escapeHtml(b.category)}</span>
-                    ${b.room ? `<span>• 🏛️ ${escapeHtml(b.room)}</span>` : ""}
-                  </div>
+                  <div style="font-size:0.78rem;color:var(--text-muted);">${escapeHtml(b.category)} • ${escapeHtml(b.date)}${b.room ? ` • 🏛️ ${escapeHtml(b.room)}` : ""}${b.recurring ? ` • 🔁 Fixe` : ""}</div>
                 </div>
-                <div class="row" style="gap:6px;">
+                <div class="row">
                   <span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span>
-                  <button type="button" class="danger" data-del-budget="${b.id}" style="padding:3px 7px;font-size:0.76rem;">×</button>
+                  <button type="button" class="danger" data-del-budget="${b.id}" style="padding:3px 8px;font-size:0.75rem;min-height:28px;">×</button>
                 </div>
               </div>`
             )
             .join("")
-        : '<small style="color:var(--text-muted);">Aucun mouvement enregistré pour ce filtre.</small>';
+        : '<small style="color:var(--text-muted);">Aucun mouvement sur ce filtre.</small>';
 
       txList.querySelectorAll("[data-del-budget]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.budgetItems = state.budgetItems.filter((x) => x.id !== btn.dataset.delBudget);
           saveCache();
+          runAutoBackupIfNeeded(true);
           renderBudget();
           renderRecapBanner();
-          runAutoBackupIfNeeded(true);
-          showToast("Ligne supprimée");
         });
       });
     }
@@ -3580,13 +3546,9 @@
       }
       box.innerHTML = msgs
         .map((m) => {
-          const authorId = m.author_id || m.sender_id;
-          const mine = state.user && authorId === state.user.id;
-          return `
-            <div class="msg ${mine ? "mine" : ""}">
-              <div>${escapeHtml(m.content)}</div>
-              <small>${escapeHtml(m.author_name || (mine ? (state.member && state.member.display_name) || "Moi" : "Membre"))} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
-            </div>`;
+          const mine = state.user && m.author_id === state.user.id;
+          const time = m.created_at ? new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
+          return `<div class="msg ${mine ? "mine" : ""}"><div>${escapeHtml(m.body)}</div><small>${mine ? "Moi" : "Partenaire"} • ${escapeHtml(time)}</small></div>`;
         })
         .join("");
       box.scrollTop = box.scrollHeight;
@@ -3599,34 +3561,28 @@
         return;
       }
       box.innerHTML = state.activityLog
-        .map(
-          (a) => `
-          <div class="budget-row">
-            <div>
-              <strong>${escapeHtml(a.actor)}</strong> : ${escapeHtml(a.text)}
-              <div class="meta"><span>${new Date(a.ts).toLocaleString("fr-FR")}</span></div>
-            </div>
-          </div>`
-        )
+        .map((item) => {
+          const t = new Date(item.ts).toLocaleString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+          return `<div class="msg"><div><strong>${escapeHtml(item.actor)}</strong> — ${escapeHtml(item.text)}</div><small>${escapeHtml(t)}</small></div>`;
+        })
         .join("");
     }
 
     function renderAll() {
       applyComfortModes();
-      renderFocusBar();
-      renderSpaces();
       renderRecapBanner();
+      renderSpaces();
       renderPalaceTree();
       renderRooms();
       renderTasks();
       renderAgenda();
-      renderMindmaps();
-      renderVitalite();
-      renderBudget();
       renderChat();
       renderActivityLog();
+      renderVitalite();
+      renderBudget();
       renderBackupInfo();
-      updateNetworkUI();
+      renderFocusBar();
+      if (!document.getElementById("tab-mindmap").classList.contains("hidden")) renderMindmaps();
     }
 
     function runGlobalSearch(query) {
@@ -3637,138 +3593,115 @@
         box.innerHTML = "";
         return;
       }
-
-      const hits = [];
+      const results = [];
+      state.tasks.forEach((t) => {
+        if (String(t.title || "").toLowerCase().includes(q) || String(t.locus || "").toLowerCase().includes(q) || String(t.note || "").toLowerCase().includes(q)) {
+          results.push({ type: "📌 Tâche", title: t.title, sub: `${getSpaceLabel(t.space_id)}${t.due_date ? " • " + t.due_date : ""}`, onSelect: () => openQuickEditModal(t.id) });
+        }
+      });
       state.rooms.forEach((r) => {
         if (String(r.name || "").toLowerCase().includes(q)) {
-          hits.push({ type: "room", id: r.id, spaceId: r.space_id, title: `${r.icon || "🏛️"} Pièce : ${r.name}`, sub: getSpaceLabel(r.space_id) });
-        }
-      });
-      state.tasks.forEach((t) => {
-        const hay = `${t.title} ${t.locus || ""} ${t.note || ""}`.toLowerCase();
-        if (hay.includes(q)) {
-          hits.push({ type: "task", id: t.id, spaceId: t.space_id, roomId: t.room_id, title: `${t.done ? "✅" : "📌"} ${t.title}`, sub: `${getSpaceLabel(t.space_id)}${t.locus ? " • 📍 " + t.locus : ""}` });
-        }
-      });
-      state.budgetItems.forEach((b) => {
-        if (`${b.label} ${b.category}`.toLowerCase().includes(q)) {
-          hits.push({ type: "budget", spaceId: b.space_id, title: `💶 ${b.label} (${Number(b.amount).toFixed(2)} €)`, sub: `${b.category} • ${b.date}` });
+          results.push({
+            type: "🏛️ Pièce",
+            title: `${r.icon || "🏛️"} ${r.name}`,
+            sub: getSpaceLabel(r.space_id),
+            onSelect: () => {
+              state.activeSpaceId = r.space_id;
+              state.activeRoomId = r.id;
+              localStorage.setItem(STORAGE_KEYS.space, r.space_id);
+              localStorage.setItem(STORAGE_KEYS.room, r.id);
+              switchTab("palais");
+              renderAll();
+            }
+          });
         }
       });
       state.mindmaps.forEach((m) => {
-        (Array.isArray(m.nodes) ? m.nodes : []).forEach((n) => {
+        (m.nodes || []).forEach((n) => {
           if (String(n.label || "").toLowerCase().includes(q)) {
-            hits.push({ type: "node3d", mapId: m.id, nodeId: n.id, spaceId: m.space_id, label: n.label, title: `🧠 Nœud 3D : ${n.label}`, sub: `${m.title} (${getSpaceLabel(m.space_id)})` });
+            results.push({
+              type: "🧠 Carte 3D",
+              title: `${n.icon || "💡"} ${n.label}`,
+              sub: m.title,
+              onSelect: () => {
+                state.activeSpaceId = m.space_id;
+                state.activeMindmapId = m.id;
+                state.selectedNodeId = n.id;
+                localStorage.setItem(STORAGE_KEYS.space, m.space_id);
+                switchTab("mindmap");
+                renderAll();
+              }
+            });
           }
         });
       });
+      state.budgetItems.forEach((b) => {
+        if (String(b.label || "").toLowerCase().includes(q) || String(b.category || "").toLowerCase().includes(q)) {
+          results.push({ type: "💶 Budget", title: `${b.label} (${Number(b.amount).toFixed(2)} €)`, sub: `${b.category} • ${b.date}`, onSelect: () => switchTab("budget") });
+        }
+      });
 
-      if (!hits.length) {
-        box.innerHTML = '<small style="color:var(--text-muted);padding:6px;">Aucun résultat dans le Palais.</small>';
+      if (!results.length) {
+        box.innerHTML = '<div style="padding:8px;color:var(--text-muted);font-size:0.84rem;">Aucun résultat trouvé.</div>';
         box.classList.remove("hidden");
         return;
       }
 
-      box.innerHTML = hits
-        .slice(0, 12)
-        .map(
-          (h, i) => `
-          <button type="button" class="gs-item" data-gs-idx="${i}">
-            <strong>${escapeHtml(h.title)}</strong>
-            <small style="color:var(--text-muted);">${escapeHtml(h.sub)}</small>
-          </button>`
-        )
-        .join("");
+      box.innerHTML = results.slice(0, 12).map((r, idx) => `<button type="button" class="gs-item" data-gs-idx="${idx}"><strong>${escapeHtml(r.type)} : ${escapeHtml(r.title)}</strong><small style="color:var(--text-muted);">${escapeHtml(r.sub)}</small></button>`).join("");
       box.classList.remove("hidden");
-
       box.querySelectorAll("[data-gs-idx]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const h = hits[Number(btn.dataset.gsIdx)];
-          if (!h) return;
-          state.activeSpaceId = h.spaceId;
-          localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
+          results[Number(btn.dataset.gsIdx)].onSelect();
           box.classList.add("hidden");
-
-          if (h.type === "room") {
-            state.activeRoomId = h.id;
-            localStorage.setItem(STORAGE_KEYS.room, h.id);
-            switchTab("palais");
-            renderAll();
-          } else if (h.type === "task") {
-            if (h.roomId) {
-              state.activeRoomId = h.roomId;
-              localStorage.setItem(STORAGE_KEYS.room, h.roomId);
-            }
-            switchTab("palais");
-            renderAll();
-            openQuickEditModal(h.id);
-          } else if (h.type === "budget") {
-            switchTab("budget");
-            renderAll();
-          } else if (h.type === "node3d") {
-            state.activeMindmapId = h.mapId;
-            mmCam.searchQuery = h.label;
-            document.getElementById("mm-search-input").value = h.label;
-            switchTab("mindmap");
-            renderAll();
-            const map = state.mindmaps.find((x) => x.id === h.mapId);
-            const node = map && map.nodes.find((x) => x.id === h.nodeId);
-            if (node) {
-              focusNode3D(node);
-              renderMindmaps();
-            }
-          }
+          document.getElementById("global-search-input").value = "";
         });
       });
     }
 
-    async function bootSession(session) {
-      const authScreen = document.getElementById("auth-screen");
-      const appScreen = document.getElementById("app-screen");
-      const errBox = document.getElementById("auth-error");
-
-      if (!session || !session.user) {
-        state.user = null;
-        authScreen.classList.remove("hidden");
-        appScreen.classList.add("hidden");
+    function exportAgendaToIcs() {
+      const dated = getProjectedAgendaItems().filter((t) => !t.isGoogle);
+      if (!dated.length) {
+        showToast("Aucune tâche datée à exporter");
         return;
       }
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palais Mental//FR", "CALSCALE:GREGORIAN"];
+      dated.forEach((t) => {
+        const d = t.due_date.replace(/-/g, "");
+        lines.push("BEGIN:VEVENT");
+        lines.push(`UID:${t.id}@palaismental`);
+        lines.push(`DTSTAMP:${d}T090000Z`);
+        lines.push(t.due_time ? `DTSTART:${d}T${t.due_time.replace(":", "")}00` : `DTSTART;VALUE=DATE:${d}`);
+        lines.push(`SUMMARY:${String(t.title || "").replace(/,/g, "\\,")}`);
+        lines.push("END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
 
-      try {
-        state.user = session.user;
-        await ensureMemberAndSpaces();
-        authScreen.classList.add("hidden");
-        appScreen.classList.remove("hidden");
-        errBox.textContent = "";
-        await flushQueue();
-        await fetchAllData();
-        fetchGoogleCalendarEvents();
-        setupRealtime();
-        runAutoBackupIfNeeded(false);
-      } catch (err) {
-        errBox.textContent = err.message || "Accès refusé.";
-        await sb.auth.signOut();
-      }
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `palais-mental-agenda-${todayISO()}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Fichier .ics exporté");
     }
 
-    /* ÉVÉNEMENTS */
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const errEl = document.getElementById("auth-error");
+      errEl.textContent = "";
       const btn = document.getElementById("btn-login");
-      const errBox = document.getElementById("auth-error");
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-
-      errBox.textContent = "";
       btn.disabled = true;
       btn.textContent = "Connexion...";
-
       try {
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) errBox.textContent = "Erreur : " + error.message;
-        else if (data && data.session) await bootSession(data.session);
+        if (error) throw error;
+        state.user = data.user;
+        await enterApp();
       } catch (err) {
-        errBox.textContent = "Erreur réseau : " + (err.message || err);
+        errEl.textContent = err.message || "Connexion refusée.";
       } finally {
         btn.disabled = false;
         btn.textContent = "Se connecter";
@@ -3777,37 +3710,39 @@
 
     document.getElementById("btn-logout").addEventListener("click", async () => {
       await sb.auth.signOut();
-      bootSession(null);
+      state.user = null;
+      state.member = null;
+      if (state.realtimeChannel) sb.removeChannel(state.realtimeChannel);
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
     });
 
-    document.getElementById("btn-sync-now").addEventListener("click", async () => {
-      await flushQueue();
-      await fetchAllData();
-      await fetchGoogleCalendarEvents();
-      showToast("Synchronisation terminée");
+    document.getElementById("btn-toggle-ui").addEventListener("click", () => {
+      state.style.uiMode = state.style.uiMode === "mobile" ? "desktop" : "mobile";
+      localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
+      applyStyle();
+      showToast(state.style.uiMode === "mobile" ? "Interface Mobile activée" : "Interface Complète activée");
     });
 
-    /* Hydratation & Respiration rapide */
-    function addWaterEntry(drink, ml) {
-      state.waterLogs.unshift({
-        id: crypto.randomUUID(),
-        date: todayISO(),
-        time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }),
-        drink,
-        ml: Number(ml)
-      });
+    document.getElementById("btn-quick-water").addEventListener("click", () => {
+      state.waterLogs.push({ id: crypto.randomUUID(), date: todayISO(), drink: "Eau", ml: 250 });
       saveCache();
+      runAutoBackupIfNeeded(true);
       renderVitalite();
       renderRecapBanner();
-      runAutoBackupIfNeeded(true);
-      showToast(`💧 +${ml} ml (${drink})`);
-    }
+      showToast("+250 ml d'eau enregistrés");
+    });
 
-    document.getElementById("btn-quick-water").addEventListener("click", () => addWaterEntry("Eau", 250));
     document.querySelectorAll("[data-quick-drink]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const [drink, ml] = btn.dataset.quickDrink.split(":");
-        addWaterEntry(drink, Number(ml));
+        const [drink, mlStr] = btn.dataset.quickDrink.split(":");
+        const ml = Number(mlStr || 250);
+        state.waterLogs.push({ id: crypto.randomUUID(), date: todayISO(), drink, ml });
+        saveCache();
+        runAutoBackupIfNeeded(true);
+        renderVitalite();
+        renderRecapBanner();
+        showToast(`+${ml} ml (${drink})`);
       });
     });
 
@@ -3815,65 +3750,14 @@
       e.preventDefault();
       const drink = document.getElementById("wf-drink").value;
       const ml = Number(document.getElementById("wf-ml").value || 250);
-      if (ml > 0) addWaterEntry(drink, ml);
+      state.waterLogs.push({ id: crypto.randomUUID(), date: todayISO(), drink, ml });
+      saveCache();
+      runAutoBackupIfNeeded(true);
+      renderVitalite();
+      renderRecapBanner();
+      showToast(`+${ml} ml (${drink})`);
     });
 
-    /* Modale respiration guidée */
-    function stopBreathingSession() {
-      clearInterval(state.breatheTimer.intervalId);
-      clearTimeout(state.breatheTimer.stepTimeout);
-      const circle = document.getElementById("breath-circle");
-      circle.className = "breath-circle";
-      circle.textContent = "Prêt";
-      document.getElementById("breath-step-text").textContent = "Clique sur Démarrer";
-    }
-
-    function openBreatheModal() {
-      document.getElementById("breathe-modal").classList.remove("hidden");
-    }
-
-    document.getElementById("btn-breathe-open").addEventListener("click", openBreatheModal);
-    document.getElementById("btn-breathe-card").addEventListener("click", openBreatheModal);
-    document.getElementById("btn-close-breathe").addEventListener("click", () => {
-      stopBreathingSession();
-      document.getElementById("breathe-modal").classList.add("hidden");
-    });
-    document.getElementById("btn-stop-breathe").addEventListener("click", stopBreathingSession);
-
-    document.getElementById("btn-start-breathe").addEventListener("click", () => {
-      stopBreathingSession();
-      const circle = document.getElementById("breath-circle");
-      const stepText = document.getElementById("breath-step-text");
-      let cycle = 0;
-
-      const runCycle = () => {
-        if (cycle >= 6) {
-          stopBreathingSession();
-          stepText.textContent = "✨ Pause terminée — bien joué";
-          return;
-        }
-        cycle += 1;
-        circle.className = "breath-circle inhale";
-        circle.textContent = "Inspire";
-        stepText.textContent = `Cycle ${cycle}/6 — Inspire doucement (4 s)...`;
-
-        state.breatheTimer.stepTimeout = setTimeout(() => {
-          circle.className = "breath-circle hold";
-          circle.textContent = "Garde";
-          stepText.textContent = `Cycle ${cycle}/6 — Maintiens (2 s)...`;
-
-          state.breatheTimer.stepTimeout = setTimeout(() => {
-            circle.className = "breath-circle exhale";
-            circle.textContent = "Expire";
-            stepText.textContent = `Cycle ${cycle}/6 — Expire longuement (4 s)...`;
-            state.breatheTimer.stepTimeout = setTimeout(runCycle, 4000);
-          }, 2000);
-        }, 4000);
-      };
-      runCycle();
-    });
-
-    /* Rituels, Sommeil & Sport */
     document.getElementById("ritual-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("ritual-input");
@@ -3882,62 +3766,126 @@
       state.rituals.push({ id: crypto.randomUUID(), label, doneDate: "", streak: 0 });
       input.value = "";
       saveCache();
+      runAutoBackupIfNeeded(true);
       renderVitalite();
     });
 
     document.getElementById("sleep-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const date = document.getElementById("sf-date").value || todayISO();
-      const bed = document.getElementById("sf-bed").value || "23:30";
-      const wake = document.getElementById("sf-wake").value || "08:00";
+      const bed = document.getElementById("sf-bed").value;
+      const wake = document.getElementById("sf-wake").value;
       const quality = Number(document.getElementById("sf-quality").value || 4);
       const factor = document.getElementById("sf-factor").value;
+      const hours = computeSleepDurationHours(bed, wake);
 
       state.sleepLogs = state.sleepLogs.filter((x) => x.date !== date);
-      state.sleepLogs.unshift({ id: crypto.randomUUID(), date, bed, wake, quality, factor });
-      state.sleepLogs.sort((a, b) => b.date.localeCompare(a.date));
+      state.sleepLogs.push({ id: crypto.randomUUID(), date, bed, wake, hours, quality, factor });
       saveCache();
-      renderVitalite();
       runAutoBackupIfNeeded(true);
-      showToast("Nuit enregistrée — analyse mise à jour");
+      renderSleepSection();
+      showToast(`Nuit enregistrée (${hours} h)`);
     });
 
-    document.getElementById("btn-coach-suggest").addEventListener("click", () => {
-      document.getElementById("sport-coach-text").textContent = generateCoachAdvice();
+    document.getElementById("sport-chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("sport-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      state.coachChat.push({ id: crypto.randomUUID(), role: "user", text });
+      const reply = generateCoachReplyFromMessage(text);
+      state.coachChat.push({ id: crypto.randomUUID(), role: "coach", text: reply });
+      input.value = "";
+      saveCache();
+      runAutoBackupIfNeeded(true);
+      renderSportCoachChat();
+    });
+
+    document.getElementById("btn-coach-reset").addEventListener("click", () => {
+      state.coachProfile = { equipment: "", weightKg: null, heightCm: null, goal: "" };
+      state.coachChat = [];
+      initCoachChatIfEmpty();
+      saveCache();
+      renderSportCoachChat();
+      showToast("Coach sport réinitialisé");
     });
 
     document.getElementById("workout-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const title = document.getElementById("wf-title").value.trim();
       if (!title) return;
-      state.workouts.unshift({
-        id: crypto.randomUUID(),
-        title,
-        sets: Number(document.getElementById("wf-sets").value || 4),
-        reps: Number(document.getElementById("wf-reps").value || 10),
-        weight: Number(document.getElementById("wf-weight").value || 0),
-        restSec: Number(document.getElementById("wf-rest").value || 90),
-        doneSets: 0,
-        date: todayISO()
-      });
+      const sets = Number(document.getElementById("wf-sets").value || 3);
+      const reps = Number(document.getElementById("wf-reps").value || 10);
+      const weight = Number(document.getElementById("wf-weight").value || 0);
+      const restSec = Number(document.getElementById("wf-rest").value || 90);
+
+      state.workouts.push({ id: crypto.randomUUID(), date: todayISO(), title, sets, reps, weight, restSec });
       document.getElementById("wf-title").value = "";
       saveCache();
-      renderVitalite();
       runAutoBackupIfNeeded(true);
-      showToast("Exercice ajouté à la séance");
+      renderVitalite();
+      startRestTimer(restSec);
+      showToast("Exercice ajouté + chrono repos lancé");
     });
 
-    /* Contrôles Minuteur Focus */
-    document.getElementById("focus-duration-select").addEventListener("change", (e) => {
-      if (!state.focus.running) {
-        state.focus.durationMin = Number(e.target.value || 25);
-        state.focus.remainingSec = state.focus.durationMin * 60;
-        renderFocusBar();
-      }
+    function openBreatheModal() { document.getElementById("breathe-modal").classList.remove("hidden"); }
+
+    function stopBreatheSequence() {
+      if (state.breatheTimer.intervalId) clearInterval(state.breatheTimer.intervalId);
+      if (state.breatheTimer.stepTimeout) clearTimeout(state.breatheTimer.stepTimeout);
+      const circle = document.getElementById("breath-circle");
+      circle.className = "breath-circle";
+      circle.textContent = "Prêt";
+      document.getElementById("breath-step-text").textContent = "Clique sur Démarrer";
+    }
+
+    document.getElementById("btn-breathe-open").addEventListener("click", openBreatheModal);
+    document.getElementById("btn-breathe-card").addEventListener("click", openBreatheModal);
+    document.getElementById("btn-close-breathe").addEventListener("click", () => {
+      stopBreatheSequence();
+      document.getElementById("breathe-modal").classList.add("hidden");
     });
-    document.getElementById("btn-focus-start").addEventListener("click", () => startFocusTimer());
-    document.getElementById("btn-focus-pause").addEventListener("click", pauseFocusTimer);
-    document.getElementById("btn-focus-reset").addEventListener("click", resetFocusTimer);
+    document.getElementById("btn-stop-breathe").addEventListener("click", stopBreatheSequence);
+
+    document.getElementById("btn-start-breathe").addEventListener("click", () => {
+      stopBreatheSequence();
+      const circle = document.getElementById("breath-circle");
+      const label = document.getElementById("breath-step-text");
+      let cycles = 0;
+
+      const runCycle = () => {
+        if (cycles >= 5) {
+          stopBreatheSequence();
+          label.textContent = "Bien joué — pause terminée";
+          showToast("Pause respiration terminée");
+          return;
+        }
+        cycles += 1;
+        circle.className = "breath-circle inhale";
+        circle.textContent = "Inspire";
+        label.textContent = `Cycle ${cycles}/5 — Inspire doucement (4s)`;
+
+        state.breatheTimer.stepTimeout = setTimeout(() => {
+          circle.className = "breath-circle exhale";
+          circle.textContent = "Expire";
+          label.textContent = `Cycle ${cycles}/5 — Expire lentement (4s)`;
+        }, 4000);
+      };
+
+      runCycle();
+      state.breatheTimer.intervalId = setInterval(runCycle, 8000);
+    });
+
+    document.getElementById("btn-close-recap").addEventListener("click", () => {
+      state.recapCollapsed = !state.recapCollapsed;
+      renderRecapBanner();
+    });
+
+    document.getElementById("btn-replay-recap").addEventListener("click", () => {
+      state.recapCollapsed = false;
+      state.zenMode = false;
+      renderAll();
+    });
 
     document.getElementById("btn-zen-mode").addEventListener("click", () => {
       state.zenMode = !state.zenMode;
@@ -3953,102 +3901,64 @@
 
     document.getElementById("global-search-input").addEventListener("input", (e) => runGlobalSearch(e.target.value));
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".global-search-wrap")) {
-        document.getElementById("global-search-results").classList.add("hidden");
+      if (!e.target.closest(".global-search-wrap")) document.getElementById("global-search-results").classList.add("hidden");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeQuickEditModal();
+      const tag = (e.target && e.target.tagName) || "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key.toLowerCase() === "n") {
+        e.preventDefault();
+        switchTab("palais");
+        document.getElementById("task-title").focus();
       }
     });
 
-    document.getElementById("btn-close-recap").addEventListener("click", () => {
-      state.recapCollapsed = true;
-      renderRecapBanner();
-    });
-
-    document.getElementById("btn-replay-recap").addEventListener("click", () => {
-      state.recapCollapsed = false;
-      state.zenMode = false;
-      const banner = document.getElementById("recap-banner");
-      banner.style.animation = "none";
-      banner.offsetHeight;
-      banner.style.animation = "";
-      renderAll();
-    });
-
-    document.getElementById("btn-toggle-tree").addEventListener("click", (e) => {
-      const wrap = document.getElementById("palace-tree-wrap");
-      const hidden = wrap.classList.toggle("hidden");
-      e.target.textContent = hidden ? "Afficher l'arbre" : "Masquer l'arbre";
-    });
-
-    document.getElementById("tree-show-done").addEventListener("change", renderPalaceTree);
-
-    document.getElementById("btn-clear-done-tasks").addEventListener("click", async () => {
-      const doneTasks = state.tasks.filter(
-        (t) => t.done && t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId)
-      );
-      if (!doneTasks.length) return showToast("Aucune tâche terminée à effacer");
-      if (!confirm(`Effacer ${doneTasks.length} tâche(s) terminée(s) ?`)) return;
-
-      const ids = new Set(doneTasks.map((t) => t.id));
-      state.tasks = state.tasks.filter((t) => !ids.has(t.id));
-      saveCache();
-      renderAll();
-      for (const id of ids) {
-        await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
+    document.getElementById("focus-duration-select").addEventListener("change", (e) => {
+      if (!state.focus.running) {
+        state.focus.durationMin = Number(e.target.value || 25);
+        state.focus.remainingSec = state.focus.durationMin * 60;
       }
-      showToast("Tâches terminées effacées");
+      renderFocusBar();
     });
 
-    document.getElementById("btn-save-profile").addEventListener("click", async () => {
-      const newName = document.getElementById("profile-display-name").value.trim();
-      if (!newName || !state.user) return;
-      const { error } = await sb.from("palace_members").update({ display_name: newName }).eq("user_id", state.user.id);
-      if (error) return showToast("Erreur pseudo : " + error.message);
-      state.member.display_name = newName;
-      document.getElementById("member-badge").textContent = newName;
-      renderRecapBanner();
-      showToast("Pseudo enregistré");
-    });
-
-    document.getElementById("gcal-ics-url").value = localStorage.getItem(STORAGE_KEYS.gcalUrl) || "";
-    document.getElementById("btn-save-gcal").addEventListener("click", async () => {
-      const val = document.getElementById("gcal-ics-url").value.trim();
-      localStorage.setItem(STORAGE_KEYS.gcalUrl, val);
-      await fetchGoogleCalendarEvents();
-      showToast("Lien Google Calendar enregistré");
-    });
-
-    document.getElementById("btn-refresh-gcal").addEventListener("click", fetchGoogleCalendarEvents);
+    document.getElementById("btn-focus-start").addEventListener("click", () => startFocusTimer(null, document.getElementById("focus-duration-select").value));
+    document.getElementById("btn-focus-pause").addEventListener("click", pauseFocusTimer);
+    document.getElementById("btn-focus-reset").addEventListener("click", resetFocusTimer);
 
     document.querySelectorAll(".space-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeSpaceId = btn.dataset.space;
         localStorage.setItem(STORAGE_KEYS.space, state.activeSpaceId);
+        state.selectedNodeId = null;
+        state.linkSourceNodeId = null;
         renderAll();
       });
     });
 
-    document.querySelectorAll(".nav-tab").forEach((tab) => {
-      tab.addEventListener("click", () => switchTab(tab.dataset.tab));
+    document.querySelectorAll(".nav-tab").forEach((tab) => tab.addEventListener("click", () => switchTab(tab.dataset.tab)));
+
+    document.getElementById("tree-show-done").addEventListener("change", renderPalaceTree);
+    document.getElementById("btn-toggle-tree").addEventListener("click", () => {
+      const wrap = document.getElementById("palace-tree-wrap");
+      const hidden = wrap.classList.toggle("hidden");
+      document.getElementById("btn-toggle-tree").textContent = hidden ? "Afficher l'arbre" : "Masquer l'arbre";
     });
 
     document.getElementById("room-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const icon = document.getElementById("room-icon").value.trim() || "🏛️";
-      const name = document.getElementById("room-name").value.trim();
+      const nameInput = document.getElementById("room-name");
+      const iconInput = document.getElementById("room-icon");
+      const name = nameInput.value.trim();
       if (!name) return;
-      const room = {
-        id: crypto.randomUUID(),
-        space_id: state.activeSpaceId,
-        name,
-        icon,
-        created_by: state.user.id,
-        created_at: new Date().toISOString()
-      };
+
+      const room = { id: crypto.randomUUID(), space_id: state.activeSpaceId, name, icon: iconInput.value.trim() || "🏛️", created_by: state.user.id, created_at: new Date().toISOString() };
       state.rooms.push(room);
       state.activeRoomId = room.id;
       localStorage.setItem(STORAGE_KEYS.room, room.id);
-      document.getElementById("room-name").value = "";
-      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle pièce créée : ${icon} ${name}`, "space-shared");
+      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle pièce ajoutée : ${room.icon} ${room.name}`, "space-shared");
+      nameInput.value = "";
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_rooms", payload: room });
@@ -4057,16 +3967,15 @@
 
     document.getElementById("task-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!state.activeRoomId) return showToast("Crée d'abord une pièce dans cet espace");
-      const title = document.getElementById("task-title").value.trim();
+      if (!state.activeRoomId) {
+        showToast("Ajoute ou sélectionne d'abord une pièce");
+        return;
+      }
+      const titleEl = document.getElementById("task-title");
+      const title = titleEl.value.trim();
       if (!title) return;
-      const rawSubs = document.getElementById("task-subtasks").value.trim();
-      const subtasks = rawSubs
-        ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: false }))
-        : [];
-      const repeatVal = document.getElementById("task-repeat").value;
-      const durationMin = Number(document.getElementById("task-duration").value || 60);
 
+      const subs = document.getElementById("task-subtasks").value.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: false }));
       const task = sanitizeTaskPayload({
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
@@ -4074,32 +3983,48 @@
         title,
         locus: document.getElementById("task-locus").value.trim(),
         priority: document.getElementById("task-priority").value,
-        repeat_mode: repeatVal,
+        repeat_mode: document.getElementById("task-repeat").value,
         due_date: document.getElementById("task-date").value || null,
         due_time: document.getElementById("task-time").value || null,
-        note: "",
-        subtasks,
+        note: document.getElementById("task-note").value.trim(),
+        subtasks: subs,
         done: false,
         created_by: state.user.id,
         updated_at: new Date().toISOString()
       });
-      writeTaskMeta(task, {
-        assignee: "",
-        durationMin,
-        isPrivateEvent: false,
-        cleanNote: document.getElementById("task-note").value.trim()
-      });
+
+      const dur = Number(document.getElementById("task-duration").value || 60);
+      writeTaskMeta(task, { assignee: "", durationMin: dur, isPrivateEvent: false, cleanNote: task.note });
 
       state.tasks.unshift(task);
-      document.getElementById("task-form").reset();
-      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle tâche ajoutée : « ${title} »`, "space-shared");
+      if (state.activeSpaceId === "space-shared") logActivity(`Nouvelle tâche : « ${task.title} »`, "space-shared");
+      titleEl.value = "";
+      document.getElementById("task-locus").value = "";
+      document.getElementById("task-subtasks").value = "";
+      document.getElementById("task-note").value = "";
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      showToast("Tâche enregistrée");
+      showToast("Tâche ancrée");
     });
 
-    /* Modale d'édition rapide */
+    document.getElementById("task-view-mode").addEventListener("change", renderTasks);
+    document.getElementById("filter-status").addEventListener("change", renderTasks);
+
+    document.getElementById("btn-clear-done-tasks").addEventListener("click", async () => {
+      const doneItems = state.tasks.filter((t) => t.done && t.space_id === state.activeSpaceId && (!state.activeRoomId || t.room_id === state.activeRoomId));
+      if (!doneItems.length) {
+        showToast("Aucune tâche terminée à effacer");
+        return;
+      }
+      const ids = new Set(doneItems.map((x) => x.id));
+      state.tasks = state.tasks.filter((x) => !ids.has(x.id));
+      saveCache();
+      renderAll();
+      for (const item of doneItems) await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id: item.id } });
+      showToast(`${doneItems.length} tâche(s) terminée(s) effacée(s)`);
+    });
+
     document.getElementById("btn-close-modal").addEventListener("click", closeQuickEditModal);
     document.getElementById("btn-qm-cancel").addEventListener("click", closeQuickEditModal);
     document.getElementById("quick-edit-modal").addEventListener("click", (e) => {
@@ -4110,238 +4035,167 @@
       const task = state.tasks.find((x) => x.id === state.modalTaskId);
       if (!task) return;
       const newTitle = document.getElementById("qm-title").value.trim();
-      if (!newTitle) return showToast("Le titre est obligatoire");
+      if (!newTitle) return;
 
       const prevMeta = parseTaskMeta(task);
-      const prevMap = new Map((Array.isArray(task.subtasks) ? task.subtasks : []).map((s) => [s.text, !!s.done]));
-      const rawSubs = document.getElementById("qm-subtasks").value.trim();
-      const newSubs = rawSubs
-        ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: prevMap.get(text) || false }))
-        : [];
-
       task.title = newTitle;
       task.locus = document.getElementById("qm-locus").value.trim();
       task.priority = document.getElementById("qm-priority").value;
       task.repeat_mode = document.getElementById("qm-repeat").value;
       task.due_date = document.getElementById("qm-date").value || null;
       task.due_time = document.getElementById("qm-time").value || null;
-      task.subtasks = newSubs;
-      writeTaskMeta(task, {
-        assignee: prevMeta.assignee,
-        durationMin: Number(document.getElementById("qm-duration").value || 60),
-        isPrivateEvent: prevMeta.isPrivateEvent,
-        cleanNote: document.getElementById("qm-note").value.trim()
+
+      const subTexts = document.getElementById("qm-subtasks").value.split(";").map((s) => s.trim()).filter(Boolean);
+      const oldSubs = Array.isArray(task.subtasks) ? task.subtasks : [];
+      task.subtasks = subTexts.map((text) => {
+        const match = oldSubs.find((o) => o.text === text);
+        return { text, done: match ? !!match.done : false };
       });
+
+      writeTaskMeta(task, { ...prevMeta, durationMin: Number(document.getElementById("qm-duration").value || 60), cleanNote: document.getElementById("qm-note").value.trim() });
       task.updated_at = new Date().toISOString();
-
+      const idToSave = task.id;
       closeQuickEditModal();
       saveCache();
       renderAll();
-      await enqueueOp({ action: "upsert", table: "palace_tasks", payload: task });
+      await enqueueOp({ action: "upsert", table: "palace_tasks", payload: state.tasks.find((x) => x.id === idToSave) });
       showToast("Tâche mise à jour");
-    });
-
-    document.getElementById("btn-qm-to-budget").addEventListener("click", () => {
-      const task = state.tasks.find((x) => x.id === state.modalTaskId);
-      if (!task) return;
-      const room = state.rooms.find((r) => r.id === task.room_id);
-      state.budgetItems.unshift({
-        id: crypto.randomUUID(),
-        space_id: task.space_id,
-        type: "expense",
-        amount: 0,
-        label: task.title,
-        category: "Logement / Travaux",
-        room: room ? room.name : "",
-        date: task.due_date || todayISO(),
-        recurring: false
-      });
-      closeQuickEditModal();
-      saveCache();
-      switchTab("budget");
-      renderAll();
-      showToast("Tâche envoyée dans Budget");
     });
 
     document.getElementById("btn-qm-delete").addEventListener("click", async () => {
       const id = state.modalTaskId;
       if (!id) return;
-      state.tasks = state.tasks.filter((x) => x.id !== id);
       closeQuickEditModal();
+      state.tasks = state.tasks.filter((x) => x.id !== id);
       saveCache();
       renderAll();
       await enqueueOp({ action: "delete", table: "palace_tasks", payload: { id } });
       showToast("Tâche supprimée");
     });
 
-    document.getElementById("filter-status").addEventListener("change", renderTasks);
-    document.getElementById("task-view-mode").addEventListener("change", renderTasks);
-    document.getElementById("agenda-scope-filter").addEventListener("change", renderAgenda);
-    document.getElementById("agenda-view-mode").addEventListener("change", renderAgenda);
-    document.getElementById("mm-only-room").addEventListener("change", renderMindmaps);
-
-    document.getElementById("btn-cal-prev").addEventListener("click", () => {
-      const mode = document.getElementById("agenda-view-mode").value;
-      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() - 7);
-      else state.calCursor.setMonth(state.calCursor.getMonth() - 1);
-      renderAgenda();
-    });
-
-    document.getElementById("btn-cal-next").addEventListener("click", () => {
-      const mode = document.getElementById("agenda-view-mode").value;
-      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() + 7);
-      else state.calCursor.setMonth(state.calCursor.getMonth() + 1);
-      renderAgenda();
-    });
-
-    document.getElementById("btn-cal-today").addEventListener("click", () => {
-      state.calCursor = new Date();
-      state.calSelectedDate = todayISO();
-      renderAgenda();
-    });
-
-    document.getElementById("btn-cal-clear-day").addEventListener("click", () => {
-      state.calSelectedDate = null;
-      renderAgenda();
+    document.getElementById("btn-qm-to-budget").addEventListener("click", () => {
+      const task = state.tasks.find((x) => x.id === state.modalTaskId);
+      if (!task) return;
+      closeQuickEditModal();
+      switchTab("budget");
+      document.getElementById("bf-label").value = task.title;
+      document.getElementById("bf-date").value = task.due_date || todayISO();
+      document.getElementById("bf-amount").focus();
+      showToast("Pré-rempli dans le Budget");
     });
 
     document.getElementById("quick-event-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = document.getElementById("qe-title").value.trim();
-      const date = document.getElementById("qe-date").value;
-      const time = document.getElementById("qe-time").value || null;
-      const durationMin = Number(document.getElementById("qe-duration").value || 60);
-      const isPrivateEvent = document.getElementById("qe-visibility").value === "private";
-      const targetSpace = isPrivateEvent ? state.activeSpaceId : "space-shared";
-      if (!title || !date) return;
+      const dateStr = document.getElementById("qe-date").value;
+      if (!title || !dateStr) return;
 
-      let room = state.rooms.find((r) => r.space_id === targetSpace && r.name.toLowerCase() === "agenda") ||
-                 state.rooms.find((r) => r.space_id === targetSpace);
-      if (!room) {
-        room = {
-          id: crypto.randomUUID(),
-          space_id: targetSpace,
-          name: "Agenda",
-          icon: "📅",
-          created_by: state.user.id,
-          created_at: new Date().toISOString()
-        };
-        state.rooms.push(room);
-        await enqueueOp({ action: "insert", table: "palace_rooms", payload: room });
+      const vis = document.getElementById("qe-visibility").value;
+      const targetSpace = vis === "shared" ? "space-shared" : state.activeSpaceId === "space-shared" ? "space-mine-a" : state.activeSpaceId;
+      let targetRoom = state.rooms.find((r) => r.space_id === targetSpace);
+      if (!targetRoom) {
+        targetRoom = { id: crypto.randomUUID(), space_id: targetSpace, name: vis === "shared" ? "Agenda Commun" : "Général", icon: "📅", created_by: state.user.id, created_at: new Date().toISOString() };
+        state.rooms.push(targetRoom);
+        await enqueueOp({ action: "insert", table: "palace_rooms", payload: targetRoom });
       }
 
       const task = sanitizeTaskPayload({
         id: crypto.randomUUID(),
         space_id: targetSpace,
-        room_id: room.id,
+        room_id: targetRoom.id,
         title,
-        locus: "",
+        locus: "Agenda",
         priority: "normal",
         repeat_mode: "none",
-        due_date: date,
-        due_time: time,
+        due_date: dateStr,
+        due_time: document.getElementById("qe-time").value || null,
         note: "",
         subtasks: [],
         done: false,
         created_by: state.user.id,
         updated_at: new Date().toISOString()
       });
-      writeTaskMeta(task, { assignee: "", durationMin, isPrivateEvent, cleanNote: "" });
+      writeTaskMeta(task, { assignee: "", durationMin: Number(document.getElementById("qe-duration").value || 60), isPrivateEvent: vis === "private", cleanNote: "" });
 
-      state.tasks.unshift(task);
       document.getElementById("qe-title").value = "";
-      if (!isPrivateEvent) logActivity(`Événement ajouté à l'agenda commun : « ${title} » (${date})`, "space-shared");
+      state.tasks.unshift(task);
+      if (targetSpace === "space-shared") logActivity(`Événement ajouté à l'agenda : « ${title} » (${dateStr})`, "space-shared");
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      showToast("Événement ajouté");
+      showToast("Événement ajouté à l'agenda");
+    });
+
+    document.getElementById("agenda-view-mode").addEventListener("change", renderAgenda);
+    document.getElementById("agenda-scope-filter").addEventListener("change", renderAgenda);
+    document.getElementById("btn-refresh-gcal").addEventListener("click", fetchGoogleCalendarEvents);
+    document.getElementById("btn-cal-prev").addEventListener("click", () => {
+      const mode = document.getElementById("agenda-view-mode").value;
+      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() - 7);
+      else state.calCursor.setMonth(state.calCursor.getMonth() - 1);
+      renderAgenda();
+    });
+    document.getElementById("btn-cal-next").addEventListener("click", () => {
+      const mode = document.getElementById("agenda-view-mode").value;
+      if (mode === "week") state.calCursor.setDate(state.calCursor.getDate() + 7);
+      else state.calCursor.setMonth(state.calCursor.getMonth() + 1);
+      renderAgenda();
+    });
+    document.getElementById("btn-cal-today").addEventListener("click", () => {
+      state.calCursor = new Date();
+      state.calSelectedDate = todayISO();
+      renderAgenda();
+    });
+    document.getElementById("btn-cal-clear-day").addEventListener("click", () => {
+      state.calSelectedDate = null;
+      renderAgenda();
     });
 
     document.getElementById("btn-enable-notif").addEventListener("click", async () => {
-      if (!("Notification" in window)) return showToast("Notifications non supportées ici");
-      const perm = await Notification.requestPermission();
-      if (perm === "granted") {
-        const dueToday = state.tasks.filter((t) => !t.done && t.due_date === todayISO());
-        new Notification("Palais Mental", {
-          body: dueToday.length ? `${dueToday.length} tâche(s) prévue(s) aujourd'hui.` : "Rappels activés pour tes événements et ton hydratation."
-        });
-      } else {
-        showToast("Permission de notification refusée");
+      if (!("Notification" in window)) {
+        showToast("Notifications non supportées ici");
+        return;
       }
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "Rappels activés" : "Rappels refusés");
     });
 
-    document.getElementById("btn-export-ics").addEventListener("click", () => {
-      const dated = state.tasks.filter((t) => t.due_date && !parseTaskMeta(t).isPrivateEvent);
-      if (!dated.length) return showToast("Aucune tâche datée à exporter");
-      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Palais Mental//FR"];
-      dated.forEach((t) => {
-        const d = t.due_date.replace(/-/g, "");
-        const tm = (t.due_time || "09:00").replace(":", "") + "00";
-        lines.push("BEGIN:VEVENT", "UID:" + t.id, "DTSTART:" + d + "T" + tm, "SUMMARY:" + t.title);
-        if (t.locus) lines.push("LOCATION:" + t.locus);
-        const rep = t.repeat_mode;
-        if (rep === "daily") lines.push("RRULE:FREQ=DAILY");
-        if (rep === "weekly") lines.push("RRULE:FREQ=WEEKLY");
-        if (rep === "monthly") lines.push("RRULE:FREQ=MONTHLY");
-        lines.push("END:VEVENT");
-      });
-      lines.push("END:VCALENDAR");
-      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "palais-mental.ics";
-      a.click();
-    });
+    document.getElementById("btn-export-ics").addEventListener("click", exportAgendaToIcs);
 
-    /* Événements Carte Mentale 3D (Rotation 360° complète sans plafond) */
-    document.getElementById("mindmap-stage").addEventListener("pointerdown", (ev) => {
-      if (ev.target.closest(".mm-node")) return;
-      const mode = document.getElementById("mm-drag-mode").value;
-      const forcePan = ev.shiftKey || mode === "pan";
-      let lx = ev.clientX;
-      let ly = ev.clientY;
-      const onMove = (mv) => {
-        const dx = mv.clientX - lx;
-        const dy = mv.clientY - ly;
-        lx = mv.clientX;
-        ly = mv.clientY;
-        if (forcePan) {
-          mmCam.panX += dx;
-          mmCam.panY += dy;
-        } else {
-          mmCam.yaw = (mmCam.yaw + dx * 0.008) % (Math.PI * 2);
-          mmCam.pitch = (mmCam.pitch + dy * 0.008) % (Math.PI * 2);
-        }
-        renderMindmaps();
-      };
-      const onUp = () => {
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-      };
-      window.addEventListener("pointermove", onMove);
-      window.addEventListener("pointerup", onUp);
+    document.getElementById("mindmap-select").addEventListener("change", (e) => {
+      state.activeMindmapId = e.target.value;
+      state.selectedNodeId = null;
+      state.linkSourceNodeId = null;
+      renderMindmaps();
     });
+    document.getElementById("mm-only-room").addEventListener("change", renderMindmaps);
 
-    document.getElementById("mindmap-stage").addEventListener(
-      "wheel",
-      (ev) => {
-        ev.preventDefault();
-        mmCam.zoom = Math.max(0.55, Math.min(2.2, mmCam.zoom + (ev.deltaY < 0 ? 0.1 : -0.1)));
-        renderMindmaps();
-      },
-      { passive: false }
-    );
+    document.getElementById("mm-search-input").addEventListener("input", (e) => {
+      mmCam.searchQuery = e.target.value;
+      mmCam.searchIndex = 0;
+      renderMindmaps();
+    });
+    document.getElementById("btn-mm-search-next").addEventListener("click", () => {
+      if (!mmCam.searchMatches.length) return;
+      mmCam.searchIndex = (mmCam.searchIndex + 1) % mmCam.searchMatches.length;
+      renderMindmaps();
+    });
+    document.getElementById("btn-mm-search-clear").addEventListener("click", () => {
+      document.getElementById("mm-search-input").value = "";
+      mmCam.searchQuery = "";
+      mmCam.searchMatches = [];
+      mmCam.searchIndex = -1;
+      renderMindmaps();
+    });
 
     document.getElementById("btn-mm-zoom-in").addEventListener("click", () => {
       mmCam.zoom = Math.min(2.2, +(mmCam.zoom + 0.15).toFixed(2));
       renderMindmaps();
     });
-
     document.getElementById("btn-mm-zoom-out").addEventListener("click", () => {
-      mmCam.zoom = Math.max(0.55, +(mmCam.zoom - 0.15).toFixed(2));
+      mmCam.zoom = Math.max(0.5, +(mmCam.zoom - 0.15).toFixed(2));
       renderMindmaps();
     });
-
     document.getElementById("btn-mm-reset-cam").addEventListener("click", () => {
       mmCam.yaw = 0.35;
       mmCam.pitch = 0.2;
@@ -4351,300 +4205,316 @@
       renderMindmaps();
     });
 
-    document.getElementById("mm-search-input").addEventListener("input", (e) => {
-      mmCam.searchQuery = e.target.value || "";
-      mmCam.searchIndex = 0;
-      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      const nodes = current && Array.isArray(current.nodes) ? current.nodes : [];
-      updateSearchMatches(nodes);
-      if (mmCam.searchMatches[0]) focusNode3D(mmCam.searchMatches[0]);
-      renderMindmaps();
-    });
+    document.getElementById("mindmap-stage").addEventListener(
+      "wheel",
+      (ev) => {
+        ev.preventDefault();
+        const delta = ev.deltaY < 0 ? 0.1 : -0.1;
+        mmCam.zoom = Math.max(0.5, Math.min(2.2, +(mmCam.zoom + delta).toFixed(2)));
+        renderMindmaps();
+      },
+      { passive: false }
+    );
 
-    document.getElementById("btn-mm-search-next").addEventListener("click", () => {
-      if (!mmCam.searchMatches.length) return showToast("Aucun nœud correspondant");
-      mmCam.searchIndex = (mmCam.searchIndex + 1) % mmCam.searchMatches.length;
-      focusNode3D(mmCam.searchMatches[mmCam.searchIndex]);
-      renderMindmaps();
-    });
+    document.getElementById("mindmap-stage").addEventListener("pointerdown", (ev) => {
+      if (ev.target.closest(".mm-node")) return;
+      const startX = ev.clientX;
+      const startY = ev.clientY;
+      const origYaw = mmCam.yaw;
+      const origPitch = mmCam.pitch;
+      const origPanX = mmCam.panX;
+      const origPanY = mmCam.panY;
+      const usePan = ev.shiftKey || document.getElementById("mm-drag-mode").value === "pan";
 
-    document.getElementById("btn-mm-search-clear").addEventListener("click", () => {
-      document.getElementById("mm-search-input").value = "";
-      mmCam.searchQuery = "";
-      mmCam.searchMatches = [];
-      mmCam.searchIndex = -1;
-      renderMindmaps();
-    });
+      const onMove = (moveEv) => {
+        const dx = moveEv.clientX - startX;
+        const dy = moveEv.clientY - startY;
+        if (usePan) {
+          mmCam.panX = origPanX + dx;
+          mmCam.panY = origPanY + dy;
+        } else {
+          mmCam.yaw = origYaw + dx * 0.008;
+          mmCam.pitch = Math.max(-1.25, Math.min(1.25, origPitch + dy * 0.008));
+        }
+        renderMindmaps();
+      };
 
-    document.getElementById("mindmap-select").addEventListener("change", (e) => {
-      state.activeMindmapId = e.target.value;
-      renderMindmaps();
+      const onUp = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onUp);
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
     });
 
     document.getElementById("btn-new-mindmap").addEventListener("click", async () => {
-      const title = prompt("Nom de la nouvelle carte mentale 3D :");
+      const title = prompt("Nom de la nouvelle carte mentale :");
       if (!title || !title.trim()) return;
-      const map = {
+      const newMap = {
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
         room_id: state.activeRoomId || null,
         title: title.trim(),
-        nodes: [{ id: crypto.randomUUID(), label: title.trim(), icon: "🧠", color: "#38bdf8", x: 50, y: 50, x3: 0, y3: 0, z3: 0 }],
+        nodes: [normalizeNode3D({ id: crypto.randomUUID(), label: title.trim(), icon: "🧠", color: "#38bdf8", x3: 0, y3: 0, z3: 0 }, 0)],
         edges: [],
+        created_by: state.user.id,
         updated_at: new Date().toISOString()
       };
-      state.mindmaps.push(map);
-      state.activeMindmapId = map.id;
+      state.mindmaps.push(newMap);
+      state.activeMindmapId = newMap.id;
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: map });
+      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: newMap });
     });
 
     document.getElementById("btn-dup-mindmap").addEventListener("click", async () => {
-      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!current) return showToast("Aucune carte active à cloner");
+      const src = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!src) return;
       const idMap = new Map();
-      const clonedNodes = (current.nodes || []).map((n) => {
-        const nid = crypto.randomUUID();
-        idMap.set(n.id, nid);
-        return { ...n, id: nid };
+      const clonedNodes = (src.nodes || []).map((n, idx) => {
+        const newId = crypto.randomUUID();
+        idMap.set(n.id, newId);
+        return normalizeNode3D({ ...n, id: newId }, idx);
       });
-      const clonedEdges = (current.edges || [])
-        .map((e) => ({ ...e, from: idMap.get(e.from), to: idMap.get(e.to) }))
-        .filter((e) => e.from && e.to);
+      const clonedEdges = (src.edges || []).map((e) => ({ from: idMap.get(e.from), to: idMap.get(e.to) })).filter((e) => e.from && e.to);
 
-      const copy = {
+      const copyMap = {
         id: crypto.randomUUID(),
-        space_id: current.space_id,
-        room_id: current.room_id,
-        title: `${current.title} (copie)`,
+        space_id: src.space_id,
+        room_id: src.room_id || null,
+        title: `${src.title} (copie)`,
         nodes: clonedNodes,
         edges: clonedEdges,
+        created_by: state.user.id,
         updated_at: new Date().toISOString()
       };
-      state.mindmaps.push(copy);
-      state.activeMindmapId = copy.id;
+      state.mindmaps.push(copyMap);
+      state.activeMindmapId = copyMap.id;
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: copy });
-      showToast("Carte mentale clonée");
+      await enqueueOp({ action: "insert", table: "palace_mindmaps", payload: copyMap });
+      showToast("Carte clonée");
     });
 
     document.getElementById("btn-add-mm-node").addEventListener("click", async () => {
-      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
       const input = document.getElementById("mm-node-label");
       const label = input.value.trim();
-      if (!current || !label) return;
+      if (!label) return;
       const icon = document.getElementById("mm-node-icon").value.trim() || "💡";
       const color = document.getElementById("mm-node-color").value || "#38bdf8";
-      const x3 = (Math.random() - 0.5) * 280;
-      const y3 = (Math.random() - 0.5) * 180;
-      const z3 = (Math.random() - 0.5) * 240;
-      current.nodes = [
-        ...(current.nodes || []),
-        {
-          id: crypto.randomUUID(),
-          label,
-          icon,
-          color,
-          x3,
-          y3,
-          z3,
-          x: Math.max(8, Math.min(92, 50 + (x3 / 340) * 50)),
-          y: Math.max(8, Math.min(92, 50 + (y3 / 240) * 50))
-        }
-      ];
-      current.updated_at = new Date().toISOString();
+
+      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!currentMap) return;
+      const count = currentMap.nodes.length;
+      const angle = count * 1.1;
+      const radius = 135 + (count % 3) * 40;
+
+      const node = normalizeNode3D(
+        { id: crypto.randomUUID(), label, icon, color, x3: Math.cos(angle) * radius, y3: Math.sin(angle * 0.8) * 95, z3: Math.sin(angle) * radius },
+        count
+      );
+
+      if (state.selectedNodeId) currentMap.edges.push({ from: state.selectedNodeId, to: node.id });
+      currentMap.nodes.push(node);
+      currentMap.updated_at = new Date().toISOString();
+      state.selectedNodeId = node.id;
       input.value = "";
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
     });
 
     document.getElementById("btn-link-mm-node").addEventListener("click", () => {
-      if (!state.selectedNodeId) return showToast("Sélectionne d'abord un nœud");
+      if (!state.selectedNodeId) {
+        showToast("Clique d'abord sur un nœud de départ");
+        return;
+      }
       state.linkSourceNodeId = state.selectedNodeId;
-      showToast("Clique sur le second nœud à relier");
+      showToast("Clique maintenant sur le nœud cible pour les relier");
     });
 
     document.getElementById("btn-bridge-mm-map").addEventListener("click", async () => {
-      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      const otherMaps = state.mindmaps.filter((m) => m.space_id === state.activeSpaceId && m.id !== (current && current.id));
-      if (!current) return;
-      if (!otherMaps.length) return showToast("Crée une autre carte dans cet espace pour créer un pont");
-      const target = otherMaps[0];
-      current.nodes = [
-        ...(current.nodes || []),
-        {
-          id: crypto.randomUUID(),
-          label: `↗ ${target.title}`,
-          icon: "🔗",
-          color: "#10b981",
-          portalMapId: target.id,
-          x3: 90,
-          y3: -40,
-          z3: 60,
-          x: 65,
-          y: 40
-        }
-      ];
-      current.updated_at = new Date().toISOString();
+      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!currentMap || !state.selectedNodeId) {
+        showToast("Sélectionne un nœud d'abord");
+        return;
+      }
+      const node = currentMap.nodes.find((n) => n.id === state.selectedNodeId);
+      if (!node) return;
+      const others = state.mindmaps.filter((m) => m.id !== currentMap.id);
+      if (!others.length) {
+        showToast("Crée une autre carte mentale d'abord");
+        return;
+      }
+      const listStr = others.map((m, i) => `${i + 1}. ${m.title}`).join("\n");
+      const pick = prompt(`Relier « ${node.label} » vers quelle carte ?\n${listStr}\n\nEntre le numéro :`);
+      const idx = Number(pick) - 1;
+      if (isNaN(idx) || !others[idx]) return;
+      node.linkedMapId = others[idx].id;
+      currentMap.updated_at = new Date().toISOString();
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
-      showToast(`Passerelle vers « ${target.title} » ajoutée (double-clic pour ouvrir)`);
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
+      showToast(`Pont créé vers « ${others[idx].title} »`);
     });
 
     document.getElementById("btn-node-to-task").addEventListener("click", async () => {
-      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      const node = current && (current.nodes || []).find((n) => n.id === state.selectedNodeId);
-      if (!node) return showToast("Sélectionne d'abord un nœud");
-      if (!state.activeRoomId) return showToast("Sélectionne ou crée une pièce d'abord");
+      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!currentMap || !state.selectedNodeId) {
+        showToast("Sélectionne un nœud d'abord");
+        return;
+      }
+      const node = currentMap.nodes.find((n) => n.id === state.selectedNodeId);
+      if (!node) return;
+      let targetRoom = state.rooms.find((r) => r.id === (state.activeRoomId || currentMap.room_id)) || state.rooms.find((r) => r.space_id === state.activeSpaceId);
+      if (!targetRoom) {
+        targetRoom = { id: crypto.randomUUID(), space_id: state.activeSpaceId, name: "Général", icon: "🏛️", created_by: state.user.id, created_at: new Date().toISOString() };
+        state.rooms.push(targetRoom);
+        await enqueueOp({ action: "insert", table: "palace_rooms", payload: targetRoom });
+      }
 
       const task = sanitizeTaskPayload({
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
-        room_id: state.activeRoomId,
+        room_id: targetRoom.id,
         title: node.label,
-        locus: `Carte ${current.title}`,
+        locus: currentMap.title,
         priority: "normal",
         repeat_mode: "none",
-        due_date: todayISO(),
+        due_date: null,
         due_time: null,
-        note: "",
+        note: "Créée depuis la Carte 3D",
         subtasks: [],
         done: false,
         created_by: state.user.id,
         updated_at: new Date().toISOString()
       });
+      node.linkedTaskId = task.id;
+      currentMap.updated_at = new Date().toISOString();
       state.tasks.unshift(task);
       saveCache();
       renderAll();
       await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
-      showToast("Nœud converti en tâche ancrée");
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
+      showToast("Tâche créée depuis le nœud 3D");
     });
 
     document.getElementById("btn-node-to-budget").addEventListener("click", () => {
-      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      const node = current && (current.nodes || []).find((n) => n.id === state.selectedNodeId);
-      if (!node) return showToast("Sélectionne d'abord un nœud");
-      state.budgetItems.unshift({
-        id: crypto.randomUUID(),
-        space_id: state.activeSpaceId,
-        type: "expense",
-        amount: 0,
-        label: node.label,
-        category: "Logement / Travaux",
-        room: "",
-        date: todayISO(),
-        recurring: false
-      });
-      saveCache();
+      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!currentMap || !state.selectedNodeId) {
+        showToast("Sélectionne un nœud d'abord");
+        return;
+      }
+      const node = currentMap.nodes.find((n) => n.id === state.selectedNodeId);
+      if (!node) return;
       switchTab("budget");
-      renderAll();
-      showToast("Nœud envoyé vers Budget");
+      document.getElementById("bf-label").value = node.label;
+      document.getElementById("bf-amount").focus();
+      showToast("Pré-rempli dans le Budget");
     });
 
     document.getElementById("btn-del-mm-node").addEventListener("click", async () => {
-      const current = state.mindmaps.find((m) => m.id === state.activeMindmapId);
-      if (!current || !state.selectedNodeId) return;
-      current.nodes = (current.nodes || []).filter((n) => n.id !== state.selectedNodeId);
-      current.edges = (current.edges || []).filter((e) => e.from !== state.selectedNodeId && e.to !== state.selectedNodeId);
-      current.updated_at = new Date().toISOString();
-      state.selectedNodeId = null;
+      const currentMap = state.mindmaps.find((m) => m.id === state.activeMindmapId);
+      if (!currentMap || !state.selectedNodeId) {
+        showToast("Sélectionne un nœud à supprimer");
+        return;
+      }
+      const delId = String(state.selectedNodeId);
+      currentMap.nodes = currentMap.nodes.filter((n) => String(n.id) !== delId);
+      currentMap.edges = currentMap.edges.filter((e) => String(e.from) !== delId && String(e.to) !== delId);
+      currentMap.updated_at = new Date().toISOString();
+      state.selectedNodeId = currentMap.nodes[0] ? currentMap.nodes[0].id : null;
+      if (state.linkSourceNodeId === delId) state.linkSourceNodeId = null;
       saveCache();
       renderMindmaps();
-      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
+      await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: currentMap });
+      showToast("Nœud supprimé");
     });
 
-    /* Événements Budget */
-    document.getElementById("bf-date").value = todayISO();
-    document.getElementById("budget-month").value = todayISO().slice(0, 7);
     document.getElementById("budget-month").addEventListener("change", renderBudget);
     document.getElementById("budget-cat-filter").addEventListener("change", renderBudget);
 
     document.getElementById("budget-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const type = document.getElementById("bf-type").value;
-      const amount = Number(document.getElementById("bf-amount").value || 0);
+      const amount = Number(document.getElementById("bf-amount").value);
       const label = document.getElementById("bf-label").value.trim();
-      const category = document.getElementById("bf-category").value;
-      const room = document.getElementById("bf-room").value;
-      const date = document.getElementById("bf-date").value || todayISO();
-      const recurring = document.getElementById("bf-recurring").checked;
-      if (!label || amount <= 0) return;
+      if (!amount || amount <= 0 || !label) return;
 
-      state.budgetItems.unshift({
+      const item = {
         id: crypto.randomUUID(),
-        space_id: state.activeSpaceId,
-        type,
+        type: document.getElementById("bf-type").value,
         amount,
         label,
-        category,
-        room,
-        date,
-        recurring
-      });
+        category: document.getElementById("bf-category").value,
+        room: document.getElementById("bf-room").value,
+        date: document.getElementById("bf-date").value || todayISO(),
+        recurring: document.getElementById("bf-recurring").checked
+      };
+
+      state.budgetItems.unshift(item);
       document.getElementById("bf-amount").value = "";
       document.getElementById("bf-label").value = "";
       document.getElementById("bf-recurring").checked = false;
-
-      if (state.activeSpaceId === "space-shared") {
-        logActivity(`${type === "income" ? "Entrée" : "Dépense"} de ${amount.toFixed(2)} € : ${label} (${category})`, "space-shared");
-      }
       saveCache();
+      runAutoBackupIfNeeded(true);
       renderBudget();
       renderRecapBanner();
-      runAutoBackupIfNeeded(true);
-      showToast("Ligne ajoutée au budget");
+      showToast("Mouvement budget enregistré");
     });
 
     document.getElementById("btn-export-budget-csv").addEventListener("click", () => {
-      const rows = [["Date", "Type", "Catégorie", "Pièce", "Libellé", "Montant", "Récurrent"]];
-      state.budgetItems
-        .filter((b) => b.space_id === state.activeSpaceId)
-        .forEach((b) => {
-          rows.push([
-            b.date,
-            b.type,
-            b.category,
-            b.room || "",
-            `"${String(b.label || "").replace(/"/g, '""')}"`,
-            b.type === "income" ? Number(b.amount) : -Number(b.amount),
-            b.recurring ? "oui" : "non"
-          ]);
-        });
-      const blob = new Blob([rows.map((r) => r.join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+      const monthStr = document.getElementById("budget-month").value || todayISO().slice(0, 7);
+      const rows = state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr));
+      if (!rows.length) {
+        showToast("Aucune donnée budget sur ce mois");
+        return;
+      }
+      const csvLines = ["Date,Type,Categorie,Piece,Libelle,Montant_EUR,Fixe_Mensuel"];
+      rows.forEach((b) => {
+        csvLines.push([
+          b.date,
+          b.type === "income" ? "Entree" : "Depense",
+          `"${String(b.category || "").replace(/"/g, '""')}"`,
+          `"${String(b.room || "").replace(/"/g, '""')}"`,
+          `"${String(b.label || "").replace(/"/g, '""')}"`,
+          Number(b.amount).toFixed(2),
+          b.recurring ? "Oui" : "Non"
+        ].join(","));
+      });
+      const blob = new Blob([csvLines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `budget-${state.activeSpaceId}-${todayISO()}.csv`;
+      a.href = url;
+      a.download = `budget-${monthStr}.csv`;
       a.click();
+      URL.revokeObjectURL(url);
+      showToast("Export CSV téléchargé");
     });
 
     document.getElementById("btn-export-budget-json").addEventListener("click", () => {
-      const data = state.budgetItems.filter((b) => b.space_id === state.activeSpaceId);
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const monthStr = document.getElementById("budget-month").value || todayISO().slice(0, 7);
+      const payload = { exportedAt: new Date().toISOString(), month: monthStr, items: state.budgetItems.filter((b) => (b.date || "").startsWith(monthStr)) };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `budget-${state.activeSpaceId}-${todayISO()}.json`;
+      a.href = url;
+      a.download = `budget-${monthStr}.json`;
       a.click();
+      URL.revokeObjectURL(url);
+      showToast("Export JSON téléchargé");
     });
 
     document.getElementById("chat-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const input = document.getElementById("chat-input");
-      const roomTag = document.getElementById("chat-room-tag").value;
-      const rawContent = input.value.trim();
-      if (!rawContent) return;
-      const content = roomTag ? `[${roomTag}] ${rawContent}` : rawContent;
-      const msg = {
-        id: crypto.randomUUID(),
-        space_id: state.activeSpaceId,
-        sender_id: state.user.id,
-        content,
-        created_at: new Date().toISOString()
-      };
-      state.messages.push({ ...msg, author_id: state.user.id, author_name: (state.member && state.member.display_name) || "Moi" });
+      const tag = document.getElementById("chat-room-tag").value;
+      const rawText = input.value.trim();
+      if (!rawText) return;
+      const body = tag ? `[${tag}] ${rawText}` : rawText;
+
+      const msg = { id: crypto.randomUUID(), space_id: state.activeSpaceId, author_id: state.user.id, body, created_at: new Date().toISOString() };
+      state.messages.push(msg);
       input.value = "";
       saveCache();
       renderChat();
@@ -4657,8 +4527,31 @@
       renderActivityLog();
     });
 
+    document.getElementById("btn-save-profile").addEventListener("click", async () => {
+      const name = document.getElementById("profile-display-name").value.trim();
+      if (!name || !state.user) return;
+      const { error } = await sb.from("palace_members").update({ display_name: name }).eq("user_id", state.user.id);
+      if (error) {
+        showToast("Erreur renommage : " + error.message);
+        return;
+      }
+      state.member.display_name = name;
+      document.getElementById("member-badge").textContent = name;
+      renderRecapBanner();
+      showToast("Pseudo mis à jour");
+    });
+
+    document.getElementById("btn-save-gcal").addEventListener("click", async () => {
+      const url = document.getElementById("gcal-ics-url").value.trim();
+      localStorage.setItem(STORAGE_KEYS.gcalUrl, url);
+      runAutoBackupIfNeeded(true);
+      await fetchGoogleCalendarEvents();
+      showToast("Lien Google Calendar enregistré");
+    });
+
     document.getElementById("btn-save-style").addEventListener("click", () => {
       state.style = {
+        uiMode: document.getElementById("style-ui-mode").value,
         accent: document.getElementById("style-accent").value,
         theme: document.getElementById("style-theme").value,
         font: document.getElementById("style-font").value,
@@ -4667,42 +4560,48 @@
         density: document.getElementById("style-density").value,
         recapBudget: document.getElementById("style-recap-budget").value,
         waterGoal: Number(document.getElementById("style-water-goal").value || 2200),
-        wellnessReminderMin: Number(document.getElementById("style-wellness-reminder").value || 0)
+        wellnessReminderMin: Number(document.getElementById("style-wellness-reminder").value ?? 90)
       };
       localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
       applyStyle();
-      renderAll();
-      showToast("Esthétique & réglages V4 enregistrés");
+      runAutoBackupIfNeeded(true);
+      renderRecapBanner();
+      renderVitalite();
+      showToast("Apparence et réglages enregistrés");
     });
 
     document.getElementById("auto-backup-enabled").addEventListener("change", (e) => {
       state.autoBackup.enabled = e.target.checked;
       localStorage.setItem(STORAGE_KEYS.autoBackup, JSON.stringify(state.autoBackup));
+      if (state.autoBackup.enabled) runAutoBackupIfNeeded(true);
     });
 
     document.getElementById("btn-download-backup").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(buildBackupObject(), null, 2)], { type: "application/json" });
+      const snap = buildBackupObject();
+      const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "palais-mental-v4-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.href = url;
+      a.download = `palais-mental-backup-${todayISO()}.json`;
       a.click();
+      URL.revokeObjectURL(url);
+      showToast("Instantané JSON téléchargé");
     });
 
-    document.getElementById("btn-import-trigger").addEventListener("click", () => {
-      document.getElementById("import-file-input").click();
-    });
+    document.getElementById("btn-import-trigger").addEventListener("click", () => document.getElementById("import-file-input").click());
 
     document.getElementById("import-file-input").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
+        if (!parsed || typeof parsed !== "object") throw new Error("Format invalide");
         if (parsed.style) {
           state.style = { ...state.style, ...parsed.style };
           localStorage.setItem(STORAGE_KEYS.style, JSON.stringify(state.style));
           applyStyle();
         }
-        if (parsed.gcalUrl) {
+        if (typeof parsed.gcalUrl === "string") {
           localStorage.setItem(STORAGE_KEYS.gcalUrl, parsed.gcalUrl);
           document.getElementById("gcal-ics-url").value = parsed.gcalUrl;
         }
@@ -4715,49 +4614,87 @@
         if (Array.isArray(parsed.waterLogs)) state.waterLogs = parsed.waterLogs;
         if (Array.isArray(parsed.sleepLogs)) state.sleepLogs = parsed.sleepLogs;
         if (Array.isArray(parsed.workouts)) state.workouts = parsed.workouts;
-        if (Array.isArray(parsed.rituals)) state.rituals = parsed.rituals;
+        if (Array.isArray(parsed.rituals) && parsed.rituals.length) state.rituals = parsed.rituals;
+        if (parsed.coachProfile) state.coachProfile = { ...state.coachProfile, ...parsed.coachProfile };
+        if (Array.isArray(parsed.coachChat)) state.coachChat = parsed.coachChat;
+
         saveCache();
+        runAutoBackupIfNeeded(true);
         renderAll();
-        showToast("Sauvegarde V4 importée");
-      } catch (_) {
-        showToast("Fichier JSON invalide");
+        showToast("Sauvegarde JSON importée");
+      } catch (err) {
+        showToast("Import impossible : " + err.message);
+      } finally {
+        e.target.value = "";
       }
     });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeQuickEditModal();
-        stopBreathingSession();
-        document.getElementById("breathe-modal").classList.add("hidden");
-        document.getElementById("global-search-results").classList.add("hidden");
-      }
-      const tag = (e.target && e.target.tagName) || "";
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (e.key === "n" || e.key === "N") {
-        e.preventDefault();
-        switchTab("palais");
-        document.getElementById("task-title").focus();
+    document.getElementById("btn-install-pwa").addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        showToast(choice.outcome === "accepted" ? "Application installée sur l'appareil" : "Installation annulée");
+      } else {
+        showToast("Sur Chrome/Brave Android (en HTTPS) : menu ⋮ → « Installer l'application » ou « Ajouter à l'écran d'accueil »");
       }
     });
 
-    document.addEventListener("visibilitychange", async () => {
-      if (document.visibilityState === "visible" && state.user && Date.now() - state.lastFetchAt > 15000) {
-        await flushQueue();
-        await fetchAllData();
-      }
+    document.getElementById("btn-wipe-local").addEventListener("click", () => {
+      if (!confirm("Effacer toutes les données locales (budget, hydratation, sommeil, sport, cache) de ce navigateur ?")) return;
+      Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));
+      try { indexedDB.deleteDatabase("PalaisMentalBackupDB"); } catch (_) {}
+      state.budgetItems = [];
+      state.waterLogs = [];
+      state.sleepLogs = [];
+      state.workouts = [];
+      state.coachChat = [];
+      renderAll();
+      showToast("Données locales effacées");
     });
 
-    window.addEventListener("online", () => {
+    document.getElementById("btn-sync-now").addEventListener("click", async () => {
+      await flushQueue();
+      await fetchAllData();
+      await fetchGoogleCalendarEvents();
+      showToast("Synchronisé");
+    });
+
+    window.addEventListener("online", async () => {
       updateNetworkUI();
-      flushQueue();
+      await flushQueue();
     });
     window.addEventListener("offline", updateNetworkUI);
 
-    applyStyle();
-    updateNetworkUI();
+    async function enterApp() {
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      document.getElementById("bf-date").value = todayISO();
+      document.getElementById("sf-date").value = todayISO();
+      document.getElementById("gcal-ics-url").value = localStorage.getItem(STORAGE_KEYS.gcalUrl) || "";
+      applyStyle();
+      updateNetworkUI();
+      await ensureMemberAndSpaces();
+      setupRealtime();
+      await flushQueue();
+      await fetchAllData();
+      await fetchGoogleCalendarEvents();
+      runAutoBackupIfNeeded(false);
+    }
 
-    sb.auth.getSession().then(({ data }) => bootSession(data ? data.session : null));
-    sb.auth.onAuthStateChange((_event, session) => bootSession(session));
+    (async function boot() {
+      applyStyle();
+      updateNetworkUI();
+      const { data } = await sb.auth.getSession();
+      if (data && data.session && data.session.user) {
+        state.user = data.session.user;
+        try {
+          await enterApp();
+        } catch (err) {
+          document.getElementById("auth-error").textContent = err.message;
+        }
+      }
+    })();
   </script>
 </body>
 </html>
