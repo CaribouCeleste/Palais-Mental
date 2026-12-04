@@ -383,7 +383,6 @@
   </style>
 </head>
 <body>
-  <!-- ÉCRAN DE CONNEXION -->
   <div id="auth-screen" class="auth-shell">
     <form id="login-form" class="auth-card card">
       <div>
@@ -405,7 +404,6 @@
     </form>
   </div>
 
-  <!-- APPLICATION PRINCIPALE -->
   <div id="app-screen" class="app-shell hidden">
     <header class="topbar">
       <div class="brand">
@@ -423,7 +421,6 @@
       </div>
     </header>
 
-    <!-- SÉLECTEUR DES 3 ESPACES -->
     <section class="space-bar" aria-label="Choix de l'espace">
       <button id="space-btn-space-mine-a" class="space-btn" data-space="space-mine-a">
         <strong>Mon Palais</strong>
@@ -439,7 +436,6 @@
       </button>
     </section>
 
-    <!-- NAVIGATION -->
     <nav class="nav-tabs" aria-label="Sections">
       <button class="nav-tab active" data-tab="palais">Pièces & Tâches</button>
       <button class="nav-tab" data-tab="planning">Planning & Agenda</button>
@@ -449,7 +445,6 @@
       <button class="nav-tab" data-tab="data">Sauvegarde & Sync</button>
     </nav>
 
-    <!-- ONGLET 1 : PIÈCES & TÂCHES -->
     <section id="tab-palais" class="grid-2">
       <div class="card col">
         <div class="row" style="justify-content:space-between;">
@@ -507,7 +502,6 @@
       </div>
     </section>
 
-    <!-- ONGLET 2 : PLANNING & AGENDA -->
     <section id="tab-planning" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
         <strong>Tâches planifiées & export agenda</strong>
@@ -519,7 +513,6 @@
       <div id="agenda-list" class="col"></div>
     </section>
 
-    <!-- ONGLET 3 : CARTE MENTALE -->
     <section id="tab-mindmap" class="card col hidden">
       <div class="row" style="justify-content:space-between;">
         <div class="row">
@@ -541,7 +534,6 @@
       </small>
     </section>
 
-    <!-- ONGLET 4 : CHAT -->
     <section id="tab-chat" class="card col hidden">
       <strong>Chat de l'espace actif</strong>
       <div id="chat-box" class="chat-box"></div>
@@ -551,7 +543,6 @@
       </form>
     </section>
 
-    <!-- ONGLET 5 : ESTHÉTIQUE -->
     <section id="tab-style" class="card col hidden" style="max-width:540px;">
       <strong>Personnalisation esthétique de l'espace</strong>
       <label class="col" style="gap:4px;">
@@ -577,7 +568,6 @@
       <button id="btn-save-style" class="primary">Appliquer et enregistrer</button>
     </section>
 
-    <!-- ONGLET 6 : SAUVEGARDE & SYNC -->
     <section id="tab-data" class="card col hidden" style="max-width:640px;">
       <strong>Sauvegarde automatique JSON & export</strong>
       <div class="row">
@@ -789,7 +779,7 @@
     async function ensureMemberAndSpaces() {
       const { data: member, error } = await sb
         .from("palace_members")
-        .select("*")
+        .select("user_id, role_tag, display_name, created_at")
         .eq("user_id", state.user.id)
         .maybeSingle();
 
@@ -801,9 +791,9 @@
         (member.display_name || "Membre") + " (" + member.role_tag + ")";
 
       const defaultSpaces = [
-        { id: "space-mine-a", name: "Mon Palais (A)", kind: "private_a" },
-        { id: "space-mine-b", name: "Son Palais (B)", kind: "private_b" },
-        { id: "space-shared", name: "Palais Commun", kind: "shared" }
+        { id: "space-mine-a", space_type: "private_a", title: "Mon Palais (A)", updated_at: new Date().toISOString() },
+        { id: "space-mine-b", space_type: "private_b", title: "Son Palais (B)", updated_at: new Date().toISOString() },
+        { id: "space-shared", space_type: "shared", title: "Palais Commun", updated_at: new Date().toISOString() }
       ];
 
       await sb.from("palace_spaces").upsert(defaultSpaces, { onConflict: "id", ignoreDuplicates: true });
@@ -818,16 +808,20 @@
       const [spRes, rmRes, tkRes, mmRes, msgRes] = await Promise.all([
         sb.from("palace_spaces").select("*"),
         sb.from("palace_rooms").select("*").order("created_at", { ascending: true }),
-        sb.from("palace_tasks").select("*").order("created_at", { ascending: false }),
-        sb.from("palace_mindmaps").select("*").order("created_at", { ascending: true }),
+        sb.from("palace_tasks").select("*").order("updated_at", { ascending: false }),
+        sb.from("palace_mindmaps").select("*").order("updated_at", { ascending: true }),
         sb.from("palace_messages").select("*").order("created_at", { ascending: true }).limit(150)
       ]);
 
       if (!spRes.error && spRes.data) state.spaces = spRes.data;
       if (!rmRes.error && rmRes.data) state.rooms = rmRes.data;
-      if (!tkRes.error && tkRes.data) state.tasks = tkRes.data;
+      if (!tkRes.error && tkRes.data) {
+        state.tasks = tkRes.data.map((t) => ({ ...t, repeat_rule: t.repeat_rule || t.repeat_mode || "none" }));
+      }
       if (!mmRes.error && mmRes.data) state.mindmaps = mmRes.data;
-      if (!msgRes.error && msgRes.data) state.messages = msgRes.data;
+      if (!msgRes.error && msgRes.data) {
+        state.messages = msgRes.data.map((m) => ({ ...m, author_id: m.author_id || m.sender_id }));
+      }
 
       saveCache();
       renderAll();
@@ -906,6 +900,7 @@
       list.innerHTML = items
         .map((t) => {
           const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
+          const repeatVal = t.repeat_rule || t.repeat_mode || "none";
           return `
             <div class="task-item ${t.done ? "done" : ""}">
               <div class="task-top">
@@ -919,7 +914,7 @@
                 ${t.locus ? `<span>📍 ${escapeHtml(t.locus)}</span>` : ""}
                 <span>⚡ ${escapeHtml(t.priority || "normal")}</span>
                 ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)} ${escapeHtml(t.due_time || "")}</span>` : ""}
-                ${t.repeat_rule && t.repeat_rule !== "none" ? `<span>🔁 ${escapeHtml(t.repeat_rule)}</span>` : ""}
+                ${repeatVal && repeatVal !== "none" ? `<span>🔁 ${escapeHtml(repeatVal)}</span>` : ""}
               </div>
               ${t.note ? `<div style="font-size:0.85rem;color:var(--text-muted);">${escapeHtml(t.note)}</div>` : ""}
               ${subs
@@ -1053,6 +1048,7 @@
           ev.stopPropagation();
           if (state.linkSourceNodeId && state.linkSourceNodeId !== node.id) {
             current.edges = [...edges, { from: state.linkSourceNodeId, to: node.id }];
+            current.updated_at = new Date().toISOString();
             state.linkSourceNodeId = null;
             saveCache();
             renderMindmaps();
@@ -1072,6 +1068,7 @@
           const up = async () => {
             window.removeEventListener("pointermove", move);
             window.removeEventListener("pointerup", up);
+            current.updated_at = new Date().toISOString();
             saveCache();
             await enqueueOp({ action: "upsert", table: "palace_mindmaps", payload: current });
           };
@@ -1092,11 +1089,12 @@
       }
       box.innerHTML = msgs
         .map((m) => {
-          const mine = state.user && m.author_id === state.user.id;
+          const authorId = m.author_id || m.sender_id;
+          const mine = state.user && authorId === state.user.id;
           return `
             <div class="msg ${mine ? "mine" : ""}">
               <div>${escapeHtml(m.content)}</div>
-              <small>${escapeHtml(m.author_name || "Membre")} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
+              <small>${escapeHtml(m.author_name || (mine ? "Moi" : "Membre"))} • ${new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</small>
             </div>`;
         })
         .join("");
@@ -1235,6 +1233,7 @@
       const subtasks = rawSubs
         ? rawSubs.split(";").map((s) => s.trim()).filter(Boolean).map((text) => ({ text, done: false }))
         : [];
+      const repeatVal = document.getElementById("task-repeat").value;
 
       const task = {
         id: crypto.randomUUID(),
@@ -1243,18 +1242,17 @@
         title,
         locus: document.getElementById("task-locus").value.trim(),
         priority: document.getElementById("task-priority").value,
-        repeat_rule: document.getElementById("task-repeat").value,
+        repeat_mode: repeatVal,
         due_date: document.getElementById("task-date").value || null,
         due_time: document.getElementById("task-time").value || null,
         note: document.getElementById("task-note").value.trim(),
         subtasks,
         done: false,
         created_by: state.user.id,
-        created_at: new Date().toISOString(),
         updated_at: new Date().toISOString()
       };
 
-      state.tasks.unshift(task);
+      state.tasks.unshift({ ...task, repeat_rule: repeatVal });
       document.getElementById("task-form").reset();
       saveCache();
       renderTasks();
@@ -1293,11 +1291,11 @@
       const map = {
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
+        room_id: state.activeRoomId || null,
         title: title.trim(),
         nodes: [{ id: crypto.randomUUID(), label: title.trim(), x: 50, y: 50 }],
         edges: [],
-        created_by: state.user.id,
-        created_at: new Date().toISOString()
+        updated_at: new Date().toISOString()
       };
       state.mindmaps.push(map);
       state.activeMindmapId = map.id;
@@ -1312,6 +1310,7 @@
       const label = input.value.trim();
       if (!current || !label) return;
       current.nodes = [...(current.nodes || []), { id: crypto.randomUUID(), label, x: 30 + Math.random() * 40, y: 30 + Math.random() * 40 }];
+      current.updated_at = new Date().toISOString();
       input.value = "";
       saveCache();
       renderMindmaps();
@@ -1329,6 +1328,7 @@
       if (!current || !state.selectedNodeId) return;
       current.nodes = (current.nodes || []).filter((n) => n.id !== state.selectedNodeId);
       current.edges = (current.edges || []).filter((e) => e.from !== state.selectedNodeId && e.to !== state.selectedNodeId);
+      current.updated_at = new Date().toISOString();
       state.selectedNodeId = null;
       saveCache();
       renderMindmaps();
@@ -1343,12 +1343,11 @@
       const msg = {
         id: crypto.randomUUID(),
         space_id: state.activeSpaceId,
-        author_id: state.user.id,
-        author_name: (state.member && state.member.display_name) || "Membre",
+        sender_id: state.user.id,
         content,
         created_at: new Date().toISOString()
       };
-      state.messages.push(msg);
+      state.messages.push({ ...msg, author_id: state.user.id, author_name: (state.member && state.member.display_name) || "Moi" });
       input.value = "";
       saveCache();
       renderChat();
