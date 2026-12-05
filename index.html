@@ -176,7 +176,6 @@
     .kanban-col { background: var(--bg-surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.85); padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
     .kanban-col-head { font-size: 0.84rem; font-weight: 700; color: var(--accent); display: flex; justify-content: space-between; }
 
-    /* Agenda : Synthèse + Panneaux verticaux (Semaine) & Grille optimisée (Mois) */
     .agenda-summary-bar {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px;
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.85); padding: 10px 12px;
@@ -789,6 +788,37 @@
       clair: { "--bg-base": "#f4f1ea", "--bg-surface": "#ffffff", "--bg-card": "#ebe6dc", "--bg-card-hover": "#e0d9cc", "--border": "#cfc6b6", "--text": "#1c1917", "--text-muted": "#57534e" }
     };
 
+    const ROOM_ICON_RULES = [
+      { icon: "🖥️", rx: /\b(bureau|desk|travail|compta|admin|pro)\b/i },
+      { icon: "🎙️", rx: /\b(studio|stream|twitch|youtube|audio|micro|montage|vid[ée]o)\b/i },
+      { icon: "🛠️", rx: /\b(atelier|bricol|bois|menuis|outils|chantier|r[ée]nov)\b/i },
+      { icon: "🛋️", rx: /\b(salon|s[ée]jour|cin[ée]|tv|ambi|d[ée]tente|billard)\b/i },
+      { icon: "🛏️", rx: /\b(chambre|nuit|sommeil|lit|dressing)\b/i },
+      { icon: "🍳", rx: /\b(cuisine|repas|frigo|cellier|garde-manger)\b/i },
+      { icon: "🚿", rx: /\b(salle de bain|sdb|douche|baignoire|wc|toilette)\b/i },
+      { icon: "🌿", rx: /\b(jardin|terrasse|balcon|ext[ée]rieur|potager|serre|cour)\b/i },
+      { icon: "🏋️", rx: /\b(sport|gym|fitness|calisth|muscu|yoga|stretching)\b/i },
+      { icon: "🚗", rx: /\b(garage|voiture|parking|moto|v[ée]lo)\b/i },
+      { icon: "📚", rx: /\b(biblioth[èe]que|lecture|manga|bd|archives|notes)\b/i },
+      { icon: "🧠", rx: /\b(m[ée]moire|id[ée]es|palais|mental|r[ée]flexion)\b/i }
+    ];
+
+    function inferRoomIcon(roomName) {
+      const clean = String(roomName || "").trim();
+      if (!clean) return "🏛️";
+      const match = ROOM_ICON_RULES.find((rule) => rule.rx.test(clean));
+      return match ? match.icon : "🏛️";
+    }
+
+    function resolveRoomIcon(room) {
+      if (!room) return "🏛️";
+      const explicit = String(room.icon || "").trim();
+      const inferred = inferRoomIcon(room.name);
+      if (explicit && explicit !== "🏛️") return explicit;
+      if (inferred !== "🏛️") return inferred;
+      return explicit || "🏛️";
+    }
+
     const isSmallScreen = () => window.innerWidth <= 720;
     const isMobileView = () => state.style.uiMode === "mobile" || isSmallScreen();
 
@@ -1371,12 +1401,13 @@
     function renderPalaceTree() {
       const showDone = $("tree-show-done").checked, spaceRooms = state.rooms.filter((r) => r.space_id === state.activeSpaceId);
       const branchesHtml = spaceRooms.map((room) => {
+        const roomIcon = resolveRoomIcon(room);
         const rTasks = state.tasks.filter((t) => t.space_id === state.activeSpaceId && t.room_id === room.id && (showDone || !t.done));
         const tasksHtml = rTasks.map((t) => {
           const subs = Array.isArray(t.subtasks) ? t.subtasks : [];
           return `<div class="tree-task-branch"><div class="tree-task-node ${t.priority || "normal"} ${t.done ? "done" : ""}" data-tree-task="${t.id}"><span>${t.done ? "✅" : "◻️"}</span><span>${escapeHtml(t.title)}</span></div>${subs.length ? `<div class="tree-subtasks">${subs.map((s) => `<span>${s.done ? "☑" : "☐"} ${escapeHtml(s.text)}</span>`).join("")}</div>` : ""}</div>`;
         }).join("");
-        return `<div class="tree-room-row"><div class="tree-room-node ${room.id === state.activeRoomId ? "active" : ""}" data-tree-room="${room.id}"><span>${escapeHtml(room.icon || "🏛️")}</span><span>${escapeHtml(room.name)}</span><small style="color:var(--text-muted);">(${rTasks.length})</small></div><div class="tree-tasks-col">${tasksHtml || `<span style="font-size:0.76rem;color:var(--text-muted);padding:4px 0;">Aucune tâche</span>`}</div></div>`;
+        return `<div class="tree-room-row"><div class="tree-room-node ${room.id === state.activeRoomId ? "active" : ""}" data-tree-room="${room.id}"><span>${escapeHtml(roomIcon)}</span><span>${escapeHtml(room.name)}</span><small style="color:var(--text-muted);">(${rTasks.length})</small></div><div class="tree-tasks-col">${tasksHtml || `<span style="font-size:0.76rem;color:var(--text-muted);padding:4px 0;">Aucune tâche</span>`}</div></div>`;
       }).join("");
 
       const treeEl = $("palace-tree");
@@ -1391,14 +1422,15 @@
         state.activeRoomId = spaceRooms[0]?.id || null;
         if (state.activeRoomId) localStorage.setItem(KEYS.room, state.activeRoomId);
       }
-      const opts = spaceRooms.map((r) => `<option value="${r.id}">${escapeHtml(r.icon || "🏛️")} ${escapeHtml(r.name)}</option>`).join("");
+      const opts = spaceRooms.map((r) => `<option value="${r.id}">${escapeHtml(resolveRoomIcon(r))} ${escapeHtml(r.name)}</option>`).join("");
       $("chat-room-tag").innerHTML = `<option value="">Sans pièce</option>` + opts;
       $("bf-room").innerHTML = `<option value="">Pièce / Projet (optionnel)</option>` + opts;
 
       const listEl = $("rooms-list");
       renderList(listEl, spaceRooms, `<span style="color:var(--text-muted);font-size:0.86rem;">Aucune pièce dans cet espace. Ajoute-en une ci-dessous.</span>`, (r) => {
+        const icon = resolveRoomIcon(r);
         const count = state.tasks.filter((t) => t.space_id === state.activeSpaceId && t.room_id === r.id && !t.done).length;
-        return `<span class="room-chip ${r.id === state.activeRoomId ? "active" : ""}"><button type="button" class="room-chip-select" data-room-id="${r.id}"><span>${escapeHtml(r.icon || "🏛️")}</span><span>${escapeHtml(r.name)}</span><small style="color:var(--text-muted);">(${count})</small></button><button type="button" class="room-chip-del" data-del-room="${r.id}">✕</button></span>`;
+        return `<span class="room-chip ${r.id === state.activeRoomId ? "active" : ""}"><button type="button" class="room-chip-select" data-room-id="${r.id}"><span>${escapeHtml(icon)}</span><span>${escapeHtml(r.name)}</span><small style="color:var(--text-muted);">(${count})</small></button><button type="button" class="room-chip-del" data-del-room="${r.id}">✕</button></span>`;
       });
 
       listEl.querySelectorAll("[data-room-id]").forEach((btn) => btn.addEventListener("click", () => { state.activeRoomId = btn.dataset.roomId; localStorage.setItem(KEYS.room, state.activeRoomId); renderRooms(); renderTasks(); renderPalaceTree(); }));
@@ -1432,7 +1464,7 @@
             </div>
           </div>
           <div class="meta">
-            ${room ? `<span>${escapeHtml(room.icon || "🏛️")} ${escapeHtml(room.name)}</span>` : ""}
+            ${room ? `<span>${escapeHtml(resolveRoomIcon(room))} ${escapeHtml(room.name)}</span>` : ""}
             ${t.locus ? `<span>📍 ${escapeHtml(t.locus)}</span>` : ""}<span>${prioLabel}</span>
             ${t.repeat_mode && t.repeat_mode !== "none" ? `<span>🔁 ${escapeHtml(t.repeat_mode)}</span>` : ""}
             ${t.due_date ? `<span>📅 ${escapeHtml(t.due_date)}${t.due_time ? " " + escapeHtml(t.due_time) : ""}</span>` : ""}
@@ -1834,7 +1866,6 @@
       const p = state.coachProfile;
       const low = userText.toLowerCase();
       const hasDumbbells = p.equipment.includes("haltères") || p.equipment.includes("kettlebell");
-      const hasBarOrGym = p.equipment.includes("barre") || p.equipment.includes("salle") || p.equipment.includes("banc");
       const hasBands = p.equipment.includes("élastiques");
       const hasPull = p.equipment.includes("traction");
       const avoidShoulder = p.injuries.includes("épaule");
@@ -1946,7 +1977,7 @@
       const txEl = $("budget-tx-list");
       renderList(txEl, items.filter((b) => cat === "all" || b.category === cat), `<small style="color:var(--text-muted);">Aucun mouvement sur cette période/catégorie.</small>`, (b) => {
         const rm = state.rooms.find((r) => r.id === b.roomId);
-        return `<div class="budget-row"><div><strong>${escapeHtml(b.label)}</strong><div class="meta"><span>${escapeHtml(b.date)}</span><span>${escapeHtml(b.category)}</span>${rm ? `<span>${escapeHtml(rm.icon || "🏛️")} ${escapeHtml(rm.name)}</span>` : ""}${b.recurring ? `<span>🔁 Fixe</span>` : ""}</div></div><div class="row"><span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span><button type="button" class="danger" data-del-budget="${b.id}" style="padding:4px 8px;font-size:0.76rem;min-height:30px;">✕</button></div></div>`;
+        return `<div class="budget-row"><div><strong>${escapeHtml(b.label)}</strong><div class="meta"><span>${escapeHtml(b.date)}</span><span>${escapeHtml(b.category)}</span>${rm ? `<span>${escapeHtml(resolveRoomIcon(rm))} ${escapeHtml(rm.name)}</span>` : ""}${b.recurring ? `<span>🔁 Fixe</span>` : ""}</div></div><div class="row"><span class="${b.type === "income" ? "amt-in" : "amt-out"}">${b.type === "income" ? "+" : "-"}${Number(b.amount).toFixed(2)} €</span><button type="button" class="danger" data-del-budget="${b.id}" style="padding:4px 8px;font-size:0.76rem;min-height:30px;">✕</button></div></div>`;
       });
       txEl.querySelectorAll("[data-del-budget]").forEach((btn) => btn.addEventListener("click", () => { state.budgetItems = state.budgetItems.filter((x) => x.id !== btn.dataset.delBudget); persist(renderBudget, renderRecapBanner); }));
     }
@@ -1957,7 +1988,7 @@
         const mine = state.user && (m.author_id || m.sender_id) === state.user.id, rm = state.rooms.find((r) => r.id === m.room_id);
         const hr = m.created_at ? new Date(m.created_at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "";
         const txt = m.content ?? m.body ?? "";
-        return `<div class="msg ${mine ? "mine" : ""}"><div>${escapeHtml(txt)}</div><small>${rm ? escapeHtml(rm.icon || "🏛️") + " " + escapeHtml(rm.name) + " • " : ""}${escapeHtml(hr)}</small></div>`;
+        return `<div class="msg ${mine ? "mine" : ""}"><div>${escapeHtml(txt)}</div><small>${rm ? escapeHtml(resolveRoomIcon(rm)) + " " + escapeHtml(rm.name) + " • " : ""}${escapeHtml(hr)}</small></div>`;
       });
       box.scrollTop = box.scrollHeight;
     }
@@ -1974,7 +2005,7 @@
         if (!q) { resultsEl.classList.add("hidden"); return; }
         const hits = [];
         state.tasks.forEach((t) => { if (`${t.title} ${t.locus || ""} ${t.note || ""}`.toLowerCase().includes(q)) hits.push({ kind: "Tâche", title: t.title, sub: getSpaceLabel(t.space_id), go: () => openQuickEditModal(t.id) }); });
-        state.rooms.forEach((r) => { if (`${r.icon || ""} ${r.name}`.toLowerCase().includes(q)) hits.push({ kind: "Pièce", title: `${r.icon || "🏛️"} ${r.name}`, sub: getSpaceLabel(r.space_id), go: () => { state.activeSpaceId = r.space_id; state.activeRoomId = r.id; localStorage.setItem(KEYS.space, r.space_id); localStorage.setItem(KEYS.room, r.id); switchTab("palais"); renderAll(); } }); });
+        state.rooms.forEach((r) => { const ic = resolveRoomIcon(r); if (`${ic} ${r.name}`.toLowerCase().includes(q)) hits.push({ kind: "Pièce", title: `${ic} ${r.name}`, sub: getSpaceLabel(r.space_id), go: () => { state.activeSpaceId = r.space_id; state.activeRoomId = r.id; localStorage.setItem(KEYS.space, r.space_id); localStorage.setItem(KEYS.room, r.id); switchTab("palais"); renderAll(); } }); });
         state.mindmaps.forEach((m) => { const nm = (m.nodes || []).find((n) => String(n.label || "").toLowerCase().includes(q)); if (String(m.title || "").toLowerCase().includes(q) || nm) hits.push({ kind: "Carte 3D", title: m.title, sub: nm ? `Nœud : ${nm.label}` : getSpaceLabel(m.space_id), go: () => { state.activeSpaceId = m.space_id; state.activeMindmapId = m.id; switchTab("mindmap"); renderMindmaps(); } }); });
         state.budgetItems.forEach((b) => { if (`${b.label} ${b.category}`.toLowerCase().includes(q)) hits.push({ kind: "Budget", title: `${b.label} (${Number(b.amount).toFixed(2)} €)`, sub: `${b.category} • ${b.date}`, go: () => { switchTab("budget"); renderBudget(); } }); });
 
@@ -2042,10 +2073,23 @@
     $("tree-show-done").addEventListener("change", renderPalaceTree);
     $("btn-toggle-tree").addEventListener("click", () => { const h = $("palace-tree-wrap").classList.toggle("hidden"); $("btn-toggle-tree").textContent = h ? "Afficher" : "Masquer"; });
 
+    let roomIconManuallyEdited = false;
+    $("room-icon").addEventListener("input", () => {
+      const val = $("room-icon").value.trim();
+      roomIconManuallyEdited = val.length > 0 && val !== "🏛️";
+    });
+    $("room-name").addEventListener("input", (e) => {
+      if (roomIconManuallyEdited) return;
+      $("room-icon").value = inferRoomIcon(e.target.value);
+    });
+
     $("room-form").addEventListener("submit", async (e) => {
       e.preventDefault(); const name = $("room-name").value.trim(); if (!name) return;
-      const room = { id: crypto.randomUUID(), space_id: state.activeSpaceId, name, icon: $("room-icon").value.trim() || "🏛️", created_at: new Date().toISOString() };
-      state.rooms.push(room); state.activeRoomId = room.id; localStorage.setItem(KEYS.room, room.id); $("room-name").value = "";
+      const chosenIcon = $("room-icon").value.trim();
+      const icon = (!chosenIcon || chosenIcon === "🏛️") ? inferRoomIcon(name) : chosenIcon;
+      const room = { id: crypto.randomUUID(), space_id: state.activeSpaceId, name, icon, created_at: new Date().toISOString() };
+      state.rooms.push(room); state.activeRoomId = room.id; localStorage.setItem(KEYS.room, room.id);
+      $("room-name").value = ""; $("room-icon").value = "🏛️"; roomIconManuallyEdited = false;
       persist(renderAll); await enqueueOp({ action: "insert", table: "palace_rooms", payload: room }); showToast("Pièce ajoutée");
     });
 
