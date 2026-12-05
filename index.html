@@ -253,7 +253,10 @@
     .progress-track { width: 100%; height: 12px; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border); overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); border-radius: 999px; transition: width 0.35s ease; }
     .coach-box { background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface)); border: 1px solid var(--accent); border-radius: calc(var(--radius) * 0.85); padding: 12px 14px; display: grid; gap: 6px; font-size: 0.86rem; }
-    .coach-chat-log { max-height: 280px; overflow-y: auto; display: grid; gap: 8px; padding: 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
+    .coach-quick-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .coach-quick-btn { padding: 6px 10px; font-size: 0.78rem; min-height: 34px; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border); }
+    .coach-quick-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .coach-chat-log { max-height: 290px; overflow-y: auto; display: grid; gap: 8px; padding: 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
 
     .sleep-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; height: 112px; padding: 10px 8px 4px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
     .sleep-bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; min-width: 0; }
@@ -597,14 +600,22 @@
           </div>
         </div>
         <div class="col">
+          <div id="coach-quick-bar" class="coach-quick-bar">
+            <button type="button" class="coach-quick-btn" data-coach-prompt="Je veux courir : footing endurance fondamentale 35 min">🏃 Footing 35m</button>
+            <button type="button" class="coach-quick-btn" data-coach-prompt="Séance course fractionné 30 min">⚡ Fractionné</button>
+            <button type="button" class="coach-quick-btn" data-coach-prompt="Sortie longue course 50 min allure souple">🛤️ Sortie longue</button>
+            <button type="button" class="coach-quick-btn" data-coach-prompt="Séance renfo 35 min adaptée à mon matériel">💪 Renfo ciblé</button>
+            <button type="button" class="coach-quick-btn" data-coach-prompt="Routine mobilité et récupération active 12 min">🧘 Mobilité 12m</button>
+            <button type="button" class="coach-quick-btn" data-coach-prompt="Fais-moi un programme sur la semaine">📅 Programme semaine</button>
+          </div>
           <div id="sport-chat-log" class="coach-chat-log"></div>
           <form id="sport-chat-form" class="row">
-            <input id="sport-chat-input" type="text" required placeholder="Ex. : Séance 35 min haltères 12kg + élastiques, douleur épaule droite, focus dos/pecs..." style="flex:1;" />
+            <input id="sport-chat-input" type="text" required placeholder="Ex. : Je veux courir 35 min, fractionné, renfo haltères + élastiques, douleur épaule..." style="flex:1;" />
             <button type="submit" class="primary">Envoyer</button>
           </form>
         </div>
         <form id="workout-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
-          <input id="wf-title" type="text" required placeholder="Exercice (ex. Développé haltères, Tractions...)" style="flex:2;min-width:150px;" />
+          <input id="wf-title" type="text" required placeholder="Exercice (ex. Développé haltères, Tractions, Footing...)" style="flex:2;min-width:150px;" />
           <input id="wf-sets" type="number" min="1" max="12" value="4" style="width:74px;" />
           <span style="font-size:0.82rem;color:var(--text-muted);">séries ×</span>
           <input id="wf-reps" type="number" min="1" max="100" value="10" style="width:76px;" />
@@ -866,7 +877,7 @@
       ],
       coachProfile: {
         equipment: [], weightKg: null, heightCm: null, goal: "",
-        daysPerWeek: null, sessionMin: null, injuries: [], focusAreas: []
+        daysPerWeek: null, sessionMin: null, injuries: [], focusAreas: [], lastMode: ""
       },
       coachChat: [], activeMindmapId: null, selectedNodeId: null, linkSourceNodeId: null,
       queue: loadInitialQueue(),
@@ -1747,8 +1758,10 @@
     }
 
     function formatCoachContextBadge() {
-      const p = state.coachProfile;
+      const p = state.coachProfile || {};
       const parts = [];
+      if (p.lastMode) parts.push(p.lastMode);
+      if (p.goal) parts.push(p.goal);
       if (p.weightKg) parts.push(`${p.weightKg} kg`);
       if (p.heightCm) parts.push(`${p.heightCm} cm`);
       if (p.daysPerWeek) parts.push(`${p.daysPerWeek}j/sem`);
@@ -1756,6 +1769,32 @@
       if (Array.isArray(p.equipment) && p.equipment.length) parts.push(p.equipment.join(", "));
       if (Array.isArray(p.injuries) && p.injuries.length) parts.push(`⚠️ ${p.injuries.join(", ")}`);
       return parts.length ? "Profil : " + parts.join(" • ") : "Profil : en construction";
+    }
+
+    async function createTaskFromCoachText(rawText) {
+      const firstLine = String(rawText || "").split("\n").map((l) => l.trim()).find((l) => l && !l.startsWith("Science ")) || "Séance Coach Sport";
+      const cleanTitle = firstLine.replace(/^[•\-\d.)\s]+/, "").slice(0, 90);
+      const task = sanitizeTaskPayload({
+        id: crypto.randomUUID(),
+        space_id: state.activeSpaceId,
+        room_id: state.activeRoomId || null,
+        title: cleanTitle,
+        locus: "Coach Sport",
+        priority: "normal",
+        repeat_mode: "none",
+        due_date: todayISO(),
+        due_time: null,
+        note: "",
+        subtasks: [],
+        done: false,
+        created_by: state.user?.id || null,
+        updated_at: new Date().toISOString()
+      });
+      writeTaskMeta(task, { durationMin: Number(state.coachProfile.sessionMin || 40), cleanNote: rawText.slice(0, 500) });
+      state.tasks.unshift(task);
+      persist(renderAll);
+      await enqueueOp({ action: "insert", table: "palace_tasks", payload: task });
+      showToast("Séance ajoutée aux tâches du jour");
     }
 
     function renderVitalite() {
@@ -1808,11 +1847,22 @@
       if (!state.coachChat.length) {
         state.coachChat.push({
           from: "coach",
-          text: "Coach prêt. Indique-moi ton contexte (matériel, durée dispo, fréquence/semaine, poids/taille, zones ciblées ou douleurs) et ce que tu veux aujourd'hui (séance du jour, split semaine, adaptation d'un exo, mobilité)."
+          text: "Coach local prêt (sans IA externe, 100 % privé). Dis-moi ce que tu veux : courir (footing, fractionné, sortie longue), renfo / calisthénie, mobilité, ou un programme sur la semaine — avec tes contraintes (durée, matériel, douleurs, sommeil)."
         });
       }
       const chatLog = $("sport-chat-log");
-      chatLog.innerHTML = state.coachChat.map((m) => `<div class="msg ${m.from === "user" ? "mine" : ""}"><strong>${m.from === "user" ? "Toi" : "🏋️ Coach"}</strong><div>${escapeHtml(m.text)}</div></div>`).join("");
+      chatLog.innerHTML = state.coachChat.map((m, idx) => {
+        const actionBtn = m.from === "coach" && idx > 0
+          ? `<div style="margin-top:6px;"><button type="button" data-coach-to-task="${idx}" style="padding:3px 8px;font-size:0.74rem;min-height:28px;">→ Ajouter aux tâches</button></div>`
+          : "";
+        return `<div class="msg ${m.from === "user" ? "mine" : ""}"><strong>${m.from === "user" ? "Toi" : "🏋️ Coach"}</strong><div>${escapeHtml(m.text)}</div>${actionBtn}</div>`;
+      }).join("");
+      chatLog.querySelectorAll("[data-coach-to-task]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const msgObj = state.coachChat[Number(btn.dataset.coachToTask)];
+          if (msgObj) createTaskFromCoachText(msgObj.text);
+        });
+      });
       chatLog.scrollTop = chatLog.scrollHeight;
 
       const wkList = $("workouts-list");
@@ -1822,7 +1872,7 @@
     }
 
     function updateCoachProfileFromText(text) {
-      const p = state.coachProfile, low = text.toLowerCase();
+      const p = state.coachProfile, low = String(text || "").toLowerCase();
       const wm = low.match(/(\d{2,3}(?:[.,]\d)?)\s*kg/);
       const hm = low.match(/(\d{3})\s*cm/);
       const dm = low.match(/(\d)\s*(?:j|jours|séances|seances)\s*(?:\/|\s*par\s*|\s*la\s*)?\s*sem/);
@@ -1836,35 +1886,117 @@
       const eqMap = [
         ["haltères", /halt[èe]r/i], ["barre", /\bbarre\b/i], ["banc", /\bbanc\b/i],
         ["élastiques", /élast|elast|bande/i], ["kettlebell", /kettle/i],
-        ["traction", /tract|pull-?up|barre de traction/i], ["poids du corps", /poids du corps|calisth|sans mat[ée]riel|maison/i], ["salle", /\bsalle\b|machine|poulie/i]
+        ["traction", /tract|pull-?up|barre de traction/i],
+        ["poids du corps", /poids du corps|calisth|sans mat[ée]riel|maison/i],
+        ["salle", /\bsalle\b|machine|poulie/i]
       ];
       eqMap.forEach(([label, rx]) => { if (rx.test(low) && !p.equipment.includes(label)) p.equipment.push(label); });
 
       const injMap = [
         ["épaule", /[ée]paule|coiffe/i], ["genou", /genou|rotule/i],
-        ["dos / lombaires", /\bdos\b|lombaire|sciatique/i], ["poignet", /poignet/i], ["nuque", /nuque|cou\b|cervical/i]
+        ["dos / lombaires", /\bdos\b|lombaire|sciatique/i], ["poignet", /poignet/i],
+        ["cheville / tendon d'achille", /cheville|achille|mollet/i], ["nuque", /nuque|cou\b|cervical/i]
       ];
       injMap.forEach(([label, rx]) => { if (rx.test(low) && !p.injuries.includes(label)) p.injuries.push(label); });
 
       const areaMap = [
         ["dos", /\bdos\b|tirage|rowing/i], ["pectoraux", /pec|pouss[ée]e|d[ée]velopp/i],
         ["jambes", /jambe|quad|ischio|fessier|squat/i], ["épaules", /[ée]paule|delto/i],
-        ["bras", /bras|biceps|triceps/i], ["abdos / core", /abdo|gainage|core/i], ["cardio", /cardio|hiit|endurance|condition/i]
+        ["bras", /bras|biceps|triceps/i], ["abdos / core", /abdo|gainage|core/i],
+        ["cardio", /cardio|hiit|endurance|courir|footing|run/i]
       ];
       const detectedAreas = areaMap.filter(([, rx]) => rx.test(low)).map(([label]) => label);
       if (detectedAreas.length) p.focusAreas = detectedAreas;
 
+      if (/courir|footing|jog|run\b|fractionn|sortie longue|endurance fondamentale|5\s*k|10\s*k|semi|allure/i.test(low)) {
+        p.lastMode = "Course à pied";
+        if (!p.goal) p.goal = "Endurance & course";
+      } else if (/renfo|muscu|calisth|force|masse|hypertroph/i.test(low)) {
+        p.lastMode = "Renfo / Force";
+      } else if (/mobilit|souplesse|[ée]tirement|r[ée]cup/i.test(low)) {
+        p.lastMode = "Mobilité / Récup";
+      }
+
       if (/prise de masse|masse|hypertrophie|volume/i.test(low)) p.goal = "Prise de masse / volume";
       else if (/perte de gras|s[èe]che|maigrir|affiner|poids/i.test(low)) p.goal = "Perte de masse grasse / recomposition";
       else if (/force/i.test(low)) p.goal = "Gain de force";
-      else if (/endurance|cardio|souffle/i.test(low)) p.goal = "Endurance & cardio";
+      else if (/endurance|cardio|souffle|courir|footing/i.test(low)) p.goal = "Endurance & cardio";
       else if (/mobilit[ée]|souplesse|raideur/i.test(low)) p.goal = "Mobilité & souplesse";
+    }
+
+    function buildRunningReply(userText, dur, fatigueLowSleep) {
+      const low = String(userText || "").toLowerCase();
+      const isInterval = /fractionn|intervalles|vma|fartlek|tempo|seuil/i.test(low);
+      const isLongRun = /sortie longue|longue|endurance fondamentale|ef\b|footing long/i.test(low);
+      const isRunWalk = /débutant|debutant|reprise|marche|doucement|tranquille|souple/i.test(low) && !isInterval && !isLongRun;
+
+      const todayWater = (state.waterLogs || []).filter((w) => w.date === todayISO()).reduce((s, w) => s + Number(w.ml || 0), 0);
+      const hydrationTip = todayWater < 1000
+        ? `Hydratation : ${todayWater} ml aujourd'hui — bois 200–250 ml d'eau avant de partir.`
+        : `Hydratation : ${todayWater} ml enregistrés aujourd'hui, bon repère de départ.`;
+
+      if (fatigueLowSleep && isInterval) {
+        return [
+          `🏃 Séance Course (${dur} min) — Basculée en endurance douce (sommeil récent court)`,
+          "Science de l'entraînement : un sommeil insuffisant réduit la tolérance à l'intensité élevée et la récupération neuromusculaire ; mieux vaut privilégier l'endurance fondamentale.",
+          "1. Échauffement (8 min) : marche active puis footing très lent",
+          `2. Corps de séance (${Math.max(12, dur - 13)} min) : allure conversationnelle (tu peux parler en phrases complètes sans essoufflement marqué)`,
+          "3. Retour au calme (5 min) : marche lente + respiration calme",
+          hydrationTip
+        ].join("\n");
+      }
+
+      if (isInterval) {
+        const warm = 8, cool = 6, workBlock = Math.max(10, dur - warm - cool);
+        const reps = workBlock >= 22 ? 8 : 6;
+        return [
+          `⚡ Séance Course — Fractionné calibré (${dur} min)`,
+          "Science de l'entraînement : l'alternance d'efforts soutenus mais contrôlés et de récupérations actives améliore la capacité aérobie et l'économie de course sans épuisement inutile.",
+          `1. Échauffement (${warm} min) : footing souple + 3 lignes droites progressives de 15s (relâchées)`,
+          `2. Bloc principal (${workBlock} min) : ${reps} × (1 min 30 effort actif contrôlé / 1 min 30 trot ou marche active)`,
+          `3. Retour au calme (${cool} min) : footing très léger puis marche`,
+          hydrationTip
+        ].join("\n");
+      }
+
+      if (isLongRun) {
+        const totalMin = Math.max(dur, 45);
+        return [
+          `🛤️ Séance Course — Sortie Longue / Endurance Fondamentale (${totalMin} min)`,
+          "Science de l'entraînement : l'endurance fondamentale (allure conversationnelle) développe la densité capillaire et mitochondriale avec un coût de récupération bas.",
+          "1. Départ progressif (10 min) : allure très douce pour laisser chauffer tendons, articulations et système cardio",
+          `2. Cœur de sortie (${totalMin - 15} min) : allure aisée et régulière (capable de parler en phrases complètes)`,
+          "3. Fin de séance (5 min) : relâchement progressif + marche",
+          hydrationTip
+        ].join("\n");
+      }
+
+      if (isRunWalk) {
+        return [
+          `🚶‍♂️🏃 Séance Course — Progressivité marche / course (${dur} min)`,
+          "Science de l'entraînement : la progressivité et l'alternance marche/course limitent les pics d'impact sur les tendons et articulations tout en construisant la base d'endurance.",
+          "1. Échauffement (5 min) : marche dynamique + mobilité chevilles et hanches",
+          `2. Corps de séance (${Math.max(10, dur - 10)} min) : 5 à 6 cycles de 2 min de course souple / 2 min de marche active`,
+          "3. Retour au calme (5 min) : marche lente + respiration ample",
+          hydrationTip
+        ].join("\n");
+      }
+
+      return [
+        `🏃 Séance Course — Endurance Fondamentale (${dur} min)`,
+        "Science de l'entraînement : l'endurance fondamentale (allure conversationnelle, effort modéré) renforce la base cardio-respiratoire et la tolérance aux impacts avec une récupération rapide.",
+        "1. Échauffement (6 min) : marche rapide puis footing très souple",
+        `2. Corps de séance (${Math.max(10, dur - 11)} min) : course régulière en aisance respiratoire (tu peux parler en phrases complètes)`,
+        "3. Retour au calme (5 min) : trottinement léger puis marche",
+        hydrationTip
+      ].join("\n");
     }
 
     function buildContextualWorkoutReply(userText) {
       updateCoachProfileFromText(userText);
       const p = state.coachProfile;
-      const low = userText.toLowerCase();
+      const low = String(userText || "").toLowerCase();
+
       const hasDumbbells = p.equipment.includes("haltères") || p.equipment.includes("kettlebell");
       const hasBands = p.equipment.includes("élastiques");
       const hasPull = p.equipment.includes("traction");
@@ -1874,38 +2006,49 @@
 
       const recentW = state.workouts.slice(0, 3).map((w) => `${w.title} (${w.sets}×${w.reps} @ ${w.weight}kg)`).join(", ");
       const lastSleep = state.sleepLogs[state.sleepLogs.length - 1];
-      const fatigueNote = lastSleep && lastSleep.hours < 6.5 ? `Sommeil récent court (${lastSleep.hours}h) : garde 1–2 reps en réserve (RPE 7–8) et évite l'échec musculaire.` : "";
+      const fatigueLowSleep = !!(lastSleep && Number(lastSleep.hours) < 6.5);
+      const fatigueNote = fatigueLowSleep
+        ? `Sommeil récent court (${lastSleep.hours}h) : vise RIR 2–3 (2–3 répétitions en réserve) et évite l'échec musculaire.`
+        : "Repère d'intensité : RIR 1–3 (1 à 3 répétitions en réserve) pour stimuler la progression sans fatigue excessive.";
+
+      const isRunningRequest = /courir|footing|jog|run\b|fractionn|sortie longue|endurance fondamentale|ef\b|5\s*k|10\s*k|semi|allure/i.test(low)
+        || (p.lastMode === "Course à pied" && !/muscu|halt[èe]r|pompe|traction|banc|squat|renfo/i.test(low));
+
+      const dur = p.sessionMin || (low.includes("rapide") || low.includes("court") ? 20 : 40);
+
+      if (isRunningRequest) {
+        return buildRunningReply(userText, dur, fatigueLowSleep);
+      }
 
       if (/semaine|programme|planning|split|jours/i.test(low)) {
         const days = p.daysPerWeek || 3;
-        const dur = p.sessionMin || 40;
         const lines = Array.from({ length: days }, (_, idx) => {
           const n = idx + 1;
           if (days <= 3) {
-            return `• Séance ${n} (${dur} min) — Full Body : 1 poussée, 1 tirage, 1 jambes/hanche, 1 core${avoidBack ? " (anti-extension gainage)" : ""}.`;
+            return `• Séance ${n} (${dur} min) — Full Body : 1 poussée, 1 tirage, 1 jambes/hanche, 1 gainage${avoidBack ? " neutre" : ""} + 5 min mobilité.`;
           }
-          return `• Séance ${n} (${dur} min) — ${n % 2 === 1 ? "Haut du corps (Poussée + Tirage + Bras)" : "Bas du corps + Gainage + Cardio léger"}`;
+          return `• Séance ${n} (${dur} min) — ${n % 2 === 1 ? "Haut du corps (Poussée + Tirage + Core)" : "Bas du corps / Course souple + Mobilité"}`;
         });
         return [
-          `Programme sur ${days} séance(s)/semaine (${dur} min) adapté à ton contexte :`,
+          `📅 Programme sur ${days} séance(s)/semaine (${dur} min)`,
+          "Science de l'entraînement : répartir le volume hebdomadaire avec des jours de récupération favorise la surcompensation et limite la fatigue cumulée.",
           ...lines,
-          p.injuries.length ? `Adaptation articulaire (${p.injuries.join(", ")}) intégrée.` : "",
-          fatigueNote,
-          "Précise si tu veux le détail d'une séance précise (ex. « détail séance 1 »)."
+          p.injuries.length ? `Adaptations articulaires prises en compte : ${p.injuries.join(", ")}.` : "",
+          fatigueNote
         ].filter(Boolean).join("\n");
       }
 
       if (/mobilit[ée]|[ée]chauff|stretching|raideur|douleur/i.test(low) && !/s[ée]ance|programme/i.test(low)) {
         return [
-          `Routine ciblée (${p.injuries.length ? p.injuries.join(", ") : "mobilité générale"}) — 10 min :`,
-          "• 2 min respiration diaphragmatique + relâchement cervical/épaules",
-          avoidBack ? "• 3 min chat-vache doux + bird-dog sans cambrer les lombaires" : "• 3 min rotations thoraciques + fentes dynamiques avec ouverture de hanche",
-          avoidShoulder ? "• 3 min élévations d'épaules contrôlées + rotations externes bras collés (sans douleur)" : "• 3 min cercles d'épaules + étirement pectoraux sur montant de porte",
-          "• 2 min posture de l'enfant / décompression"
+          `🧘 Routine mobilité & récupération (${Math.min(20, Math.max(10, dur))} min)`,
+          "Science de la récupération : la mobilité active sur une amplitude confortable sans douleur favorise la fluidité articulaire et la détente du système nerveux.",
+          "• 2 min respiration lente (expiration plus longue que l'inspiration)",
+          avoidBack ? "• 3 min chat-vache doux + bird-dog contrôlé sans creuser le bas du dos" : "• 3 min rotations thoraciques + fentes dynamiques ouverture de hanche",
+          avoidShoulder ? "• 3 min mouvements d'épaule doux sans douleur" : "• 3 min cercles d'épaules + ouverture thoracique",
+          "• 3 min posture de relâchement / décompression"
         ].join("\n");
       }
 
-      const dur = p.sessionMin || (low.includes("rapide") || low.includes("court") ? 20 : 40);
       const setsCount = dur <= 20 ? 3 : 4;
       const exos = [];
 
@@ -1914,23 +2057,23 @@
       const wantsPull = p.focusAreas.includes("dos") || p.focusAreas.includes("bras") || !p.focusAreas.length;
 
       if (wantsLegs) {
-        if (avoidKnee) exos.push(`${setsCount} × 12–15 hip thrust / pont fessier au sol (repos 75s)`);
+        if (avoidKnee) exos.push(`${setsCount} × 12–15 pont fessier / hip thrust au sol (repos 75s)`);
         else if (hasDumbbells) exos.push(`${setsCount} × 10–12 goblet squat ou fentes arrière haltères (repos 90s)`);
         else exos.push(`${setsCount} × 12–15 squat tempo contrôlé (3s descente) ou fentes (repos 75s)`);
       }
 
       if (wantsPush) {
-        if (avoidShoulder) exos.push(`${setsCount} × 12–15 pompes surélevées mains sur support bas (repos 75s)`);
+        if (avoidShoulder) exos.push(`${setsCount} × 12–15 pompes mains surélevées (repos 75s)`);
         else if (hasDumbbells) exos.push(`${setsCount} × 8–12 développé haltères ou élévations latérales contrôlées (repos 90s)`);
-        else if (hasBands) exos.push(`${setsCount} × 12–15 développé / poussée élastique (repos 75s)`);
+        else if (hasBands) exos.push(`${setsCount} × 12–15 poussée élastique contrôlée (repos 75s)`);
         else exos.push(`${setsCount} × 8–15 pompes (sur genoux ou pieds selon niveau, repos 75s)`);
       }
 
       if (wantsPull) {
         if (hasPull) exos.push(`${setsCount} × 6–10 tractions ou tirage horizontal (repos 90s)`);
-        else if (hasDumbbells) exos.push(`${setsCount} × 10–12 rowing 1 bras haltère avec appui main (repos 90s)`);
+        else if (hasDumbbells) exos.push(`${setsCount} × 10–12 rowing 1 bras haltère avec appui (repos 90s)`);
         else if (hasBands) exos.push(`${setsCount} × 12–15 tirage horizontal élastique (repos 75s)`);
-        else exos.push(`${setsCount} × 12–15 superman / tirage serviette ou table basse solide (repos 75s)`);
+        else exos.push(`${setsCount} × 12–15 superman / tirage serviette ou table solide (repos 75s)`);
       }
 
       if (dur >= 30 || p.focusAreas.includes("abdos / core")) {
@@ -1950,7 +2093,7 @@
         fatigueNote
       ].filter(Boolean).join(" • ");
 
-      return `${header}\n\n${exos.map((e, i) => `${i + 1}. ${e}`).join("\n")}\n\nAjuste si besoin : indique-moi ton ressenti, un exercice à remplacer ou une contrainte de temps/matériel.`;
+      return `${header}\n\nScience de l'entraînement : un volume calibré avec RIR 1–3 et un contrôle du tempo stimule l'adaptation musculaire tout en maîtrisant la fatigue nerveuse.\n\n${exos.map((e, i) => `${i + 1}. ${e}`).join("\n")}\n\nAjuste si besoin : indique-moi ton ressenti, un exercice à remplacer ou une contrainte de temps/matériel.`;
     }
 
     function replyFromCoach(userText) {
@@ -2277,9 +2420,12 @@
       persist(renderVitalite); showToast(`Nuit enregistrée (${hours} h)`);
     });
 
+    document.querySelectorAll("[data-coach-prompt]").forEach((btn) => {
+      btn.addEventListener("click", () => replyFromCoach(btn.dataset.coachPrompt));
+    });
     $("sport-chat-form").addEventListener("submit", (e) => { e.preventDefault(); const txt = $("sport-chat-input").value.trim(); if (!txt) return; $("sport-chat-input").value = ""; replyFromCoach(txt); });
     $("btn-coach-reset").addEventListener("click", () => {
-      state.coachProfile = { equipment: [], weightKg: null, heightCm: null, goal: "", daysPerWeek: null, sessionMin: null, injuries: [], focusAreas: [] };
+      state.coachProfile = { equipment: [], weightKg: null, heightCm: null, goal: "", daysPerWeek: null, sessionMin: null, injuries: [], focusAreas: [], lastMode: "" };
       state.coachChat = []; persist(renderVitalite); showToast("Coach réinitialisé");
     });
     $("workout-form").addEventListener("submit", (e) => {
