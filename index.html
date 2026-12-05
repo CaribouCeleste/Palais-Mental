@@ -136,18 +136,6 @@
       .recap-slides, .budget-kpis { grid-template-columns: 1fr; }
     }
 
-    body[data-ui-mode="mobile"] .cal-grid,
-    @media (max-width: 720px) {
-      .cal-grid { gap: 4px; }
-      .cal-cell { min-height: 54px; padding: 5px 3px; border-radius: 8px; align-items: center; text-align: center; }
-      .cal-day-top { justify-content: center; gap: 4px; }
-      .cal-day-num { font-size: 0.8rem; }
-      .free-badge { display: none; }
-      .free-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
-      .cal-tag { font-size: 0.62rem; padding: 1px 3px; }
-    }
-    .free-dot { display: none; }
-
     .focus-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(90deg, var(--accent-soft), var(--bg-surface)); border: 1px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; min-width: 0; }
     .focus-clock { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); min-width: 68px; }
     .focus-suggestion-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 10px; background: var(--bg-card); border: 1px dashed var(--accent); font-size: 0.82rem; color: var(--text); max-width: 100%; }
@@ -188,21 +176,68 @@
     .kanban-col { background: var(--bg-surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.85); padding: 10px; display: grid; gap: 8px; align-content: start; min-width: 0; }
     .kanban-col-head { font-size: 0.84rem; font-weight: 700; color: var(--accent); display: flex; justify-content: space-between; }
 
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    /* Agenda : Synthèse + Panneaux verticaux (Semaine) & Grille optimisée (Mois) */
+    .agenda-summary-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px;
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.85); padding: 10px 12px;
+    }
+    .agenda-kpi { display: grid; gap: 2px; }
+    .agenda-kpi small { font-size: 0.72rem; color: var(--text-muted); }
+    .agenda-kpi strong { font-size: 1rem; color: var(--accent); }
+
+    .week-panels { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .day-panel {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.85);
+      padding: 12px 14px; display: grid; gap: 8px;
+    }
+    .day-panel.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .day-panel.free { border-left: 4px solid var(--ok); }
+    .day-panel.busy { border-left: 4px solid var(--accent); }
+    .day-panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .day-panel-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.94rem; }
+    .day-status-pill { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .day-status-pill.free { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .day-status-pill.busy { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+    .day-ev-list { display: grid; gap: 6px; }
+    .day-ev-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 10px; border-radius: 9px; background: var(--bg-card); border: 1px solid var(--border); font-size: 0.85rem;
+    }
+    .day-ev-row.shared { border-left: 3px solid #f472b6; }
+    .day-ev-row.gcal { border-left: 3px solid #f59e0b; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
     .cal-head { text-align: center; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); padding: 4px 0; }
-    .cal-cell { min-height: 72px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; padding: 5px; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; cursor: pointer; min-width: 0; }
+    .cal-cell {
+      min-height: 76px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      text-align: left; cursor: pointer; min-width: 0;
+    }
     .cal-cell.other-month { opacity: 0.42; }
     .cal-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
     .cal-cell.selected { background: var(--accent-soft); border-color: var(--accent); }
     .cal-day-top { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 2px; }
-    .cal-day-num { font-size: 0.78rem; font-weight: 700; }
-    .free-badge { font-size: 0.6rem; padding: 1px 4px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); white-space: nowrap; }
+    .cal-day-num { font-size: 0.8rem; font-weight: 700; }
+    .free-badge { font-size: 0.62rem; padding: 1px 5px; border-radius: 999px; background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); white-space: nowrap; }
     .cal-dots { display: flex; flex-direction: column; gap: 2px; width: 100%; min-width: 0; }
-    .cal-tag { font-size: 0.65rem; padding: 1px 4px; border-radius: 4px; background: var(--accent-soft); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .cal-tag { font-size: 0.68rem; padding: 2px 5px; border-radius: 5px; background: var(--accent-soft); color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .cal-tag.shared { background: rgba(244, 114, 182, 0.22); border-left: 2px solid #f472b6; }
     .cal-tag.gcal { background: rgba(245, 158, 11, 0.2); border-left: 2px solid #f59e0b; }
-    .agenda-group { display: grid; gap: 8px; }
-    .agenda-group h4 { margin: 4px 0 0; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    .cal-mini-bar { display: flex; gap: 3px; flex-wrap: wrap; margin-top: auto; }
+    .cal-pip { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .cal-pip.shared { background: #f472b6; }
+    .cal-pip.gcal { background: #f59e0b; }
+    .cal-pip.free { background: var(--ok); }
+
+    body[data-ui-mode="mobile"] .cal-cell,
+    @media (max-width: 720px) {
+      .cal-grid { gap: 4px; }
+      .cal-cell { min-height: 54px; padding: 5px 4px; border-radius: 9px; align-items: center; text-align: center; }
+      .cal-day-top { justify-content: center; }
+      .cal-day-num { font-size: 0.82rem; }
+      .free-badge, .cal-dots { display: none; }
+      .cal-mini-bar { justify-content: center; }
+    }
 
     .mm-maps-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .mm-map-pill { padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; min-height: 34px; background: var(--bg-surface); border: 1px solid var(--border); }
@@ -219,7 +254,7 @@
     .progress-track { width: 100%; height: 12px; border-radius: 999px; background: var(--bg-surface); border: 1px solid var(--border); overflow: hidden; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); border-radius: 999px; transition: width 0.35s ease; }
     .coach-box { background: linear-gradient(135deg, var(--accent-soft), var(--bg-surface)); border: 1px solid var(--accent); border-radius: calc(var(--radius) * 0.85); padding: 12px 14px; display: grid; gap: 6px; font-size: 0.86rem; }
-    .coach-chat-log { max-height: 220px; overflow-y: auto; display: grid; gap: 8px; padding: 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
+    .coach-chat-log { max-height: 280px; overflow-y: auto; display: grid; gap: 8px; padding: 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
 
     .sleep-bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; height: 112px; padding: 10px 8px 4px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
     .sleep-bar-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; min-width: 0; }
@@ -235,7 +270,7 @@
     .amt-in { color: var(--ok); font-weight: 700; }
     .amt-out { color: #f87171; font-weight: 700; }
 
-    .chat-box { height: 260px; overflow-y: auto; display: grid; gap: 8px; padding: 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.85); }
+    .chat-box { height: 280px; overflow-y: auto; display: grid; gap: 8px; padding: 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: calc(var(--radius) * 0.85); align-content: start; }
     .msg { max-width: 88%; padding: 8px 11px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); font-size: 0.86rem; white-space: pre-line; }
     .msg.mine { justify-self: end; background: var(--accent-soft); border-color: var(--accent); }
     .msg small { display: block; color: var(--text-muted); font-size: 0.72rem; margin-top: 3px; }
@@ -403,13 +438,22 @@
       <div class="row" style="justify-content:space-between;">
         <strong>📅 Agenda commun & Google Calendar</strong>
         <div class="row">
-          <select id="agenda-view-mode"><option value="month" selected>Vue Mois</option><option value="week">Vue Semaine</option></select>
-          <select id="agenda-scope-filter"><option value="all" selected>Tout (Privé + Commun + Google)</option><option value="shared">Commun uniquement</option><option value="private">Privé uniquement</option></select>
+          <select id="agenda-view-mode">
+            <option value="week">Vue Semaine (Panneaux)</option>
+            <option value="month">Vue Mois</option>
+          </select>
+          <select id="agenda-scope-filter">
+            <option value="all" selected>Tout (Privé + Commun + Google)</option>
+            <option value="shared">Commun uniquement</option>
+            <option value="private">Privé uniquement</option>
+          </select>
           <button type="button" id="btn-refresh-gcal" style="font-size:0.82rem;">🔄 Sync iCal</button>
           <button type="button" id="btn-enable-notif" style="font-size:0.82rem;">🔔 Rappels</button>
           <button type="button" id="btn-export-ics" style="font-size:0.82rem;">Export .ics</button>
         </div>
       </div>
+
+      <div id="agenda-summary-bar" class="agenda-summary-bar"></div>
 
       <form id="quick-event-form" class="row" style="background:var(--bg-surface);padding:10px;border-radius:10px;border:1px solid var(--border);">
         <input id="qe-title" type="text" required placeholder="Nouvel événement / rendez-vous..." style="flex:2;min-width:150px;" />
@@ -422,19 +466,18 @@
       <div class="row" style="justify-content:space-between;">
         <div class="row">
           <button type="button" id="btn-cal-prev">◀</button>
-          <strong id="cal-period-label" style="min-width:140px;text-align:center;"></strong>
+          <strong id="cal-period-label" style="min-width:150px;text-align:center;"></strong>
           <button type="button" id="btn-cal-next">▶</button>
           <button type="button" id="btn-cal-today" style="font-size:0.82rem;">Aujourd'hui</button>
-          <span class="pill" style="font-size:0.74rem;">💚 Libre = journée dégagée</span>
         </div>
         <div class="row">
           <span id="cal-selected-day-label" style="font-size:0.84rem;color:var(--accent);"></span>
-          <button type="button" id="btn-cal-clear-day" class="hidden" style="font-size:0.78rem;padding:4px 8px;min-height:32px;">Voir tout</button>
+          <button type="button" id="btn-cal-clear-day" class="hidden" style="font-size:0.78rem;padding:4px 8px;min-height:32px;">Réinitialiser</button>
         </div>
       </div>
 
-      <div id="calendar-grid" class="cal-grid"></div>
-      <div id="agenda-list" class="col" style="margin-top:8px;"></div>
+      <div id="calendar-view-container"></div>
+      <div id="agenda-list" class="col" style="margin-top:4px;"></div>
     </section>
 
     <section id="tab-mindmap" class="card col hidden">
@@ -547,8 +590,9 @@
 
       <div class="card col span-all">
         <div class="row" style="justify-content:space-between;">
-          <strong>🏋️ Coach Sport (Chat écrit) & Suivi Musculation</strong>
+          <strong>🏋️ Coach Sport Adaptatif & Suivi Musculation</strong>
           <div class="row">
+            <span class="pill" id="coach-context-pill">Profil : en construction</span>
             <span class="pill hidden" id="rest-timer-pill" style="border-color:var(--warn);color:#fcd34d;">⏳ Repos : <span id="rest-timer-sec">90</span>s</span>
             <button type="button" id="btn-coach-reset" style="font-size:0.8rem;">↺ Réinitialiser le coach</button>
           </div>
@@ -556,7 +600,7 @@
         <div class="col">
           <div id="sport-chat-log" class="coach-chat-log"></div>
           <form id="sport-chat-form" class="row">
-            <input id="sport-chat-input" type="text" required placeholder="Réponds au coach (équipement, poids en kg, taille en cm, objectif)..." style="flex:1;" />
+            <input id="sport-chat-input" type="text" required placeholder="Ex. : Séance 35 min haltères 12kg + élastiques, douleur épaule droite, focus dos/pecs..." style="flex:1;" />
             <button type="submit" class="primary">Envoyer</button>
           </form>
         </div>
@@ -608,7 +652,10 @@
 
     <section id="tab-chat" class="grid-2 hidden">
       <div class="card col">
-        <strong>Chat de l'espace actif</strong>
+        <div class="row" style="justify-content:space-between;">
+          <strong>💬 Chat instantané de l'espace actif</strong>
+          <span class="pill" style="font-size:0.72rem;">⚡ Temps réel + synchro auto</span>
+        </div>
         <div id="chat-box" class="chat-box"></div>
         <form id="chat-form" class="row">
           <select id="chat-room-tag" style="max-width:160px;"><option value="">Sans pièce</option></select>
@@ -768,19 +815,10 @@
       try {
         const raw = JSON.parse(localStorage.getItem(KEYS.queue) || "[]");
         if (!Array.isArray(raw)) return [];
-        const cleaned = raw.filter((item) => {
-          if (item && item.table === "palace_messages" && item.action !== "delete" && item.payload && ("room_id" in item.payload)) {
-            return false;
-          }
-          return true;
-        });
-        if (cleaned.length !== raw.length) {
-          localStorage.setItem(KEYS.queue, JSON.stringify(cleaned));
-        }
+        const cleaned = raw.filter((item) => !(item && item.table === "palace_messages" && item.action !== "delete" && item.payload && ("room_id" in item.payload)));
+        if (cleaned.length !== raw.length) localStorage.setItem(KEYS.queue, JSON.stringify(cleaned));
         return cleaned;
-      } catch (_) {
-        return [];
-      }
+      } catch (_) { return []; }
     }
 
     const state = {
@@ -796,7 +834,10 @@
         { id: "r2", label: "10 min d'étirements / mobilité", doneDate: "", streak: 0 },
         { id: "r3", label: "Pause respiration / déconnexion", doneDate: "", streak: 0 }
       ],
-      coachProfile: { equipment: "", weightKg: null, heightCm: null, goal: "" },
+      coachProfile: {
+        equipment: [], weightKg: null, heightCm: null, goal: "",
+        daysPerWeek: null, sessionMin: null, injuries: [], focusAreas: []
+      },
       coachChat: [], activeMindmapId: null, selectedNodeId: null, linkSourceNodeId: null,
       queue: loadInitialQueue(),
       style: JSON.parse(localStorage.getItem(KEYS.style) || JSON.stringify({
@@ -805,7 +846,7 @@
         uiMode: isSmallScreen() ? "mobile" : "desktop"
       })),
       autoBackup: JSON.parse(localStorage.getItem(KEYS.autoBackup) || JSON.stringify({ enabled: true, lastSavedAt: null })),
-      realtimeChannel: null,
+      realtimeChannel: null, chatPollTimer: null,
       focus: { durationMin: 25, remainingSec: 25 * 60, running: false, taskTitle: "Session Focus prête", intervalId: null },
       restTimer: { remainingSec: 0, intervalId: null },
       breatheTimer: { intervalId: null, stepTimeout: null }
@@ -1002,7 +1043,15 @@
         });
         if (Array.isArray(c.tasks)) state.tasks = c.tasks.map(sanitizeTaskPayload);
         if (Array.isArray(c.rituals) && c.rituals.length) state.rituals = c.rituals;
-        if (c.coachProfile) state.coachProfile = { ...state.coachProfile, ...c.coachProfile };
+        if (c.coachProfile) {
+          state.coachProfile = {
+            ...state.coachProfile,
+            ...c.coachProfile,
+            equipment: Array.isArray(c.coachProfile.equipment) ? c.coachProfile.equipment : (c.coachProfile.equipment ? [c.coachProfile.equipment] : []),
+            injuries: Array.isArray(c.coachProfile.injuries) ? c.coachProfile.injuries : [],
+            focusAreas: Array.isArray(c.coachProfile.focusAreas) ? c.coachProfile.focusAreas : []
+          };
+        }
         if (Array.isArray(c.coachChat)) state.coachChat = c.coachChat;
       } catch (_) {}
     }
@@ -1033,6 +1082,57 @@
       $("last-backup-info").textContent = state.autoBackup.lastSavedAt
         ? "Dernière sauvegarde auto (IndexedDB) : " + new Date(state.autoBackup.lastSavedAt).toLocaleString("fr-FR")
         : "Dernière sauvegarde auto : aucune enregistrée.";
+    }
+
+    function normalizeMessageRow(m) {
+      const text = m.content ?? m.body ?? "";
+      return {
+        ...m,
+        author_id: m.author_id || m.sender_id,
+        sender_id: m.sender_id || m.author_id,
+        content: text,
+        body: text,
+        created_at: m.created_at || new Date().toISOString()
+      };
+    }
+
+    function mergeMessages(incomingRows) {
+      if (!Array.isArray(incomingRows) || !incomingRows.length) return;
+      const byId = new Map();
+      state.messages.forEach((m) => byId.set(m.id, normalizeMessageRow(m)));
+      incomingRows.forEach((row) => {
+        const norm = normalizeMessageRow(row);
+        const existing = byId.get(norm.id);
+        byId.set(norm.id, existing ? { ...existing, ...norm, room_id: norm.room_id || existing.room_id || null } : norm);
+      });
+      state.messages = Array.from(byId.values())
+        .sort((a, b) => String(a.created_at || "").localeCompare(String(b.created_at || "")))
+        .slice(-150);
+    }
+
+    async function pollMessages() {
+      if (!navigator.onLine || !state.user) return;
+      const { data, error } = await sb.from("palace_messages").select("*").order("created_at", { ascending: true }).limit(150);
+      if (!error && Array.isArray(data)) {
+        const prevLen = state.messages.length;
+        const prevLastId = state.messages[prevLen - 1]?.id || "";
+        mergeMessages(data);
+        const nextLen = state.messages.length;
+        const nextLastId = state.messages[nextLen - 1]?.id || "";
+        if (nextLen !== prevLen || nextLastId !== prevLastId) {
+          saveCache();
+          renderChat();
+        }
+      }
+    }
+
+    function startChatPolling() {
+      if (state.chatPollTimer) clearInterval(state.chatPollTimer);
+      state.chatPollTimer = setInterval(() => {
+        if (!$("tab-chat").classList.contains("hidden") || state.queue.length > 0) {
+          pollMessages();
+        }
+      }, 2500);
     }
 
     async function enqueueOp(op) {
@@ -1071,9 +1171,7 @@
           if (res && res.error) throw res.error;
         } catch (err) {
           console.error("Erreur synchro:", err);
-          if (item.table === "palace_messages" && err && (err.code === "PGRST204" || err.code === "23502")) {
-            continue;
-          }
+          if (item.table === "palace_messages" && err && (err.code === "PGRST204" || err.code === "23502")) continue;
           remaining.push(item);
         }
       }
@@ -1109,11 +1207,8 @@
       if (!rmRes.error && rmRes.data) state.rooms = rmRes.data;
       if (!tkRes.error && tkRes.data) state.tasks = tkRes.data.map(sanitizeTaskPayload);
       if (!mmRes.error && mmRes.data) state.mindmaps = mmRes.data;
-      if (!msgRes.error && msgRes.data) {
-        state.messages = msgRes.data.map((m) => {
-          const text = m.content ?? m.body ?? "";
-          return { ...m, author_id: m.author_id || m.sender_id, sender_id: m.sender_id || m.author_id, content: text, body: text };
-        });
+      if (!msgRes.error && Array.isArray(msgRes.data)) {
+        state.messages = msgRes.data.map(normalizeMessageRow);
       }
       saveCache(); renderAll();
     }
@@ -1152,8 +1247,20 @@
         .on("postgres_changes", { event: "*", schema: "public", table: "palace_rooms" }, fetchAllData)
         .on("postgres_changes", { event: "*", schema: "public", table: "palace_tasks" }, fetchAllData)
         .on("postgres_changes", { event: "*", schema: "public", table: "palace_mindmaps" }, fetchAllData)
-        .on("postgres_changes", { event: "*", schema: "public", table: "palace_messages" }, fetchAllData)
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "palace_messages" }, (payload) => {
+          if (payload?.new) { mergeMessages([payload.new]); saveCache(); renderChat(); }
+        })
+        .on("postgres_changes", { event: "UPDATE", schema: "public", table: "palace_messages" }, (payload) => {
+          if (payload?.new) { mergeMessages([payload.new]); saveCache(); renderChat(); }
+        })
+        .on("postgres_changes", { event: "DELETE", schema: "public", table: "palace_messages" }, (payload) => {
+          if (payload?.old?.id) {
+            state.messages = state.messages.filter((m) => m.id !== payload.old.id);
+            saveCache(); renderChat();
+          }
+        })
         .subscribe();
+      startChatPolling();
     }
 
     const getSpaceLabel = (id) => ({ "space-mine-a": "Mon Palais", "space-mine-b": "Son Palais", "space-shared": "Palais Commun" }[id] || "Palais");
@@ -1166,7 +1273,7 @@
       if (target === "planning") renderAgenda();
       if (target === "vitalite") renderVitalite();
       if (target === "budget") renderBudget();
-      if (target === "chat") renderActivityLog();
+      if (target === "chat") { renderChat(); renderActivityLog(); pollMessages(); }
     }
 
     function applyComfortModes() {
@@ -1389,47 +1496,120 @@
       return items.sort((a, b) => (a.due_date + (a.due_time || "99:99")).localeCompare(b.due_date + (b.due_time || "99:99")));
     }
 
+    function formatMinutesDuration(mins) {
+      const m = Number(mins || 0);
+      if (!m) return "0 min";
+      const h = Math.floor(m / 60), r = m % 60;
+      return h ? (r ? `${h}h${String(r).padStart(2, "0")}` : `${h}h`) : `${r} min`;
+    }
+
     function renderAgenda() {
       const viewSelect = $("agenda-view-mode");
-      if (!state.agendaManualView && isMobileView()) viewSelect.value = "week";
-      const viewMode = viewSelect.value, gridEl = $("calendar-grid"), listEl = $("agenda-list"), allItems = getAgendaItems(), today = todayISO();
-      const year = state.calCursor.getFullYear(), month = state.calCursor.getMonth(), cells = [];
+      if (!state.agendaManualView) {
+        viewSelect.value = isMobileView() ? "week" : "month";
+      }
+      const viewMode = viewSelect.value;
+      const container = $("calendar-view-container");
+      const listEl = $("agenda-list");
+      const summaryEl = $("agenda-summary-bar");
+      const allItems = getAgendaItems();
+      const today = todayISO();
+
+      const cur = new Date(state.calCursor);
+      cur.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
+      const weekStartStr = cur.toISOString().slice(0, 10);
+      const weekDays = Array.from({ length: 7 }, (_, i) => addDaysISO(weekStartStr, i));
+      const weekItems = allItems.filter((x) => weekDays.includes(x.due_date));
+      const weekMins = weekItems.reduce((s, x) => s + Number(x.durationMin || 60), 0);
+      const freeWeekCount = weekDays.filter((d) => !weekItems.some((x) => x.due_date === d)).length;
+
+      const focusDate = state.calSelectedDate || today;
+      const focusItems = allItems.filter((x) => x.due_date === focusDate);
+      const focusMins = focusItems.reduce((s, x) => s + Number(x.durationMin || 60), 0);
+
+      summaryEl.innerHTML = `
+        <div class="agenda-kpi"><small>Semaine (${weekDays[0].slice(5)} → ${weekDays[6].slice(5)})</small><strong>${weekItems.length} créneau(x) • ${formatMinutesDuration(weekMins)}</strong></div>
+        <div class="agenda-kpi"><small>Jours libres cette semaine</small><strong>${freeWeekCount} / 7 jour(s)</strong></div>
+        <div class="agenda-kpi"><small>Synthèse ${focusDate === today ? "Aujourd'hui" : focusDate}</small><strong>${focusItems.length ? `${focusItems.length} RDV • ${formatMinutesDuration(focusMins)}` : "💚 Journée libre"}</strong></div>
+      `;
 
       if (viewMode === "week") {
-        const cur = new Date(state.calCursor); cur.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
-        const startStr = cur.toISOString().slice(0, 10), endStr = addDaysISO(startStr, 6);
-        $("cal-period-label").textContent = `${startStr.slice(5)} → ${endStr.slice(5)}`;
-        for (let i = 0; i < 7; i++) { const dStr = addDaysISO(startStr, i); cells.push({ dateStr: dStr, dayNum: Number(dStr.slice(8, 10)), otherMonth: false }); }
+        $("cal-period-label").textContent = `Semaine du ${weekDays[0]} au ${weekDays[6]}`;
+        container.innerHTML = `<div class="week-panels">${weekDays.map((dStr) => {
+          const dayItems = allItems.filter((x) => x.due_date === dStr);
+          const dayMins = dayItems.reduce((s, x) => s + Number(x.durationMin || 60), 0);
+          const isFree = dayItems.length === 0;
+          const dLabel = new Date(dStr + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "short" });
+          return `
+            <div class="day-panel ${dStr === today ? "today" : ""} ${isFree ? "free" : "busy"}">
+              <div class="day-panel-head">
+                <div class="day-panel-title">
+                  <span>${escapeHtml(dLabel.charAt(0).toUpperCase() + dLabel.slice(1))}</span>
+                  <span class="day-status-pill ${isFree ? "free" : "busy"}">${isFree ? "Libre" : `${dayItems.length} • ${formatMinutesDuration(dayMins)}`}</span>
+                </div>
+                <button type="button" data-week-add="${dStr}" style="padding:4px 9px;font-size:0.76rem;min-height:30px;">+ Planifier</button>
+              </div>
+              <div class="day-ev-list">
+                ${isFree
+                  ? `<div style="font-size:0.82rem;color:var(--text-muted);">Aucun événement prévu — plage disponible.</div>`
+                  : dayItems.map((ev) => `
+                    <div class="day-ev-row ${ev.isGoogle ? "gcal" : ev.isShared ? "shared" : ""}">
+                      <div style="min-width:0;flex:1;">
+                        <strong>${ev.due_time ? escapeHtml(ev.due_time) + " — " : ""}${escapeHtml(ev.title)}</strong>
+                        <div class="meta"><span>${escapeHtml(ev.spaceLabel)}</span><span>⏱️ ${ev.durationMin || 60} min</span>${ev.done ? "<span>✅</span>" : ""}</div>
+                      </div>
+                      ${!ev.isGoogle ? `<button type="button" data-agenda-edit="${ev.id}" style="padding:4px 9px;font-size:0.76rem;min-height:30px;">Éditer</button>` : `<span class="pill">iCal</span>`}
+                    </div>`).join("")}
+              </div>
+            </div>`;
+        }).join("")}</div>`;
+
+        container.querySelectorAll("[data-week-add]").forEach((btn) => btn.addEventListener("click", () => {
+          $("qe-date").value = btn.dataset.weekAdd;
+          $("qe-title").focus();
+          showToast("Date sélectionnée : " + btn.dataset.weekAdd);
+        }));
+        container.querySelectorAll("[data-agenda-edit]").forEach((btn) => btn.addEventListener("click", () => openQuickEditModal(btn.dataset.agendaEdit)));
+        listEl.innerHTML = "";
       } else {
+        const year = state.calCursor.getFullYear(), month = state.calCursor.getMonth(), cells = [];
         $("cal-period-label").textContent = new Date(year, month, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
         const startOffset = (new Date(year, month, 1).getDay() + 6) % 7, daysInMonth = new Date(year, month + 1, 0).getDate(), prevDays = new Date(year, month, 0).getDate();
         for (let i = startOffset - 1; i >= 0; i--) { const d = prevDays - i; cells.push({ dateStr: new Date(year, month - 1, d).toISOString().slice(0, 10), dayNum: d, otherMonth: true }); }
         for (let d = 1; d <= daysInMonth; d++) cells.push({ dateStr: new Date(year, month, d).toISOString().slice(0, 10), dayNum: d, otherMonth: false });
         const rem = (7 - (cells.length % 7)) % 7;
         for (let d = 1; d <= rem; d++) cells.push({ dateStr: new Date(year, month + 1, d).toISOString().slice(0, 10), dayNum: d, otherMonth: true });
-      }
 
-      gridEl.innerHTML = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map((n) => `<div class="cal-head">${n}</div>`).join("") +
-        cells.map((c) => {
-          const dayItems = allItems.filter((x) => x.due_date === c.dateStr), isFree = !c.otherMonth && dayItems.length === 0;
-          const tags = dayItems.slice(0, 2).map((ev) => `<span class="cal-tag ${ev.isGoogle ? "gcal" : ev.isShared ? "shared" : ""}">${ev.due_time ? escapeHtml(ev.due_time) + " " : ""}${escapeHtml(ev.title)}</span>`).join("");
-          return `<button type="button" class="cal-cell ${c.otherMonth ? "other-month" : ""} ${c.dateStr === today ? "today" : ""} ${c.dateStr === state.calSelectedDate ? "selected" : ""}" data-cal-day="${c.dateStr}"><div class="cal-day-top"><span class="cal-day-num">${c.dayNum}</span>${isFree ? `<span class="free-badge">Libre</span><span class="free-dot" title="Libre"></span>` : ""}</div><div class="cal-dots">${tags}${dayItems.length > 2 ? `<span style="font-size:0.62rem;color:var(--text-muted);">+${dayItems.length - 2}</span>` : ""}</div></button>`;
+        container.innerHTML = `<div class="cal-grid">${["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].map((n) => `<div class="cal-head">${n}</div>`).join("") +
+          cells.map((c) => {
+            const dayItems = allItems.filter((x) => x.due_date === c.dateStr), isFree = !c.otherMonth && dayItems.length === 0;
+            const tags = dayItems.slice(0, 2).map((ev) => `<span class="cal-tag ${ev.isGoogle ? "gcal" : ev.isShared ? "shared" : ""}">${ev.due_time ? escapeHtml(ev.due_time) + " " : ""}${escapeHtml(ev.title)}</span>`).join("");
+            const pips = isFree
+              ? `<span class="cal-pip free" title="Libre"></span>`
+              : dayItems.slice(0, 4).map((ev) => `<span class="cal-pip ${ev.isGoogle ? "gcal" : ev.isShared ? "shared" : ""}"></span>`).join("");
+            return `<button type="button" class="cal-cell ${c.otherMonth ? "other-month" : ""} ${c.dateStr === today ? "today" : ""} ${c.dateStr === state.calSelectedDate ? "selected" : ""}" data-cal-day="${c.dateStr}"><div class="cal-day-top"><span class="cal-day-num">${c.dayNum}</span>${isFree ? `<span class="free-badge">Libre</span>` : ""}</div><div class="cal-dots">${tags}${dayItems.length > 2 ? `<span style="font-size:0.62rem;color:var(--text-muted);">+${dayItems.length - 2}</span>` : ""}</div><div class="cal-mini-bar">${pips}</div></button>`;
+          }).join("")}</div>`;
+
+        container.querySelectorAll("[data-cal-day]").forEach((btn) => btn.addEventListener("click", () => {
+          const d = btn.dataset.calDay;
+          state.calSelectedDate = state.calSelectedDate === d ? null : d;
+          $("qe-date").value = d;
+          renderAgenda();
+        }));
+
+        const shown = state.calSelectedDate ? focusItems : allItems.filter((x) => x.due_date.startsWith(`${year}-${String(month + 1).padStart(2, "0")}`));
+        $("cal-selected-day-label").textContent = state.calSelectedDate ? "Jour sélectionné : " + state.calSelectedDate : "Tous les événements du mois";
+        $("btn-cal-clear-day").classList.toggle("hidden", !state.calSelectedDate);
+
+        if (!shown.length) { listEl.innerHTML = `<span style="color:var(--text-muted);font-size:0.86rem;">💚 Aucun événement sur cette sélection.</span>`; return; }
+        const grouped = {};
+        shown.forEach((it) => { (grouped[it.due_date] = grouped[it.due_date] || []).push(it); });
+        listEl.innerHTML = Object.keys(grouped).sort().map((dk) => {
+          const dTot = grouped[dk].reduce((s, x) => s + Number(x.durationMin || 60), 0);
+          return `<div class="agenda-group"><h4>${escapeHtml(dk)} ${dk === today ? "(Aujourd'hui)" : ""} • ${grouped[dk].length} RDV (${formatMinutesDuration(dTot)})</h4>${grouped[dk].map((ev) => `<div class="budget-row"><div style="flex:1;min-width:0;"><strong>${ev.due_time ? escapeHtml(ev.due_time) + " • " : ""}${escapeHtml(ev.title)}</strong><div class="meta"><span>${escapeHtml(ev.spaceLabel)}</span><span>⏱️ ${ev.durationMin || 60} min</span>${ev.isShared ? `<span>🤝 Commun</span>` : ""}${ev.done ? `<span>✅ Terminé</span>` : ""}</div></div>${!ev.isGoogle ? `<button type="button" data-agenda-edit="${ev.id}" style="padding:6px 10px;font-size:0.8rem;min-height:34px;">Modifier</button>` : `<span class="pill">Externe</span>`}</div>`).join("")}</div>`;
         }).join("");
-
-      gridEl.querySelectorAll("[data-cal-day]").forEach((btn) => btn.addEventListener("click", () => {
-        const d = btn.dataset.calDay; state.calSelectedDate = state.calSelectedDate === d ? null : d;
-        $("qe-date").value = d; renderAgenda();
-      }));
-
-      const shown = state.calSelectedDate ? allItems.filter((x) => x.due_date === state.calSelectedDate) : allItems;
-      $("cal-selected-day-label").textContent = state.calSelectedDate ? "Jour sélectionné : " + state.calSelectedDate : "";
-      $("btn-cal-clear-day").classList.toggle("hidden", !state.calSelectedDate);
-
-      if (!shown.length) { listEl.innerHTML = `<span style="color:var(--text-muted);font-size:0.86rem;">💚 Journée libre / aucun événement planifié.</span>`; return; }
-      const grouped = {};
-      shown.forEach((it) => { (grouped[it.due_date] = grouped[it.due_date] || []).push(it); });
-      listEl.innerHTML = Object.keys(grouped).sort().map((dk) => `<div class="agenda-group"><h4>${escapeHtml(dk)} ${dk === today ? "(Aujourd'hui)" : ""}</h4>${grouped[dk].map((ev) => `<div class="budget-row"><div style="flex:1;min-width:0;"><strong>${ev.due_time ? escapeHtml(ev.due_time) + " • " : ""}${escapeHtml(ev.title)}</strong><div class="meta"><span>${escapeHtml(ev.spaceLabel)}</span><span>⏱️ ${ev.durationMin || 60} min</span>${ev.isShared ? `<span>🤝 Commun</span>` : ""}${ev.done ? `<span>✅ Terminé</span>` : ""}</div></div>${!ev.isGoogle ? `<button type="button" data-agenda-edit="${ev.id}" style="padding:6px 10px;font-size:0.8rem;min-height:34px;">Modifier</button>` : `<span class="pill">Externe</span>`}</div>`).join("")}</div>`).join("");
-      listEl.querySelectorAll("[data-agenda-edit]").forEach((btn) => btn.addEventListener("click", () => openQuickEditModal(btn.dataset.agendaEdit)));
+        listEl.querySelectorAll("[data-agenda-edit]").forEach((btn) => btn.addEventListener("click", () => openQuickEditModal(btn.dataset.agendaEdit)));
+      }
     }
 
     const mmCamera = { rotX: -12, rotY: 16, zoom: 1, panX: 0, panY: 0 };
@@ -1534,6 +1714,18 @@
       return Math.max(2, Math.min(14, Math.round(((e - s) / 60) * 10) / 10));
     }
 
+    function formatCoachContextBadge() {
+      const p = state.coachProfile;
+      const parts = [];
+      if (p.weightKg) parts.push(`${p.weightKg} kg`);
+      if (p.heightCm) parts.push(`${p.heightCm} cm`);
+      if (p.daysPerWeek) parts.push(`${p.daysPerWeek}j/sem`);
+      if (p.sessionMin) parts.push(`${p.sessionMin} min`);
+      if (Array.isArray(p.equipment) && p.equipment.length) parts.push(p.equipment.join(", "));
+      if (Array.isArray(p.injuries) && p.injuries.length) parts.push(`⚠️ ${p.injuries.join(", ")}`);
+      return parts.length ? "Profil : " + parts.join(" • ") : "Profil : en construction";
+    }
+
     function renderVitalite() {
       const today = todayISO(), goal = Number(state.style.waterGoal || 2200), todayLogs = state.waterLogs.filter((w) => w.date === today);
       const totalMl = todayLogs.reduce((s, w) => s + Number(w.ml || 0), 0), pct = Math.min(100, Math.round((totalMl / goal) * 100));
@@ -1579,7 +1771,14 @@
         : numAvg > 9 ? `Moyenne à ${avg} h : durée longue. Vérifie la qualité ressentie et garde une heure de réveil stable pour ancrer ton rythme circadien.`
         : `Moyenne équilibrée (${avg} h) dans la zone de récupération de 7–9 h. La constance de l'heure de réveil reste le meilleur repère circadien.`;
 
-      if (!state.coachChat.length) state.coachChat.push({ from: "coach", text: "Salut ! Je suis ton coach sport local. Dis-moi de quel matériel tu disposes (haltères, élastiques, poids du corps, salle...), ton poids (kg), ta taille (cm) et ton objectif pour que je te propose une séance adaptée." });
+      $("coach-context-pill").textContent = formatCoachContextBadge();
+
+      if (!state.coachChat.length) {
+        state.coachChat.push({
+          from: "coach",
+          text: "Coach prêt. Indique-moi ton contexte (matériel, durée dispo, fréquence/semaine, poids/taille, zones ciblées ou douleurs) et ce que tu veux aujourd'hui (séance du jour, split semaine, adaptation d'un exo, mobilité)."
+        });
+      }
       const chatLog = $("sport-chat-log");
       chatLog.innerHTML = state.coachChat.map((m) => `<div class="msg ${m.from === "user" ? "mine" : ""}"><strong>${m.from === "user" ? "Toi" : "🏋️ Coach"}</strong><div>${escapeHtml(m.text)}</div></div>`).join("");
       chatLog.scrollTop = chatLog.scrollHeight;
@@ -1590,17 +1789,141 @@
       wkList.querySelectorAll("[data-del-workout]").forEach((btn) => btn.addEventListener("click", () => { state.workouts = state.workouts.filter((x) => x.id !== btn.dataset.delWorkout); persist(renderVitalite); }));
     }
 
-    function replyFromCoach(userText) {
-      const p = state.coachProfile, low = userText.toLowerCase();
-      const wm = low.match(/(\d{2,3}(?:[.,]\d)?)\s*kg/), hm = low.match(/(\d{3})\s*cm/);
+    function updateCoachProfileFromText(text) {
+      const p = state.coachProfile, low = text.toLowerCase();
+      const wm = low.match(/(\d{2,3}(?:[.,]\d)?)\s*kg/);
+      const hm = low.match(/(\d{3})\s*cm/);
+      const dm = low.match(/(\d)\s*(?:j|jours|séances|seances)\s*(?:\/|\s*par\s*|\s*la\s*)?\s*sem/);
+      const tm = low.match(/(\d{2,3})\s*(?:min|minutes)/);
+
       if (wm) p.weightKg = parseFloat(wm[1].replace(",", "."));
       if (hm) p.heightCm = parseInt(hm[1], 10);
-      if (/halt|banc|barre|poids du corps|élast|elast/.test(low)) p.equipment = userText;
-      if (/muscle|force|forme|endurance|perte|cardio/.test(low)) p.goal = userText;
-      const missing = [!p.equipment && "ton matériel disponible", !p.weightKg && "ton poids en kg", !p.heightCm && "ta taille en cm", !p.goal && "ton objectif"].filter(Boolean);
-      const imc = p.heightCm > 100 && p.weightKg ? (p.weightKg / Math.pow(p.heightCm / 100, 2)).toFixed(1) : null;
-      const reply = missing.length ? `Bien noté. Pour affiner ta programmation, indique-moi aussi : ${missing.join(", ")}.`
-        : `Profil complet (${p.weightKg} kg, ${p.heightCm} cm${imc ? `, IMC ${imc}` : ""}) — Objectif : ${p.goal}.\n` + (/halt|barre|banc|charge|kg/i.test(p.equipment) ? "Séance suggérée : 4 séries de 8–12 reps poussée (développé), 4 × 8–12 tirage (rowing), 3 × 12 jambes et 3 × 30–45s gainage, 90s repos." : "Séance suggérée : 4 séries de pompes, 4 séries de rowing / tractions / superman, 4 séries de squats/fentes et 3 × 40s gainage, 60–90s repos.");
+      if (dm) p.daysPerWeek = Math.max(1, Math.min(7, parseInt(dm[1], 10)));
+      if (tm) p.sessionMin = Math.max(10, Math.min(180, parseInt(tm[1], 10)));
+
+      const eqMap = [
+        ["haltères", /halt[èe]r/i], ["barre", /\bbarre\b/i], ["banc", /\bbanc\b/i],
+        ["élastiques", /élast|elast|bande/i], ["kettlebell", /kettle/i],
+        ["traction", /tract|pull-?up|barre de traction/i], ["poids du corps", /poids du corps|calisth|sans mat[ée]riel|maison/i], ["salle", /\bsalle\b|machine|poulie/i]
+      ];
+      eqMap.forEach(([label, rx]) => { if (rx.test(low) && !p.equipment.includes(label)) p.equipment.push(label); });
+
+      const injMap = [
+        ["épaule", /[ée]paule|coiffe/i], ["genou", /genou|rotule/i],
+        ["dos / lombaires", /\bdos\b|lombaire|sciatique/i], ["poignet", /poignet/i], ["nuque", /nuque|cou\b|cervical/i]
+      ];
+      injMap.forEach(([label, rx]) => { if (rx.test(low) && !p.injuries.includes(label)) p.injuries.push(label); });
+
+      const areaMap = [
+        ["dos", /\bdos\b|tirage|rowing/i], ["pectoraux", /pec|pouss[ée]e|d[ée]velopp/i],
+        ["jambes", /jambe|quad|ischio|fessier|squat/i], ["épaules", /[ée]paule|delto/i],
+        ["bras", /bras|biceps|triceps/i], ["abdos / core", /abdo|gainage|core/i], ["cardio", /cardio|hiit|endurance|condition/i]
+      ];
+      const detectedAreas = areaMap.filter(([, rx]) => rx.test(low)).map(([label]) => label);
+      if (detectedAreas.length) p.focusAreas = detectedAreas;
+
+      if (/prise de masse|masse|hypertrophie|volume/i.test(low)) p.goal = "Prise de masse / volume";
+      else if (/perte de gras|s[èe]che|maigrir|affiner|poids/i.test(low)) p.goal = "Perte de masse grasse / recomposition";
+      else if (/force/i.test(low)) p.goal = "Gain de force";
+      else if (/endurance|cardio|souffle/i.test(low)) p.goal = "Endurance & cardio";
+      else if (/mobilit[ée]|souplesse|raideur/i.test(low)) p.goal = "Mobilité & souplesse";
+    }
+
+    function buildContextualWorkoutReply(userText) {
+      updateCoachProfileFromText(userText);
+      const p = state.coachProfile;
+      const low = userText.toLowerCase();
+      const hasDumbbells = p.equipment.includes("haltères") || p.equipment.includes("kettlebell");
+      const hasBarOrGym = p.equipment.includes("barre") || p.equipment.includes("salle") || p.equipment.includes("banc");
+      const hasBands = p.equipment.includes("élastiques");
+      const hasPull = p.equipment.includes("traction");
+      const avoidShoulder = p.injuries.includes("épaule");
+      const avoidKnee = p.injuries.includes("genou");
+      const avoidBack = p.injuries.includes("dos / lombaires");
+
+      const recentW = state.workouts.slice(0, 3).map((w) => `${w.title} (${w.sets}×${w.reps} @ ${w.weight}kg)`).join(", ");
+      const lastSleep = state.sleepLogs[state.sleepLogs.length - 1];
+      const fatigueNote = lastSleep && lastSleep.hours < 6.5 ? `Sommeil récent court (${lastSleep.hours}h) : garde 1–2 reps en réserve (RPE 7–8) et évite l'échec musculaire.` : "";
+
+      if (/semaine|programme|planning|split|jours/i.test(low)) {
+        const days = p.daysPerWeek || 3;
+        const dur = p.sessionMin || 40;
+        const lines = Array.from({ length: days }, (_, idx) => {
+          const n = idx + 1;
+          if (days <= 3) {
+            return `• Séance ${n} (${dur} min) — Full Body : 1 poussée, 1 tirage, 1 jambes/hanche, 1 core${avoidBack ? " (anti-extension gainage)" : ""}.`;
+          }
+          return `• Séance ${n} (${dur} min) — ${n % 2 === 1 ? "Haut du corps (Poussée + Tirage + Bras)" : "Bas du corps + Gainage + Cardio léger"}`;
+        });
+        return [
+          `Programme sur ${days} séance(s)/semaine (${dur} min) adapté à ton contexte :`,
+          ...lines,
+          p.injuries.length ? `Adaptation articulaire (${p.injuries.join(", ")}) intégrée.` : "",
+          fatigueNote,
+          "Précise si tu veux le détail d'une séance précise (ex. « détail séance 1 »)."
+        ].filter(Boolean).join("\n");
+      }
+
+      if (/mobilit[ée]|[ée]chauff|stretching|raideur|douleur/i.test(low) && !/s[ée]ance|programme/i.test(low)) {
+        return [
+          `Routine ciblée (${p.injuries.length ? p.injuries.join(", ") : "mobilité générale"}) — 10 min :`,
+          "• 2 min respiration diaphragmatique + relâchement cervical/épaules",
+          avoidBack ? "• 3 min chat-vache doux + bird-dog sans cambrer les lombaires" : "• 3 min rotations thoraciques + fentes dynamiques avec ouverture de hanche",
+          avoidShoulder ? "• 3 min élévations d'épaules contrôlées + rotations externes bras collés (sans douleur)" : "• 3 min cercles d'épaules + étirement pectoraux sur montant de porte",
+          "• 2 min posture de l'enfant / décompression"
+        ].join("\n");
+      }
+
+      const dur = p.sessionMin || (low.includes("rapide") || low.includes("court") ? 20 : 40);
+      const setsCount = dur <= 20 ? 3 : 4;
+      const exos = [];
+
+      const wantsLegs = p.focusAreas.includes("jambes") || !p.focusAreas.length || p.focusAreas.length >= 2;
+      const wantsPush = p.focusAreas.includes("pectoraux") || p.focusAreas.includes("épaules") || !p.focusAreas.length;
+      const wantsPull = p.focusAreas.includes("dos") || p.focusAreas.includes("bras") || !p.focusAreas.length;
+
+      if (wantsLegs) {
+        if (avoidKnee) exos.push(`${setsCount} × 12–15 hip thrust / pont fessier au sol (repos 75s)`);
+        else if (hasDumbbells) exos.push(`${setsCount} × 10–12 goblet squat ou fentes arrière haltères (repos 90s)`);
+        else exos.push(`${setsCount} × 12–15 squat tempo contrôlé (3s descente) ou fentes (repos 75s)`);
+      }
+
+      if (wantsPush) {
+        if (avoidShoulder) exos.push(`${setsCount} × 12–15 pompes surélevées mains sur support bas (repos 75s)`);
+        else if (hasDumbbells) exos.push(`${setsCount} × 8–12 développé haltères ou élévations latérales contrôlées (repos 90s)`);
+        else if (hasBands) exos.push(`${setsCount} × 12–15 développé / poussée élastique (repos 75s)`);
+        else exos.push(`${setsCount} × 8–15 pompes (sur genoux ou pieds selon niveau, repos 75s)`);
+      }
+
+      if (wantsPull) {
+        if (hasPull) exos.push(`${setsCount} × 6–10 tractions ou tirage horizontal (repos 90s)`);
+        else if (hasDumbbells) exos.push(`${setsCount} × 10–12 rowing 1 bras haltère avec appui main (repos 90s)`);
+        else if (hasBands) exos.push(`${setsCount} × 12–15 tirage horizontal élastique (repos 75s)`);
+        else exos.push(`${setsCount} × 12–15 superman / tirage serviette ou table basse solide (repos 75s)`);
+      }
+
+      if (dur >= 30 || p.focusAreas.includes("abdos / core")) {
+        exos.push(avoidBack ? "3 × 30s gainage frontal neutre (repos 45s)" : "3 × 35–45s gainage planche + dead bug (repos 45s)");
+      }
+
+      if (p.focusAreas.includes("cardio") || p.goal.includes("grasse")) {
+        exos.push("Finisher 6–8 min : 30s effort soutenu / 30s récup (marche rapide, montées de genoux ou shadow)");
+      }
+
+      const header = [
+        `Séance sur mesure (~${dur} min)`,
+        p.goal ? `Objectif : ${p.goal}` : "",
+        p.equipment.length ? `Matériel : ${p.equipment.join(", ")}` : "Matériel : poids du corps",
+        p.injuries.length ? `Précautions : ${p.injuries.join(", ")}` : "",
+        recentW ? `Derniers logs : ${recentW}` : "",
+        fatigueNote
+      ].filter(Boolean).join(" • ");
+
+      return `${header}\n\n${exos.map((e, i) => `${i + 1}. ${e}`).join("\n")}\n\nAjuste si besoin : indique-moi ton ressenti, un exercice à remplacer ou une contrainte de temps/matériel.`;
+    }
+
+    function replyFromCoach(userText) {
+      const reply = buildContextualWorkoutReply(userText);
       state.coachChat.push({ from: "user", text: userText }, { from: "coach", text: reply });
       persist(renderVitalite);
     }
@@ -1687,6 +2010,7 @@
 
     $("btn-logout").addEventListener("click", async () => {
       if (state.realtimeChannel) sb.removeChannel(state.realtimeChannel);
+      if (state.chatPollTimer) clearInterval(state.chatPollTimer);
       await sb.auth.signOut(); state.user = null; state.member = null;
       $("app-screen").classList.add("hidden"); $("auth-screen").classList.remove("hidden");
     });
@@ -1698,6 +2022,7 @@
 
     $("btn-toggle-ui").addEventListener("click", () => {
       state.style.uiMode = state.style.uiMode === "mobile" ? "desktop" : "mobile";
+      state.agendaManualView = false;
       localStorage.setItem(KEYS.style, JSON.stringify(state.style)); applyStyle(); renderAgenda();
       showToast(state.style.uiMode === "mobile" ? "Mode Mobile activé" : "Mode Complet activé");
     });
@@ -1909,7 +2234,10 @@
     });
 
     $("sport-chat-form").addEventListener("submit", (e) => { e.preventDefault(); const txt = $("sport-chat-input").value.trim(); if (!txt) return; $("sport-chat-input").value = ""; replyFromCoach(txt); });
-    $("btn-coach-reset").addEventListener("click", () => { state.coachProfile = { equipment: "", weightKg: null, heightCm: null, goal: "" }; state.coachChat = []; persist(renderVitalite); showToast("Coach réinitialisé"); });
+    $("btn-coach-reset").addEventListener("click", () => {
+      state.coachProfile = { equipment: [], weightKg: null, heightCm: null, goal: "", daysPerWeek: null, sessionMin: null, injuries: [], focusAreas: [] };
+      state.coachChat = []; persist(renderVitalite); showToast("Coach réinitialisé");
+    });
     $("workout-form").addEventListener("submit", (e) => {
       e.preventDefault(); const title = $("wf-title").value.trim(); if (!title) return;
       const restSec = Number($("wf-rest").value || 90);
@@ -1942,7 +2270,7 @@
       const nowIso = new Date().toISOString();
       const msgId = crypto.randomUUID();
 
-      const localMsg = {
+      const localMsg = normalizeMessageRow({
         id: msgId,
         space_id: state.activeSpaceId,
         room_id: selectedRoom,
@@ -1951,7 +2279,7 @@
         content: body,
         body,
         created_at: nowIso
-      };
+      });
 
       const dbMsg = {
         id: msgId,
@@ -1963,10 +2291,11 @@
         created_at: nowIso
       };
 
-      state.messages.push(localMsg);
+      mergeMessages([localMsg]);
       $("chat-input").value = "";
       persist(renderChat);
       await enqueueOp({ action: "insert", table: "palace_messages", payload: dbMsg });
+      setTimeout(pollMessages, 400);
     });
 
     $("btn-clear-activity").addEventListener("click", () => { state.activityLog = []; persist(renderActivityLog); });
@@ -1986,6 +2315,7 @@
         radius: $("style-radius").value, density: $("style-density").value, recapBudget: $("style-recap-budget").value,
         waterGoal: Number($("style-water-goal").value || 2200), wellnessReminderMin: Number($("style-wellness-reminder").value ?? 90), uiMode: $("style-ui-mode").value
       };
+      state.agendaManualView = false;
       localStorage.setItem(KEYS.style, JSON.stringify(state.style)); applyStyle(); renderVitalite(); renderRecapBanner(); renderAgenda(); showToast("Style et préférences enregistrés");
     });
 
@@ -2025,7 +2355,7 @@
       if (e.key.toLowerCase() === "n") { e.preventDefault(); switchTab("palais"); $("task-title").focus(); }
     });
 
-    window.addEventListener("online", async () => { updateNetworkUI(); await flushQueue(); });
+    window.addEventListener("online", async () => { updateNetworkUI(); await flushQueue(); await pollMessages(); });
     window.addEventListener("offline", updateNetworkUI);
     window.addEventListener("resize", () => { if (!state.agendaManualView) renderAgenda(); });
 
